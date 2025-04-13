@@ -1,0 +1,19 @@
+{
+  "name": "tp-cuatrimestral-jueves-manana-ju-ma-grupo-06",
+  "version": "1.0.0",
+  "description": "TP cuatrimestral de Desarrollo de Software - grupo 6",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ddso-utn/tp-cuatrimestral-jueves-manana-ju-ma-grupo-06.git"
+  },
+  "author": "grupo-06",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ddso-utn/tp-cuatrimestral-jueves-manana-ju-ma-grupo-06/issues"
+  },
+  "homepage": "https://github.com/ddso-utn/tp-cuatrimestral-jueves-manana-ju-ma-grupo-06#readme"
+}
