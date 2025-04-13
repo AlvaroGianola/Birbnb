@@ -15,5 +15,10 @@
   "bugs": {
     "url": "https://github.com/ddso-utn/tp-cuatrimestral-jueves-manana-ju-ma-grupo-06/issues"
   },
-  "homepage": "https://github.com/ddso-utn/tp-cuatrimestral-jueves-manana-ju-ma-grupo-06#readme"
+  "homepage": "https://github.com/ddso-utn/tp-cuatrimestral-jueves-manana-ju-ma-grupo-06#readme",
+  "dependencies": {
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "zod": "^3.24.2"
+  }
 }
