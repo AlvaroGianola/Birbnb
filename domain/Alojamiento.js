@@ -1,5 +1,3 @@
-
-
 class Alojamiento {
     
     #anfitrion
@@ -33,4 +31,11 @@ class Alojamiento {
         return true || false
     }
 
+}
+
+const Caracteristica = {
+    WIFI: "Wifi",
+    PISCINA: "Piscina",
+    MASCOTAS_PERMITIDAS: "Mascotas Permitidas",
+    ESTAIONAMIENTO: "Estacionamiento",
 }

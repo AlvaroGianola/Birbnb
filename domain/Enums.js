@@ -10,13 +10,6 @@ const Moneda = {
     REALES: "Reales",
 }
 
-const Caracteristica = {
-    WIFI: "Wifi",
-    PISCINA: "Piscina",
-    MASCOTAS_PERMITIDAS: "Mascotas Permitidas",
-    ESTAIONAMIENTO: "Estacionamiento",
-}
-
 const EstadoReserva = {
     PENDIENTE: "Pendiente",
     CONFIRMADA: "Confirmada",
