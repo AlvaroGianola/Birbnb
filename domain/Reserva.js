@@ -15,13 +15,25 @@ class Reserva {
         this.#rangoFechas = rangoFechas
         this.#estado = estado
         this.#precioPorNoche = precioPorNoche
+
+        
     }
 
     actualizarEstado(nuevoEstado) {
-        this.estado = nuevoEstado
+        this.#estado = nuevoEstado
     }
 
+    get estado() {
+        return this.#estado
+    }
     
 }
 
-module.exports = { Reserva }
+
+const EstadoReserva = {
+    PENDIENTE: "Pendiente",
+    CONFIRMADA: "Confirmada",
+    CANCELADA: "Cancelada",
+}  
+
+module.exports = { Reserva, EstadoReserva }

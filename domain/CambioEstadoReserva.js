@@ -1,4 +1,6 @@
-class CambioEstadoReserva {
+const { FactoryNotificacion } = require("./Notificacion")
+
+class CambioEstadoReserva { // una peticion de cambio de estado de reserva
     #fecha
     #estado
     #reserva
@@ -11,7 +13,12 @@ class CambioEstadoReserva {
         this.#reserva = reserva
         this.#motivo = motivo
         this.#usuario = usuario
+
+        this.#reserva.actualizarEstado(estado)
+        let notificacion = FactoryNotificacion.crearSegunReserva(reserva)
     }
+
+    
 
     get fecha() {
         return this.#fecha

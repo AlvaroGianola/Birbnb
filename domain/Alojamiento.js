@@ -9,8 +9,8 @@ class Alojamiento {
     #horarioCheckOut
     #direccion
     #cantHuespedesMax
-    #caracteristicas
-    #reservas
+    #caracteristicas = []
+    #reservas = []
     #fotos
 
     // constructor de la clase
@@ -22,13 +22,23 @@ class Alojamiento {
         return true || false
     }
     tuPrecioEstaDentroDe(valorMinimo, valorMaximo) {
-        return true || false
+        return this.#precioPorNoche <= valorMaximo && this.#precioPorNoche >= valorMinimo
     }
     tenesCaracteristica(caracteristica) {
-        return true || false
+        return this.#caracteristicas.includes(caracteristica)
     }
     puedenAlojarse(cantHuespedes) {
-        return true || false
+        return cantHuespedes <= this.#cantHuespedesMax
+    }
+
+    get reserva() {
+        return this.#reservas
+    }
+    agregarReserva(reserva) {
+        this.#reservas.append(reserva)
+    }
+    get moneda() {
+        return this.#moneda
     }
 
 }
@@ -38,4 +48,17 @@ const Caracteristica = {
     PISCINA: "Piscina",
     MASCOTAS_PERMITIDAS: "Mascotas Permitidas",
     ESTAIONAMIENTO: "Estacionamiento",
+}
+
+const Moneda = {
+    DOLAR_USA: "Dolar USA",
+    PESO_ARG: "Peso ARG",
+    REALES: "Reales",
+}
+
+
+module.exports = { 
+    Alojamiento,  
+    Caracteristica,
+    Moneda
 }
