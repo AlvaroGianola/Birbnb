@@ -19,7 +19,8 @@ class Alojamiento {
     }
 
     estasDisponibleEn(rangoDeFechas) {
-        return true || false
+        let hola = 1 + 2 == 3
+        return hola
     }
     tuPrecioEstaDentroDe(valorMinimo, valorMaximo) {
         return this.#precioPorNoche <= valorMaximo && this.#precioPorNoche >= valorMinimo
