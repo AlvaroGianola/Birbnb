@@ -47,14 +47,61 @@ class Alojamiento {
         return cantHuespedes <= this.#cantHuespedesMax
     }
 
-    get reserva() {
+    agregarReserva(reserva) {
+        this.#reservas.push(reserva)
+    }
+
+    agregarCaracteristica(caracteristica) {
+        this.#caracteristicas.push(caracteristica)
+    }
+
+    get reservas() {
         return this.#reservas
     }
-    agregarReserva(reserva) {
-        this.#reservas.append(reserva)
-    }
+    
     get moneda() {
         return this.#moneda
+    }
+    
+    get anfitrion() {
+        return this.#anfitrion
+    }
+    get nombre() {
+        return this.#nombre
+    }
+    get descripcion() {
+        return this.#descripcion
+    }
+    get precioPorNoche() {
+        return this.#precioPorNoche
+    }
+    get horarioCheckIn() {
+        return this.#horarioCheckIn
+    }
+    get horarioCheckOut() {
+        return this.#horarioCheckOut
+    }
+    get direccion() {
+        return this.#direccion
+    }
+    get cantHuespedesMax() {
+        return this.#cantHuespedesMax
+    }
+
+    toJson() {
+        return {
+            anfitrion: this.#anfitrion?.nombre,
+            nombre: this.#nombre,
+            descripcion: this.#descripcion,
+            precioPorNoche: this.#precioPorNoche,
+            moneda: this.#moneda,
+            horarioCheckIn: this.#horarioCheckIn,
+            horarioCheckOut: this.#horarioCheckOut,
+            direccion: this.#direccion.toJson(),
+            cantHuespedesMax: this.#cantHuespedesMax,
+            caracteristicas: this.#caracteristicas,
+            fotos: this.#fotos?.path,
+        }
     }
 
 }

@@ -1,4 +1,4 @@
-class Direccion {
+export class Direccion {
     #calle
     #altura
     #ciudad
@@ -13,6 +13,14 @@ class Direccion {
         this.#longitud = longitud
     }
 
-    
+    toJson(){
+        return {
+            calle: this.#calle,
+            altura: this.#altura,
+            ciudad: this.#ciudad?.ciudad,
+            latitud: this.#latitud,
+            longitud: this.#longitud
+        }
+    }
 
 }
