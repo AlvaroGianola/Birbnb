@@ -13,6 +13,7 @@ class Ciudad {
     get pais() {
         return this.#pais
     }
+    
 }
 
 module.exports = { Ciudad }

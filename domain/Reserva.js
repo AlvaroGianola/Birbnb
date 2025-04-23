@@ -26,8 +26,23 @@ class Reserva {
     get estado() {
         return this.#estado
     }
-    
+    get alojamiento() {
+        return this.#alojamiento
+    }
+
+    toJson(){
+        return {
+            fechaAlta: this.#fechaAlta,
+            huespedReservador: this.#huespedReservador?.nombre,
+            cantHuespedes: this.#cantHuespedes,
+            alojamiento: this.#alojamiento.toJson(),
+            rangoFechas: this.#rangoFechas.toJson(),
+            estado: this.#estado,
+            precioPorNoche: this.#precioPorNoche,
+        }
+    }
 }
+
 
 
 const EstadoReserva = {
