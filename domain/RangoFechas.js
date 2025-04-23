@@ -14,6 +14,10 @@ class RangoFechas {
     get fechaInicio() {
         return this.#fechaInicio
     }
+
+    seSuperponeCon(otroRangoFechas) {
+        return !(this.#fechaFin < otroRangoFechas.fechaInicio || this.#fechaInicio > otroRangoFechas.fechaFin)
+    }
 }
 
 module.exports = {

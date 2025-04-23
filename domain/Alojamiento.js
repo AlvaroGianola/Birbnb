@@ -1,3 +1,5 @@
+const { EstadoReserva } = require("./Reserva")
+
 class Alojamiento {
     
     #anfitrion
@@ -14,14 +16,27 @@ class Alojamiento {
     #fotos
 
     // constructor de la clase
-    constructor() {
-        return
+    constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, fotos) {
+        this.#anfitrion = anfitrion
+        this.#nombre = nombre
+        this.#descripcion = descripcion
+        this.#precioPorNoche = precioPorNoche
+        this.#moneda = moneda
+        this.#horarioCheckIn = horarioCheckIn
+        this.#horarioCheckOut = horarioCheckOut
+        this.#direccion = direccion
+        this.#cantHuespedesMax = cantHuespedesMax
+        this.#fotos = fotos
     }
 
     estasDisponibleEn(rangoDeFechas) {
-        let hola = 1 + 2 == 3
-        return hola
+        return !this.reservasConfirmadas().some(reserva => reserva.rangoFechas.seSuperponeCon(rangoDeFechas))
     }
+
+    reservasConfirmadas() {
+        return this.#reservas.filter((reserva) => reserva.getEstado == EstadoReserva.CONFIRMADA)
+    }
+
     tuPrecioEstaDentroDe(valorMinimo, valorMaximo) {
         return this.#precioPorNoche <= valorMaximo && this.#precioPorNoche >= valorMinimo
     }
