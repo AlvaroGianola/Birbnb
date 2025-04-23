@@ -9,7 +9,6 @@ function main() {
 
 	let arg = new Pais("Argentina")
 	let bsas = new Ciudad("Buenos Aires", arg)
-	let direccion = new Direccion()
 
 	console.log(bsas.nombre)
 	console.log(bsas.pais.nombre)

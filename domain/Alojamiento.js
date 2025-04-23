@@ -13,7 +13,7 @@ class Alojamiento {
     #cantHuespedesMax
     #caracteristicas = []
     #reservas = []
-    #fotos
+    #fotos = []
 
     // constructor de la clase
     constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, fotos) {
@@ -63,7 +63,7 @@ const Caracteristica = {
     WIFI: "Wifi",
     PISCINA: "Piscina",
     MASCOTAS_PERMITIDAS: "Mascotas Permitidas",
-    ESTAIONAMIENTO: "Estacionamiento",
+    ESTACIONAMIENTO: "Estacionamiento",
 }
 
 const Moneda = {
