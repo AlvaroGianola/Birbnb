@@ -1,4 +1,4 @@
-export class Direccion {
+class Direccion {
     #calle
     #altura
     #ciudad
@@ -24,3 +24,5 @@ export class Direccion {
     }
 
 }
+
+module.exports = { Direccion }

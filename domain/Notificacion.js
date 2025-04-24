@@ -10,11 +10,27 @@ class Notificacion {
     #fechaLeida
 
     constructor(mensaje, usuario, fechaAlta, leida, fechaLeida){
-        this. #mensaje = mensaje
+        this.#mensaje = mensaje
         this.#usuario = usuario
         this.#fechaAlta= fechaAlta
         this.#leida = leida
         this.#fechaLeida = fechaLeida
+    }
+
+    get mensaje() {
+        return this.#mensaje
+    }
+    get usuario() {
+        return this.#usuario;
+    }
+    get fechaAlta() {
+        return this.#fechaAlta;
+    }
+    get leida() {
+        return this.#leida;
+    }
+    get fechaLeida() {
+        return this.#fechaLeida;
     }
 }
 
@@ -25,7 +41,7 @@ class FactoryNotificacion {
         return new Notificacion(mensaje, receptorDeLaNotificacion, getDate(), false, null);
     }
 
-    static crearSegunReserva(reserva) {
+    static crearSegunReserva(reserva, motivo) {
 
         let nuevaNotificacion;
         let mensaje;
@@ -39,7 +55,7 @@ class FactoryNotificacion {
                     estado: reserva.estado, // esto se va a leer del consumidor de la api para saber qué notifica sobre la reserva
                     anfitrion: anfitrion,
                     huesped: huesped,
-                    motivo: cambioEstadoReserva.motivo,
+                    motivo: motivo,
                     saludo: `Hola ${anfitrion.nombre}, la reserva del huesped "${huesped.nombre}" fue cancelada.`,
                 });
                 return FactoryNotificacion._crearNotificacion(mensaje, anfitrion);
@@ -49,7 +65,7 @@ class FactoryNotificacion {
                     estado: reserva.estado,
                     anfitrion: anfitrion,
                     huesped: huesped,
-                    motivo: cambioEstadoReserva.motivo,
+                    motivo: motivo,
                     saludo: `Hola ${huesped.nombre}, tu reserva fue confirmada por el anfitrión "${anfitrion.nombre}" !`,
                 });
                 return FactoryNotificacion._crearNotificacion(mensaje, huesped);
@@ -64,7 +80,7 @@ class FactoryNotificacion {
                     alojamiento: reserva.alojamiento,
                     diaCheckIn: diaCheckIn,
                     diaCheckOut: diaCheckOut,
-                    motivo: cambioEstadoReserva.motivo,
+                    motivo: motivo,
                     saludo: `Hola ${anfitrion.nombre}, una solicitud de reserva acaba de ser realizada por "${huesped.nombre}".`,
                 });
                 return FactoryNotificacion._crearNotificacion(mensaje, anfitrion);

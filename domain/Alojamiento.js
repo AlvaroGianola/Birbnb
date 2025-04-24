@@ -13,10 +13,10 @@ class Alojamiento {
     #cantHuespedesMax
     #caracteristicas = []
     #reservas = []
-    #fotos
+    #fotos = []
 
     // constructor de la clase
-    constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, fotos) {
+    constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax) {
         this.#anfitrion = anfitrion
         this.#nombre = nombre
         this.#descripcion = descripcion
@@ -26,15 +26,17 @@ class Alojamiento {
         this.#horarioCheckOut = horarioCheckOut
         this.#direccion = direccion
         this.#cantHuespedesMax = cantHuespedesMax
-        this.#fotos = fotos
     }
 
     estasDisponibleEn(rangoDeFechas) {
         return !this.reservasConfirmadas().some(reserva => reserva.rangoFechas.seSuperponeCon(rangoDeFechas))
     }
 
+    // Para toda reserva pert. reservasConf: E reserva => reserva.rangoFechas (se superpone con) rangoFechas 
+    // .... : V reserva => ! ....
+
     reservasConfirmadas() {
-        return this.#reservas.filter((reserva) => reserva.getEstado == EstadoReserva.CONFIRMADA)
+        return this.#reservas.filter((reserva) => reserva.estado == EstadoReserva.CONFIRMADA)
     }
 
     tuPrecioEstaDentroDe(valorMinimo, valorMaximo) {

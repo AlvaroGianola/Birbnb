@@ -16,8 +16,11 @@ class RangoFechas {
     }
 
     seSuperponeCon(otroRangoFechas) {
-        return !(this.#fechaFin < otroRangoFechas.fechaInicio || this.#fechaInicio > otroRangoFechas.fechaFin)
+        return (this.#fechaFin >= otroRangoFechas.fechaInicio && this.#fechaInicio <= otroRangoFechas.fechaFin)
     }
+
+    //             xi            xf 
+    //             yi        yf   
 
     toJson() {
         return {

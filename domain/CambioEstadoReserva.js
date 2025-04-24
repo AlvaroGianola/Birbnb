@@ -15,10 +15,17 @@ class CambioEstadoReserva { // una peticion de cambio de estado de reserva
         this.#usuario = usuario
 
         this.#reserva.actualizarEstado(estado)
-        let notificacion = FactoryNotificacion.crearSegunReserva(reserva)
+        let notificacion = FactoryNotificacion.crearSegunReserva(reserva, motivo)
+
+        this.enviarNotificacion(notificacion, this.#usuario)
     }
 
-    
+    enviarNotificacion(notificacion, usuario) {
+        let email = usuario.email
+        let mensaje = notificacion.mensaje
+        // enviar email al usuario
+        console.log(mensaje)
+    }
 
     get fecha() {
         return this.#fecha

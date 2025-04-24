@@ -7,16 +7,14 @@ class Reserva {
     #estado
     #precioPorNoche
 
-    constructor(fechaAlta, huespedReservador, cantHuespedes, alojamiento, rangoFechas, estado, precioPorNoche) {
-        this.#fechaAlta = fechaAlta
+    constructor(huespedReservador, cantHuespedes, alojamiento, rangoFechas, estado, precioPorNoche) {
+        this.#fechaAlta = new Date()
         this.#huespedReservador = huespedReservador
         this.#cantHuespedes = cantHuespedes
         this.#alojamiento = alojamiento
         this.#rangoFechas = rangoFechas
         this.#estado = estado
         this.#precioPorNoche = precioPorNoche
-
-        
     }
 
     actualizarEstado(nuevoEstado) {
@@ -29,6 +27,13 @@ class Reserva {
     get alojamiento() {
         return this.#alojamiento
     }
+    get rangoFechas() {
+        return this.#rangoFechas
+    }
+    get huespedReservador() {
+        return this.#huespedReservador
+    }
+    
 
     toJson(){
         return {
