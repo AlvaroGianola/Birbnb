@@ -13,6 +13,16 @@ class Direccion {
         this.#longitud = longitud
     }
 
-    
+    toJson(){
+        return {
+            calle: this.#calle,
+            altura: this.#altura,
+            ciudad: this.#ciudad?.ciudad,
+            latitud: this.#latitud,
+            longitud: this.#longitud
+        }
+    }
 
 }
+
+module.exports = { Direccion }

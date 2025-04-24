@@ -4,7 +4,7 @@
   "description": "TP cuatrimestral de Desarrollo de Software - grupo 6",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "jest"
   },
   "repository": {
     "type": "git",
@@ -21,5 +21,8 @@
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
     "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
   }
 }

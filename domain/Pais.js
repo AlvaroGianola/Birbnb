@@ -6,6 +6,7 @@ class Pais {
         this.#nombre = nombre
     }
 
+
     get nombre() {
         return this.#nombre
     }

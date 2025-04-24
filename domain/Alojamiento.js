@@ -16,7 +16,7 @@ class Alojamiento {
     #fotos = []
 
     // constructor de la clase
-    constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, fotos) {
+    constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax) {
         this.#anfitrion = anfitrion
         this.#nombre = nombre
         this.#descripcion = descripcion
@@ -26,15 +26,17 @@ class Alojamiento {
         this.#horarioCheckOut = horarioCheckOut
         this.#direccion = direccion
         this.#cantHuespedesMax = cantHuespedesMax
-        this.#fotos = fotos
     }
 
     estasDisponibleEn(rangoDeFechas) {
         return !this.reservasConfirmadas().some(reserva => reserva.rangoFechas.seSuperponeCon(rangoDeFechas))
     }
 
+    // Para toda reserva pert. reservasConf: E reserva => reserva.rangoFechas (se superpone con) rangoFechas 
+    // .... : V reserva => ! ....
+
     reservasConfirmadas() {
-        return this.#reservas.filter((reserva) => reserva.getEstado == EstadoReserva.CONFIRMADA)
+        return this.#reservas.filter((reserva) => reserva.estado == EstadoReserva.CONFIRMADA)
     }
 
     tuPrecioEstaDentroDe(valorMinimo, valorMaximo) {
@@ -47,14 +49,61 @@ class Alojamiento {
         return cantHuespedes <= this.#cantHuespedesMax
     }
 
-    get reserva() {
+    agregarReserva(reserva) {
+        this.#reservas.push(reserva)
+    }
+
+    agregarCaracteristica(caracteristica) {
+        this.#caracteristicas.push(caracteristica)
+    }
+
+    get reservas() {
         return this.#reservas
     }
-    agregarReserva(reserva) {
-        this.#reservas.append(reserva)
-    }
+    
     get moneda() {
         return this.#moneda
+    }
+    
+    get anfitrion() {
+        return this.#anfitrion
+    }
+    get nombre() {
+        return this.#nombre
+    }
+    get descripcion() {
+        return this.#descripcion
+    }
+    get precioPorNoche() {
+        return this.#precioPorNoche
+    }
+    get horarioCheckIn() {
+        return this.#horarioCheckIn
+    }
+    get horarioCheckOut() {
+        return this.#horarioCheckOut
+    }
+    get direccion() {
+        return this.#direccion
+    }
+    get cantHuespedesMax() {
+        return this.#cantHuespedesMax
+    }
+
+    toJson() {
+        return {
+            anfitrion: this.#anfitrion?.nombre,
+            nombre: this.#nombre,
+            descripcion: this.#descripcion,
+            precioPorNoche: this.#precioPorNoche,
+            moneda: this.#moneda,
+            horarioCheckIn: this.#horarioCheckIn,
+            horarioCheckOut: this.#horarioCheckOut,
+            direccion: this.#direccion.toJson(),
+            cantHuespedesMax: this.#cantHuespedesMax,
+            caracteristicas: this.#caracteristicas,
+            fotos: this.#fotos?.path,
+        }
     }
 
 }

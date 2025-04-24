@@ -20,14 +20,3 @@ El Git Flow cuenta con dos branches o ramas principales: la main y el develop. A
 
 El beneficio que ofrece la forma de trabajo Git Flow es que diferentes equipos pueden trabajar simultáneamente en diferentes ramas feature. 
 
-
-
-## Desgloce del enunciado
-- Cada vez que se realice una reserva es necesario enviarle una notificación al Anfitrión, donde se le indique quién realizó la reserva, para cuándo, por cuántos días y sobre qué alojamiento.
-    - 
-- Cada vez que un Anfitrión acepte una reserva es necesario enviarle una notificación al huésped, para darle aviso de que su reserva fue confirmada por parte del Anfitrión.
-    - d
-- Si un huésped decide cancelar una reserva, es necesario enviarle una notificación al Anfitrión para darle aviso de este hecho, contándole el motivo de la cancelación si es que fue especificado.
-    - d
-
-
