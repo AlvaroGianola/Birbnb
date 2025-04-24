@@ -37,8 +37,8 @@ class FactoryNotificacion {
             case EstadoReserva.CANCELADA:
                 mensaje = JSON.stringify({
                     estado: reserva.estado, // esto se va a leer del consumidor de la api para saber qué notifica sobre la reserva
-                    anfitrion: anfitrion.nombre,
-                    huesped: huesped.nombre,
+                    anfitrion: anfitrion,
+                    huesped: huesped,
                     motivo: cambioEstadoReserva.motivo,
                     saludo: `Hola ${anfitrion.nombre}, la reserva del huesped "${huesped.nombre}" fue cancelada.`,
                 });
@@ -47,20 +47,20 @@ class FactoryNotificacion {
             case EstadoReserva.CONFIRMADA:
                 mensaje = JSON.stringify({
                     estado: reserva.estado,
-                    anfitrion: anfitrion.nombre,
-                    huesped: huesped.nombre,
+                    anfitrion: anfitrion,
+                    huesped: huesped,
                     motivo: cambioEstadoReserva.motivo,
                     saludo: `Hola ${huesped.nombre}, tu reserva fue confirmada por el anfitrión "${anfitrion.nombre}" !`,
                 });
-                return FactoryNotificacion._crearNotificacion(mensaje, anfitrion);
+                return FactoryNotificacion._crearNotificacion(mensaje, huesped);
 
             case EstadoReserva.PENDIENTE:
                 let diaCheckIn = reserva.rangoFechas.fechaInicio
                 let diaCheckOut = reserva.rangoFechas.fechaFin
                 mensaje = JSON.stringify({
                     estado: reserva.estado,
-                    anfitrion: anfitrion.nombre,
-                    huesped: huesped.nombre,
+                    anfitrion: anfitrion,
+                    huesped: huesped,
                     alojamiento: reserva.alojamiento,
                     diaCheckIn: diaCheckIn,
                     diaCheckOut: diaCheckOut,
