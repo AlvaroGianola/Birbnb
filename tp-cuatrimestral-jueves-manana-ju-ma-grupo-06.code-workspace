@@ -4,5 +4,28 @@
 			"path": "."
 		}
 	],
-	"settings": {}
+	"tasks": {
+		"version": "2.0.0",
+		"tasks": [
+			{
+				"label": "Build Typescript",
+				"command": "npx",
+				"type": "shell",
+				"args": ["tsc", "build"],
+				"problemMatcher": [
+					"$tsc"
+				],
+				"presentation": {
+					"reveal": "silent"
+				},
+				"group": "build"
+			}
+		]
+	},
+	"settings": {
+		"editor.codeActionsOnSave": {
+		  "source.fixAll.eslint":"always"
+		}
+	  }
+	  
 }
