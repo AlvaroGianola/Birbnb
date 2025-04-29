@@ -4,6 +4,13 @@ node v22.14.0
 
 https://www.google.com/url?q=https://medium.com/@yanminthwin/understanding-github-flow-and-git-flow-957bc6e12220&sa=D&source=editors&ust=1744917414774916&usg=AOvVaw3p1SF66uM-GUMNjsaf1PCh
 
+## Comandos importantes de desarrollo
+- `npm run build` --> Compila los .ts a .js
+- `npm run clean` --> Limpia el dist/
+- `npm run start` --> Ejecuta la version compilada del index.ts
+- `npm run dev` --> Corre los .ts directamente, esto usamos nosotros, todos los anteriores son más para producción (automatizaciones de GitHub u otros servicios que van a ejecutar nuestro producto final)
+- `npm test` --> Corre los tests sobre los .test.js generados (en realidad debería correrse sobre los .ts, pero por ahora dejémoslo así para ver cómo funca todo)
+
 ## Explicación del Git Flow:
 
 El Git Flow cuenta con dos branches o ramas principales: la main y el develop. Aunque también estarán acompañadas de otras ramas auxiliares. A continuación explicaremos el propósito de cada rama:
