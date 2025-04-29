@@ -1,12 +1,12 @@
 import { test, describe, expect } from "@jest/globals";
 
-import { Pais } from "../../domain/Pais.js";
-import { Ciudad } from "../../domain/Ciudad.js";
-import { Direccion } from "../../domain/Direccion.js";
-import { RangoFechas } from "../../domain/RangoFechas.js";
-import { TipoUsuario, Usuario } from "../../domain/Usuario.js";
-import { Alojamiento, Moneda } from "../../domain/Alojamiento.js";
-import { Reserva, EstadoReserva } from "../../domain/Reserva.js";
+import { Pais } from "../../src/domain/Pais.js";
+import { Ciudad } from "../../src/domain/Ciudad.js";
+import { Direccion } from "../../src/domain/Direccion.js";
+import { RangoFechas } from "../../src/domain/RangoFechas.js";
+import { TipoUsuario, Usuario } from "../../src/domain/Usuario.js";
+import { Alojamiento, Moneda } from "../../src/domain/Alojamiento.js";
+import { Reserva, EstadoReserva } from "../../src/domain/Reserva.js";
 
 describe("Reserva class", () => {
 	test("should create a Reserva instance with correct properties", () => {

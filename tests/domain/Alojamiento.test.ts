@@ -4,13 +4,13 @@ import {
 	Alojamiento,
 	Caracteristica,
 	Moneda
-} from "../../domain/Alojamiento.js";
-import { TipoUsuario, Usuario } from "../../domain/Usuario.js";
-import { Direccion } from "../../domain/Direccion.js";
-import { Ciudad } from "../../domain/Ciudad.js";
-import { Pais } from "../../domain/Pais.js";
-import { RangoFechas } from "../../domain/RangoFechas.js";
-import { Reserva, EstadoReserva } from "../../domain/Reserva.js";
+} from "../../src/domain/Alojamiento.js";
+import { TipoUsuario, Usuario } from "../../src/domain/Usuario.js";
+import { Direccion } from "../../src/domain/Direccion.js";
+import { Ciudad } from "../../src/domain/Ciudad.js";
+import { Pais } from "../../src/domain/Pais.js";
+import { RangoFechas } from "../../src/domain/RangoFechas.js";
+import { Reserva, EstadoReserva } from "../../src/domain/Reserva.js";
 
 // domain/Alojamiento.test.js
 

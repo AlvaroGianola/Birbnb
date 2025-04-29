@@ -9,7 +9,8 @@ const port = process.env.SERVER_PORT || 3000;
 app.get("/healthcheck", (req: Request, res: Response) => {
 	// res.send("Hello world !")
 	res.json({
-		status: "ok"
+		status: "ok",
+		timestamp: new Date().toISOString()
 	});
 });
 
