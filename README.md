@@ -1,12 +1,15 @@
 node v22.14.0
 
-https://www.google.com/url?q=https://medium.com/@yanminthwin/understanding-github-flow-and-git-flow-957bc6e12220&sa=D&source=editors&ust=1744917414774916&usg=AOvVaw3p1SF66uM-GUMNjsaf1PCh
+# Enunciado del TP
+
+https://docs.google.com/document/d/1K0WJdOpcng4Jy-1PgIMz7CTtACT4HPSiiFB3IuM3l3o/edit?tab=t.0#heading=h.zho8hjgki4ue
 
 # Recursos para aprender typescript
 - https://www.typescriptlang.org/docs/
 
 # Recursos utilizados para la migración a typescript
-- https://lasse-skaalum.medium.com/migrating-a-javascript-node-js-project-to-typescript-step-by-step-guide-8279b065d4e4- https://www.typescriptlang.org/download/
+- https://lasse-skaalum.medium.com/migrating-a-javascript-node-js-project-to-typescript-step-by-step-guide-8279b065d4e
+- https://www.typescriptlang.org/download/
 - https://nodejs.org/api/typescript.html#type-stripping
 - https://jestjs.io/docs/ecmascript-modules
 - https://eslint.org/docs/latest/use/configure/migration-guide
@@ -23,6 +26,8 @@ https://www.google.com/url?q=https://medium.com/@yanminthwin/understanding-githu
 - `npm test` --> Corre los tests con los *.test.js generados (en realidad debería correr los *.test.ts, pero por ahora dejémoslo así para ver cómo funca la compilación)
 
 # Explicación del Git Flow:
+
+https://medium.com/@yanminthwin/understanding-github-flow-and-git-flow-957bc6e12220&sa=D&source=editors&ust=1744917414774916&usg=AOvVaw3p1SF66uM-GUMNjsaf1PCh
 
 El Git Flow cuenta con dos branches o ramas principales: la main y el develop. Aunque también estarán acompañadas de otras ramas auxiliares. A continuación explicaremos el propósito de cada rama:
 
