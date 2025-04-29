@@ -8,8 +8,8 @@ https://www.google.com/url?q=https://medium.com/@yanminthwin/understanding-githu
 - `npm run build` --> Compila los .ts a .js
 - `npm run clean` --> Limpia el dist/
 - `npm run start` --> Ejecuta la version compilada del index.ts
-- `npm run dev` --> Corre los .ts directamente, esto usamos nosotros, todos los anteriores son más para producción (automatizaciones de GitHub u otros servicios que van a ejecutar nuestro producto final)
-- `npm test` --> Corre los tests sobre los .test.js generados (en realidad debería correrse sobre los .ts, pero por ahora dejémoslo así para ver cómo funca todo)
+- `npm run dev` --> Corre el index.ts directamente; esto usamos nosotros, todos los anteriores son más para producción (automatizaciones de GitHub u otros servicios que van a ejecutar nuestro producto final)
+- `npm test` --> Corre los tests con los *.test.js generados (en realidad debería correr los *.test.ts, pero por ahora dejémoslo así para ver cómo funca la compilación)
 
 ## Explicación del Git Flow:
 
