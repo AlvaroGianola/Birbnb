@@ -1,17 +1,15 @@
-# tp-base
-
 node v22.14.0
 
 https://www.google.com/url?q=https://medium.com/@yanminthwin/understanding-github-flow-and-git-flow-957bc6e12220&sa=D&source=editors&ust=1744917414774916&usg=AOvVaw3p1SF66uM-GUMNjsaf1PCh
 
-## Comandos importantes de desarrollo
+# Comandos importantes de desarrollo
 - `npm run build` --> Compila los .ts a .js
 - `npm run clean` --> Limpia el dist/
 - `npm run start` --> Ejecuta la version compilada del index.ts
 - `npm run dev` --> Corre el index.ts directamente; esto usamos nosotros, todos los anteriores son más para producción (automatizaciones de GitHub u otros servicios que van a ejecutar nuestro producto final)
 - `npm test` --> Corre los tests con los *.test.js generados (en realidad debería correr los *.test.ts, pero por ahora dejémoslo así para ver cómo funca la compilación)
 
-## Explicación del Git Flow:
+# Explicación del Git Flow:
 
 El Git Flow cuenta con dos branches o ramas principales: la main y el develop. Aunque también estarán acompañadas de otras ramas auxiliares. A continuación explicaremos el propósito de cada rama:
 
@@ -27,3 +25,47 @@ El Git Flow cuenta con dos branches o ramas principales: la main y el develop. A
 
 El beneficio que ofrece la forma de trabajo Git Flow es que diferentes equipos pueden trabajar simultáneamente en diferentes ramas feature. 
 
+# Propuesta de Commits
+Escribir commits **significativos** y **concisos** es clave para tener un historial de proyecto **limpio** y **comprensible**. Después de investigar sobre el tema, propongo utilizar los siguientes principios y reglas para crear **commits efectivos**:
+
+## 1. Realizar cambios _pequeños_ y _lógicos_:
+- **Ta bueno**: Agrupar cambios relacionados en un solo commit. Por ejemplo, implementar un componente/funcionalidad o corregir un error.
+
+- **Ta mal**: Combinar cambios no relacionados en un solo commit.
+
+**Ejemplo:**
+```bash
+# Bueno
+git commit -m "feat(auth): agregar flujo de inicio de sesión con OAuth2"
+# Malo
+git commit -m "agregar inicio de sesión, arreglar pie de página, actualizar estilos"
+```
+
+## 2. Escribir mensajes claros:
+Para mensajes más claros, propongo utilizar este formato para los commits:
+```bash
+<tipo>(<área>): <resumen corto>
+
+<cuerpo (opcional): Explica qué/cómo/por qué>
+```
+
+**Ejemplo:**
+```bash
+feat(auth): agregar soporte para OAuth2
+
+- Integrado Google OAuth2 para inicio de sesión
+- Actualizado servicio de autenticación para validación de tokens
+```
+
+## 3. Usar convenciones comunes de commits: 
+- **feat:** Introduce una nueva funcionalidad.
+
+- **fix:** Corrige un error.
+
+- **refactor:** Cambios en el código sin impactar la funcionalidad.
+
+- **docs:** Actualizaciones en la documentación.
+ 
+- **test:** Agrega o actualiza pruebas.
+ 
+- **chore:** Actualizaciones en tareas de construcción o dependencias 
