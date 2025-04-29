@@ -2,6 +2,19 @@ node v22.14.0
 
 https://www.google.com/url?q=https://medium.com/@yanminthwin/understanding-github-flow-and-git-flow-957bc6e12220&sa=D&source=editors&ust=1744917414774916&usg=AOvVaw3p1SF66uM-GUMNjsaf1PCh
 
+# Recursos para aprender typescript
+- https://www.typescriptlang.org/docs/
+
+# Recursos utilizados para la migración a typescript
+- https://lasse-skaalum.medium.com/migrating-a-javascript-node-js-project-to-typescript-step-by-step-guide-8279b065d4e4- https://www.typescriptlang.org/download/
+- https://nodejs.org/api/typescript.html#type-stripping
+- https://jestjs.io/docs/ecmascript-modules
+- https://eslint.org/docs/latest/use/configure/migration-guide
+- https://github.com/prettier/eslint-plugin-prettier#options
+- https://eslint.org/docs/latest/rules/
+- https://eslint.org/docs/latest/rules/no-case-declarations
+- https://nodejs.org/en/learn/typescript/run-natively
+
 # Comandos importantes de desarrollo
 - `npm run build` --> Compila los .ts a .js
 - `npm run clean` --> Limpia el dist/
