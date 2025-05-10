@@ -42,7 +42,7 @@ export class Alojamiento {
 	}
 
 	estasDisponibleEn(rangoDeFechas: RangoFechas) {
-		return !this.reservasConfirmadas().some(reserva =>
+		return !this.reservasConfirmadas().some((reserva) =>
 			reserva.rangoFechas.seSuperponeCon(rangoDeFechas)
 		);
 	}
@@ -52,7 +52,7 @@ export class Alojamiento {
 
 	reservasConfirmadas() {
 		return this.#reservas.filter(
-			reserva => reserva.estado == EstadoReserva.CONFIRMADA
+			(reserva) => reserva.estado == EstadoReserva.CONFIRMADA
 		);
 	}
 

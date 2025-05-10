@@ -110,6 +110,6 @@
     // "skipDefaultLibCheck": true,                      /* Skip type checking .d.ts files that are included with TypeScript. */
     "skipLibCheck": true                                 /* Skip type checking all .d.ts files. */
   },
-  "include": ["src/**/*.ts", "src/domain/**/*.ts", "tests/**/*.ts", "tests/domain/Notificacion.test.ts.old"],
+  "include": ["src/**/*.ts", "src/domain/**/*.ts", "tests/**/*.ts", "tests/models/entities/domain/Notificacion.test.ts.old"],
   "exclude": ["node_modules"]
 }
