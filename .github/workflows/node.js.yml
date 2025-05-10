@@ -5,11 +5,11 @@ name: Node.js CI
 
 on:
   push:
-    branches: [ "main" , "development/migrando-a-typescript"]
+    branches: [ "main" , "development/entrega2"]
     paths-ignore:
       - "*.md"  # ignorar cambios en documentaciones
   pull_request:
-    branches: [ "main" , "development/migrando-a-typescript"]
+    branches: [ "main" , "development/entrega2"]
     paths-ignore:
       - "*.md"  # ignorar cambios en documentaciones
       
