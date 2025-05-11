@@ -1,19 +1,26 @@
+import { ReservaController } from "controllers/reservaController";
+import { ReservaRepository } from "models/repositories/reservaRepository";
+
+import { Server } from "server";
+
 import dotenv from "dotenv";
-import express, { Request, Response } from "express";
+import express from "express";
+import { ReservaService } from "services/reservaService";
 
 dotenv.config();
 
 const app = express();
-const port = process.env.SERVER_PORT || 3000;
+const port: number = parseInt(process.env.SERVER_PORT || "3000");
+const server = new Server(app, port);
 
-app.get("/healthcheck", (req: Request, res: Response) => {
-	// res.send("Hello world !")
-	res.json({
-		status: "ok",
-		timestamp: new Date().toISOString()
-	});
-});
+// Configuración de dependencias
+const reservaRepo = new ReservaRepository();
+const reservaService = new ReservaService(reservaRepo);
+const reservaController = new ReservaController(reservaService);
 
-app.listen(port, () => {
-	console.log(`Server running on port ${port}`);
-});
+// Registro del controlador en el servidor
+server.setController(ReservaController, reservaController);
+
+// Configuración de rutas y lanzamiento
+server.configureRoutes();
+server.launch();

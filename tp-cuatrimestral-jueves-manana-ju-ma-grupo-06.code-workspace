@@ -11,13 +11,8 @@
 				"label": "Prepare Environment",
 				"command": "nvm",
 				"type": "shell",
-				"args": [
-					"use",
-					"22"
-				],
-				"problemMatcher": [
-					"$tsc"
-				],
+				"args": ["use", "22"],
+				"problemMatcher": ["$tsc"],
 				"presentation": {
 					"reveal": "always"
 				},
@@ -27,98 +22,67 @@
 				"label": "Build for Production",
 				"command": "npm run build",
 				"type": "process",
-				"problemMatcher": [
-					"$tsc"
-				],
+				"problemMatcher": ["$tsc"],
 				"presentation": {
 					"reveal": "always"
 				},
 				"group": "build",
-				"dependsOn": [
-					"Prepare Environment"
-				]
+				"dependsOn": ["Prepare Environment"]
 			},
 			{
 				"label": "Clean Production",
 				"command": "npm",
 				"type": "shell",
-				"args": [
-					"run",
-					"clean"
-				],
-				"problemMatcher": [
-					"$tsc"
-				],
+				"args": ["run", "clean"],
+				"problemMatcher": ["$tsc"],
 				"presentation": {
 					"reveal": "silent"
 				},
 				"group": "build",
-				"dependsOn": [
-					"Prepare Environment"
-				]
+				"dependsOn": ["Prepare Environment"]
 			},
 			{
 				"label": "Run Production",
 				"command": "npm",
 				"type": "shell",
-				"args": [
-					"run",
-					"start"
-				],
-				"problemMatcher": [
-					"$tsc"
-				],
+				"args": ["run", "start"],
+				"problemMatcher": ["$tsc"],
 				"presentation": {
 					"reveal": "always"
 				},
 				"group": "none",
-				"dependsOn": [
-					"Prepare Environment"
-				]
+				"dependsOn": ["Prepare Environment"]
 			},
 			{
 				"label": "Test",
 				"command": "npm",
 				"type": "shell",
-				"args": [
-					"test"
-				],
-				"problemMatcher": [
-					"$tsc"
-				],
+				"args": ["test"],
+				"problemMatcher": ["$tsc"],
 				"presentation": {
 					"reveal": "always"
 				},
 				"group": "build",
-				"dependsOn": [
-					"Prepare Environment"
-				]
+				"dependsOn": ["Prepare Environment"]
 			},
 			{
 				"label": "Run Development",
 				"command": "npm",
 				"type": "shell",
-				"args": [
-					"run",
-					"dev"
-				],
-				"problemMatcher": [
-					"$tsc"
-				],
+				"args": ["run", "dev"],
+				"problemMatcher": ["$tsc"],
 				"presentation": {
 					"reveal": "always"
 				},
 				"group": "none",
-				"dependsOn": [
-					"Prepare Environment"
-				]
+				"dependsOn": ["Prepare Environment"]
 			}
 		]
 	},
 	"settings": {
 		"editor.tabSize": 4,
 		"editor.codeActionsOnSave": {
-		  "source.fixAll.eslint":"always"
+			"source.fixAll.eslint": "always"
 		},
 		"eslint.validate": [
 			"javascript",
@@ -126,6 +90,5 @@
 			"typescript",
 			"typescriptreact"
 		]
-	  }
-	  
+	}
 }
