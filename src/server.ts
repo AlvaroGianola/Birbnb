@@ -1,0 +1,52 @@
+import express, { Application } from "express";
+import { registerReservaRoutes } from "routes/reservaRoutes";
+import { registerAlojamientoRoutes } from "routes/alojamientoRoutes";
+import { registerNotificacionRoutes } from "routes/notificacionRoutes";
+
+export class Server {
+	#controllers = {};
+	#app: Application;
+	port: number;
+
+	constructor(app, port = 3000) {
+		this.#app = app;
+		this.port = port;
+		this.#app.use(express.json());
+	}
+
+	get app() {
+		return this.#app;
+	}
+
+	setController(controllerClass, controller) {
+		this.#controllers[controllerClass.name] = controller;
+	}
+
+	getController(controllerClass) {
+		const controller = this.#controllers[controllerClass.name];
+		if (!controller) {
+			throw new Error("Controller missing for the given route.");
+		}
+		return controller;
+	}
+
+	configureRoutes() {
+		registerReservaRoutes(this.app, this.getController.bind(this));
+		registerAlojamientoRoutes(this.app, this.getController.bind(this));
+		registerNotificacionRoutes(this.app, this.getController.bind(this));
+	}
+
+	launch() {
+		this.app.get("/healthcheck", (req, res) => {
+			// res.send("Hello world !")
+			res.json({
+				status: "ok",
+				timestamp: new Date().toISOString()
+			});
+		});
+
+		this.app.listen(this.port, () => {
+			console.log("Server running on port " + this.port);
+		});
+	}
+}

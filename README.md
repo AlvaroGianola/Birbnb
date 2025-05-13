@@ -5,9 +5,11 @@ node v22.14.0
 https://docs.google.com/document/d/1K0WJdOpcng4Jy-1PgIMz7CTtACT4HPSiiFB3IuM3l3o/edit?tab=t.0#heading=h.zho8hjgki4ue
 
 # Recursos para aprender typescript
+
 - https://www.typescriptlang.org/docs/
 
 # Recursos utilizados para la migración a typescript
+
 - https://lasse-skaalum.medium.com/migrating-a-javascript-node-js-project-to-typescript-step-by-step-guide-8279b065d4e
 - https://www.typescriptlang.org/download/
 - https://nodejs.org/api/typescript.html#type-stripping
@@ -19,11 +21,13 @@ https://docs.google.com/document/d/1K0WJdOpcng4Jy-1PgIMz7CTtACT4HPSiiFB3IuM3l3o/
 - https://nodejs.org/en/learn/typescript/run-natively
 
 # Comandos importantes de desarrollo
+- `npm run format` --> Formatea los arhcivos según está configurado por "prettier"
+- `npm run lint` --> Corrige todos los errores que marca el linter (ESLint)
 - `npm run build` --> Compila los .ts a .js
 - `npm run clean` --> Limpia el dist/
 - `npm run start` --> Ejecuta la version compilada del index.ts
 - `npm run dev` --> Corre el index.ts directamente; esto usamos nosotros, todos los anteriores son más para producción (automatizaciones de GitHub u otros servicios que van a ejecutar nuestro producto final)
-- `npm test` --> Corre los tests con los *.test.js generados (en realidad debería correr los *.test.ts, pero por ahora dejémoslo así para ver cómo funca la compilación)
+- `npm test` --> Corre los tests con los _.test.js generados (en realidad debería correr los _.test.ts, pero por ahora dejémoslo así para ver cómo funca la compilación)
 
 # Explicación del Git Flow:
 
@@ -41,17 +45,20 @@ El Git Flow cuenta con dos branches o ramas principales: la main y el develop. A
 
 - Rama hotfix: para corregir rápidamente problemas críticos del código producción (que se encuentra en la rama main). Se originan de la rama main.
 
-El beneficio que ofrece la forma de trabajo Git Flow es que diferentes equipos pueden trabajar simultáneamente en diferentes ramas feature. 
+El beneficio que ofrece la forma de trabajo Git Flow es que diferentes equipos pueden trabajar simultáneamente en diferentes ramas feature.
 
 # Propuesta de Commits
+
 Escribir commits **significativos** y **concisos** es clave para tener un historial de proyecto **limpio** y **comprensible**. Después de investigar sobre el tema, propongo utilizar los siguientes principios y reglas para crear **commits efectivos**:
 
 ## 1. Realizar cambios _pequeños_ y _lógicos_:
+
 - **Ta bueno**: Agrupar cambios relacionados en un solo commit. Por ejemplo, implementar un componente/funcionalidad o corregir un error.
 
 - **Ta mal**: Combinar cambios no relacionados en un solo commit.
 
 **Ejemplo:**
+
 ```bash
 # Bueno
 git commit -m "feat(auth): agregar flujo de inicio de sesión con OAuth2"
@@ -60,7 +67,9 @@ git commit -m "agregar inicio de sesión, arreglar pie de página, actualizar es
 ```
 
 ## 2. Escribir mensajes claros:
+
 Para mensajes más claros, propongo utilizar este formato para los commits:
+
 ```bash
 <tipo>(<área>): <resumen corto>
 
@@ -68,6 +77,7 @@ Para mensajes más claros, propongo utilizar este formato para los commits:
 ```
 
 **Ejemplo:**
+
 ```bash
 feat(auth): agregar soporte para OAuth2
 
@@ -75,7 +85,8 @@ feat(auth): agregar soporte para OAuth2
 - Actualizado servicio de autenticación para validación de tokens
 ```
 
-## 3. Usar convenciones comunes de commits: 
+## 3. Usar convenciones comunes de commits:
+
 - **feat:** Introduce una nueva funcionalidad.
 
 - **fix:** Corrige un error.
@@ -83,7 +94,7 @@ feat(auth): agregar soporte para OAuth2
 - **refactor:** Cambios en el código sin impactar la funcionalidad.
 
 - **docs:** Actualizaciones en la documentación.
- 
+
 - **test:** Agrega o actualiza pruebas.
- 
-- **chore:** Actualizaciones en tareas de construcción o dependencias 
+
+- **chore:** Actualizaciones en tareas de construcción o dependencias
