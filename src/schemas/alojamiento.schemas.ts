@@ -32,7 +32,7 @@ export const rangoPreciosSchema = z
 		message: "min must be less than or equal to max"
 	});
 
-export const filterSchema = z
+export const alojamientoFilterSchema = z
 	.object({
 		ubicacion: ubicacionSchema.optional(),
 		rangoPrecios: rangoPreciosSchema.optional(),
