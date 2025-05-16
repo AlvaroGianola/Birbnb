@@ -1,4 +1,4 @@
-import { NotificacionController } from "controllers/notificacionController.js";
+import { NotificacionController } from "../controllers/notificacionController.js";
 
 export function registerNotificacionRoutes(app, getController) {
 	app.get("/notificaciones", (req, res) =>
