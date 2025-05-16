@@ -2,19 +2,22 @@ import { Alojamiento, Caracteristica } from "models/entities/Alojamiento";
 import { Repository } from "./Repository";
 
 export class AlojamientoRepository implements Repository {
-	findBy(filter: {
-		ubicacion?:
-			| { direccion?: string; ciudad?: string; pais?: string }
-			| { lat?: number; long?: number };
-		rangoPrecios?: { min?: number; max?: number };
-		cantHuespedesPermitidos?: number;
-		caracteristicas?: Caracteristica[];
-	}): Alojamiento[] {
+	model: number;
+
+	constructor() {
+		this.model = AlojamientoModel;
+	}
+
+	findBy(filter: AlojamientoFilter) {
+		this.model.find(filter);
 		throw new Error("Method not implemented.");
 	}
-	unaVariable: number;
 
-	constructor(unParametro: number) {
-		this.unaVariable = unParametro;
+	save() {
+		throw new Error("Method not implemented.");
+	}
+
+	deleteById(alojamiento: Alojamiento) {
+		throw new Error("Method not implemented.");
 	}
 }

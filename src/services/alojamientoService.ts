@@ -1,6 +1,6 @@
 import { AlojamientoRepository } from "models/repositories/alojamientoRepository";
 import { Service } from "./service";
-import { alojamientoFilter } from "controllers/alojamientoController";
+import { AlojamientoFilter } from "controllers/alojamientoController";
 import { Alojamiento } from "models/entities/Alojamiento";
 
 export class AlojamientoService implements Service {
@@ -10,13 +10,14 @@ export class AlojamientoService implements Service {
 		this.associatedRepository = associatedRepository;
 	}
 
-	findByFilter(filter: alojamientoFilter, pagination) {
+	findByFilter(filter: AlojamientoFilter, pagination) {
 		const page = pagination.page;
 		const limit = pagination.limit;
 		const _offset = (page - 1) * limit; // indice por donde empieza a tomar datos
 
-		const listaAlojamientos: Alojamiento[] =
-			this.associatedRepository.findBy(filter);
+		const listaAlojamientos: Alojamiento[] = this.associatedRepository
+			.findBy(filter)
+			.map((alojamiento) => alojamiento.toDTO());
 
 		const total = listaAlojamientos.length;
 		const total_pages = Math.ceil(total / limit);

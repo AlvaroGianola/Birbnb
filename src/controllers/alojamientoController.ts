@@ -98,7 +98,7 @@ const alojamientoFilterSchema = z
 		}
 	);
 
-export type alojamientoFilter = z.infer<typeof alojamientoFilterSchema>;
+export type AlojamientoFilter = z.infer<typeof alojamientoFilterSchema>;
 
 export class AlojamientoController extends Controller {
 	associatedService: AlojamientoService;
