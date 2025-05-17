@@ -83,7 +83,13 @@ const alojamientoFilterSchema = z
 export type AlojamientoFilter = z.infer<typeof alojamientoFilterSchema>;
 export type Pagination = z.infer<typeof paginationSchema>;
 
-export class AlojamientoController extends Controller {
+export class AlojamientoController {
+	alojamientoService: AlojamientoService;
+
+	constructor(alojamientoService: AlojamientoService) {
+		this.alojamientoService = alojamientoService;
+	}
+
 	findDisponibles = (req: Request, res: Response) => {
 		const resultPagination = paginationSchema.safeParse(req.query);
 		// const resultId = idTransform.safeParse(req.params.id);
@@ -98,9 +104,9 @@ export class AlojamientoController extends Controller {
 			return;
 		}
 
-		const listaPaginadaAlojamientos = this.associatedService.findByFilter(
-			resultFilter,
-			resultPagination
+		const listaPaginadaAlojamientos = this.alojamientoService.findByFilter(
+			resultFilter.data,
+			resultPagination.data
 		);
 
 		if (!listaPaginadaAlojamientos.data) {
