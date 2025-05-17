@@ -26,37 +26,19 @@ import { Controller } from "./Controller";
 // import { alojamientoFilterSchema } from "schemas/alojamiento.schemas";
 import { Caracteristica } from "models/entities/Alojamiento";
 
-const pageTransform = z.string().transform((val, ctx) => {
-	const num = Number(val);
-	if (isNaN(num)) {
-		ctx.addIssue({
-			code: "invalid_type",
-			expected: "number",
-			received: typeof val,
-			message: "id must be a number"
-		});
-		return z.NEVER;
-	}
-	return num;
-});
-
-const limitTransform = z.string().transform((val, ctx) => {
-	const num = Number(val);
-	if (isNaN(num)) {
-		ctx.addIssue({
-			code: "invalid_type",
-			expected: "number",
-			received: typeof val,
-			message: "id must be a number"
-		});
-		return z.NEVER;
-	}
-	return num;
-});
-
 const paginationSchema = z.object({
-	page: z.number().nonnegative(),
-	limit: z.number().min(1)
+	page: z.coerce
+		.number()
+		.nonnegative()
+		.refine((val) => !isNaN(val), {
+			message: "page muste be a number"
+		}),
+	limit: z.coerce
+		.number()
+		.min(1)
+		.refine((val) => !isNaN(val), {
+			message: "limit must be a number"
+		})
 });
 //.refine((data) => data.page < data.limit, {
 //	message: "limit value must be greater than page value"
