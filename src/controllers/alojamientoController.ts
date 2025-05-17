@@ -19,7 +19,7 @@
  */
 
 import { Request, Response } from "express";
-import { infer, z } from "zod";
+import { z } from "zod";
 
 import { AlojamientoService } from "services/alojamientoService";
 import { Controller } from "./Controller";
@@ -81,10 +81,9 @@ const alojamientoFilterSchema = z
 	);
 
 export type AlojamientoFilter = z.infer<typeof alojamientoFilterSchema>;
+export type Pagination = z.infer<typeof paginationSchema>;
 
 export class AlojamientoController extends Controller {
-	associatedService: AlojamientoService;
-
 	findDisponibles = (req: Request, res: Response) => {
 		const resultPagination = paginationSchema.safeParse(req.query);
 		// const resultId = idTransform.safeParse(req.params.id);

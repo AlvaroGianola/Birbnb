@@ -1,15 +1,16 @@
 import { Alojamiento, Caracteristica } from "models/entities/Alojamiento";
 import { Repository } from "./Repository";
+import { AlojamientoFilter } from "controllers/alojamientoController";
 
-export class AlojamientoRepository implements Repository {
+export class AlojamientoRepository {
 	model: number;
 
-	constructor() {
-		this.model = AlojamientoModel;
-	}
+	// constructor() {
+	// 	this.model = AlojamientoModel;
+	// }
 
-	findBy(filter: AlojamientoFilter) {
-		this.model.find(filter);
+	findAllBy(filter: AlojamientoFilter): Alojamiento[] {
+		//this.model.find(filter);
 		throw new Error("Method not implemented.");
 	}
 
