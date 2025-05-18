@@ -15,7 +15,80 @@
 
 import { ReservaService } from "services/reservaService.js";
 import { Controller } from "./Controller.js";
+import { ReservaRepository } from "models/repositories/reservaRepository.js";
+import { AlojamientoRepository } from "models/repositories/alojamientoRepository.js";
 
 export class ReservaController extends Controller {
-	associatedService: ReservaService;
+	ReservaService: ReservaService;
+	
+
+	async findById(req, res){
+		try{
+		const id = req.body.id;
+		const reserva = this.ReservaService.findById(id);
+		res.status(200).json(reserva);
+		}
+		catch(error){
+			//ver mejor el manejo de errores
+			res.status(500).json({error: "Error al encontrar la reserva",})	
+		}
+	}
+
+	async crearSegunDisponibilidad(req, res) {
+		//se fija si esta disponible en un rango de fechas y si no lo esta, se le avisa al usuario
+		try {
+			const reserva = req.body.reserva;
+			const motivo= req.body.motivo;
+			const reservaCreada = await this.ReservaService.crearSegunDisponibilidad(reserva, motivo);
+			res.status(201).json(reservaCreada);
+		}
+			
+		catch (error) {
+			//ver mejor el manejo de errores
+			
+		}
+	}
+
+	async cancelarReserva(req, res) {
+		//teniendo en cuenta que debe ser antes de la fecha de inicio
+		try {
+			const reserva= req.body.reserva;
+			const motivo= req.body.motivo;
+			const reservaCancelada = await this.ReservaService.cancelarReserva(reserva, motivo);
+			res.status(200).json(reservaCancelada);
+		}
+		catch (error) {
+			//ver mejor el manejo de errores
+			
+		}
+	}
+	
+	async consultarHistorialUsuario(req, res) {
+		//se le pasa el id del usuario y se le devuelve el historial de reservas
+		try {
+			const idUsuario = req.body.idUsuario;
+			const reservas = await this.ReservaService.consultarHistorialUsuario(idUsuario);
+			res.status(200).json(reservas);
+		}
+		catch (error) {
+			//ver mejor el manejo de errores
+			
+		}
+	}
+	async modificarReserva(req, res) {
+		//se le pasa el id de la reserva y se le devuelve la reserva modificada
+		// solo cambia si no esta confirmada \
+		try {
+			const reservaId = req.body.reservaId;
+			const motivo= req.body.motivo;
+			const reservaModificada = await this.ReservaService.modificarReserva(reservaId, motivo);
+			res.status(200).json(reservaModificada);
+		}
+		catch (error) {
+			//ver mejor el manejo de errores
+			
+		}
+
+	}
+	
 }

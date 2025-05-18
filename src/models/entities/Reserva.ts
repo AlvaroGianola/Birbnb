@@ -57,10 +57,24 @@ export class Reserva {
 		};
 	}
 }
+export class Reservas {
+	#reservas: Reserva[];
+
+	agregarReserva(reserva: Reserva) {
+		this.#reservas.push(reserva);
+	}
+
+	get reservas() {
+		return this.#reservas;
+	}
+	toDTO() {
+		return this.#reservas.map((reserva) => reserva.toDTO());
+	}
+
+}
 
 export enum EstadoReserva {
 	PENDIENTE,
 	CONFIRMADA,
 	CANCELADA,
-	ANFITRION
 }

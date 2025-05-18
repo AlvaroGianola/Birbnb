@@ -2,7 +2,7 @@ import { ReservaController } from "../controllers/reservaController.js";
 
 export function registerReservaRoutes(app, getController) {
 	app.get("/reservas", (req, res) =>
-		getController(ReservaController).findAll(req, res)
+		getController(ReservaController).consultarHistorialUsuario(req, res)
 	);
 
 	app.get("/reservas/:id", (req, res) =>
@@ -10,14 +10,14 @@ export function registerReservaRoutes(app, getController) {
 	);
 
 	app.post("/reservas", (req, res) =>
-		getController(ReservaController).create(req, res)
+		getController(ReservaController).crearSegunDisponibilidad(req, res)
 	);
 
 	app.delete("/reservas/:id", (req, res) =>
-		getController(ReservaController).delete(req, res)
+		getController(ReservaController).cancelarReserva(req, res)
 	);
 
 	app.put("/reservas/:id", (req, res) =>
-		getController(ReservaController).update(req, res)
+		getController(ReservaController).modificarReserva(req, res)
 	);
 }

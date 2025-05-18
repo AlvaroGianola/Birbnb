@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { Reserva } from '../entities/Reserva.js';
 
-export const reservaSchema = new mongoose.Schema({
+export const ReservaSchema = new mongoose.Schema({
     /*
     #fechaAlta;
     #huespedReservador;
@@ -50,4 +50,4 @@ export const reservaSchema = new mongoose.Schema({
 });
 
 // Vincular la clase Reserva con el schema
-reservaSchema.loadClass(Reserva);
+ReservaSchema.loadClass(Reserva);
