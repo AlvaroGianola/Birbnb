@@ -12,9 +12,23 @@
  *
  */
 
-import { NotificacionService } from "services/notificacionService";
-import { Controller } from "./Controller";
+import { NotificacionService } from "../services/notificacionService.js";
 
-export class NotificacionController extends Controller {
-	associatedService: NotificacionService;
+// TODO implementar middleware de errores
+export class NotificacionController {
+	notificationService: NotificacionService;
+	
+	constructor(notificationService: NotificacionService) {
+		this.notificationService = notificationService;
+	}
+
+	async findAll(req, res) {
+		const notificaciones = await this.notificationService.findAll(); 
+		res.json(notificaciones);
+	}
+
+	async findById(req, res) {
+		const notificacion = await this.notificationService.findById(req.params.id);
+		res.json(notificacion);
+	}
 }
