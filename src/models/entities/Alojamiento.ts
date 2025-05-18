@@ -109,22 +109,6 @@ export class Alojamiento {
 	get cantHuespedesMax() {
 		return this.#cantHuespedesMax;
 	}
-
-	toDTO() {
-		return {
-			anfitrion: this.#anfitrion?.nombre,
-			nombre: this.#nombre,
-			descripcion: this.#descripcion,
-			precioPorNoche: this.#precioPorNoche,
-			moneda: this.#moneda,
-			horarioCheckIn: this.#horarioCheckIn,
-			horarioCheckOut: this.#horarioCheckOut,
-			direccion: this.#direccion.toDTO(),
-			cantHuespedesMax: this.#cantHuespedesMax,
-			caracteristicas: this.#caracteristicas,
-			fotos: this.#fotos
-		};
-	}
 }
 
 export enum Caracteristica {

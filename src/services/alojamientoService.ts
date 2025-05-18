@@ -19,7 +19,7 @@ export class AlojamientoService {
 
 		const listaAlojamientos = this.alojamientoRepository
 			.findAllBy(filter)
-			.map((alojamiento) => alojamiento.toDTO());
+			.map((alojamiento) => this.toDTO(alojamiento));
 
 		const total = listaAlojamientos.length;
 		const total_pages = Math.ceil(total / limit);
@@ -41,6 +41,20 @@ export class AlojamientoService {
 			total: total,
 			total_pages: total_pages,
 			data: paginaDeListaAlojamientos
+		};
+	}
+
+	toDTO(alojamiento: Alojamiento) {
+		return {
+			anfitrion: alojamiento.anfitrion?.nombre,
+			nombre: alojamiento.nombre,
+			descripcion: alojamiento.descripcion,
+			precioPorNoche: alojamiento.precioPorNoche,
+			moneda: alojamiento.moneda,
+			horarioCheckIn: alojamiento.horarioCheckIn,
+			horarioCheckOut: alojamiento.horarioCheckOut,
+			direccion: alojamiento.direccion.toDTO(),
+			cantHuespedesMax: alojamiento.cantHuespedesMax
 		};
 	}
 }
