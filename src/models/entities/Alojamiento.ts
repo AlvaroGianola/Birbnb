@@ -41,7 +41,7 @@ export class Alojamiento {
 		this.#cantHuespedesMax = cantHuespedesMax;
 	}
 
-	estasDisponibleEn(rangoDeFechas: RangoFechas) {
+	estasDisponibleEn(rangoDeFechas: RangoFechas): boolean {
 		return !this.reservasConfirmadas().some((reserva) =>
 			reserva.rangoFechas.seSuperponeCon(rangoDeFechas)
 		);

@@ -4,6 +4,8 @@ import {
 	Pagination
 } from "controllers/alojamientoController";
 import { Alojamiento } from "models/entities/Alojamiento";
+import { Reserva } from "models/entities/Reserva";
+import { RangoFechas } from "models/entities/RangoFechas";
 
 export class AlojamientoService {
 	alojamientoRepository: AlojamientoRepository;
@@ -42,6 +44,10 @@ export class AlojamientoService {
 			total_pages: total_pages,
 			data: paginaDeListaAlojamientos
 		};
+	}
+
+	buscarDisponibilidad(reserva: Reserva, rangoFechas: RangoFechas) {
+		return reserva.alojamiento.estasDisponibleEn(rangoFechas);
 	}
 
 	toDTO(alojamiento: Alojamiento) {
