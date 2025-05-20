@@ -13,8 +13,8 @@
 
  */
 
-import { ReservaService } from "services/reservaService";
-import { Controller } from "./Controller";
+import { ReservaService } from "services/reservaService.js";
+import { Controller } from "./Controller.js";
 
 export class ReservaController extends Controller {
 	associatedService: ReservaService;

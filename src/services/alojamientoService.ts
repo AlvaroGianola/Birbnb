@@ -1,11 +1,11 @@
-import { AlojamientoRepository } from "models/repositories/alojamientoRepository";
+import { AlojamientoRepository } from "models/repositories/alojamientoRepository.js";
 import {
 	AlojamientoFilter,
 	Pagination
-} from "controllers/alojamientoController";
-import { Alojamiento } from "models/entities/Alojamiento";
-import { Reserva } from "models/entities/Reserva";
-import { RangoFechas } from "models/entities/RangoFechas";
+} from "controllers/alojamientoController.js";
+import { Alojamiento } from "models/entities/Alojamiento.js";
+import { Reserva } from "models/entities/Reserva.js";
+import { RangoFechas } from "models/entities/RangoFechas.js";
 
 export class AlojamientoService {
 	alojamientoRepository: AlojamientoRepository;

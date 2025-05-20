@@ -12,8 +12,8 @@
  *
  */
 
-import { NotificacionService } from "services/notificacionService";
-import { Controller } from "./Controller";
+import { NotificacionService } from "services/notificacionService.js";
+import { Controller } from "./Controller.js";
 
 export class NotificacionController extends Controller {
 	associatedService: NotificacionService;

@@ -1,4 +1,4 @@
-import { ReservaController } from "controllers/reservaController.js";
+import { ReservaController } from "../controllers/reservaController.js";
 
 export function registerReservaRoutes(app, getController) {
 	app.get("/reservas", (req, res) =>

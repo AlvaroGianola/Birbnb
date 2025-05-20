@@ -1,7 +1,7 @@
 import express, { Application } from "express";
-import { registerReservaRoutes } from "routes/reservaRoutes";
-import { registerAlojamientoRoutes } from "routes/alojamientoRoutes";
-import { registerNotificacionRoutes } from "routes/notificacionRoutes";
+import { registerReservaRoutes } from "./routes/reservaRoutes.js";
+import { registerAlojamientoRoutes } from "./routes/alojamientoRoutes.js";
+import { registerNotificacionRoutes } from "./routes/notificacionRoutes.js";
 
 export class Server {
 	#controllers = {};

@@ -21,6 +21,7 @@ https://docs.google.com/document/d/1K0WJdOpcng4Jy-1PgIMz7CTtACT4HPSiiFB3IuM3l3o/
 - https://nodejs.org/en/learn/typescript/run-natively
 
 # Comandos importantes de desarrollo
+
 - `npm run format` --> Formatea los arhcivos según está configurado por "prettier"
 - `npm run lint` --> Corrige todos los errores que marca el linter (ESLint)
 - `npm run build` --> Compila los .ts a .js
