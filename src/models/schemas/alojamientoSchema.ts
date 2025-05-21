@@ -1,5 +1,7 @@
 import { Alojamiento } from "models/entities/Alojamiento";
 import mongoose from "mongoose";
+import direccionSchema from "./direccionSchema";
+import fotoSchema from "./fotoSchema";
 
 const alojamientoSchema = new mongoose.Schema({
 	// #nombre: string;
@@ -18,19 +20,65 @@ const alojamientoSchema = new mongoose.Schema({
 		required: true,
 		trim: true
 	},
-	descripcion: String,
-	precioPorNoche: Number,
-	moneda: Moneda,
-	horarioCheckIn: String,
-	horarioCheckOut: String,
-	direccion: Direccion,
-	cantHuespedesMax: Number,
-	caracteristicas: Caracteristica[],
-	reservas: Reserva[],
-	fotos: Foto[],
+	descripcion: {
+		type: String, 
+		required: false
+	},
+	precioPorNoche: {
+		type: Number,
+		required: true
+	},
+	moneda: {
+		type: Number,
+		required: true,
+		validate: {
+			validator: function(v) {
+				return v>=0 && v <= 2;
+			},
+			message: "solo valores entre 0 y 2"
+		}
+	},
+	horarioCheckIn: {
+		type: String, 
+		required: true,
+		trim: true
+	},
+	horarioCheckOut: {
+		type: String, 
+		required: true,
+		trim: true,
+		validate: {
+			validator: function(v) {
+				return this.horarioCheckIn < v;
+			},
+			message: "el horario de check-out debe ser mayor que el de check-in"
+		}
+	},
+	direccion: {
+		type: direccionSchema,
+		required: true
+	},
+	cantHuespedesMax: {
+		type: Number,
+		required: true
+	},
+	caracteristicas: {
+		type: [Number],
+		required: true
+	},
+	reservas: { 
+		type:mongoose.Schema.Types.ObjectId,
+		ref: "Reserva",
+		default: []
+	},
+	fotos: {
+		type: [fotoSchema],
+		required: false,
+		default: []
+	},
 }, {
 	timestamps: true,
-	collection: "alojamiento"
+	collection: "alojamientos"
 });
 
 alojamientoSchema.loadClass(Alojamiento);

@@ -1,7 +1,6 @@
 import { Pais } from "./Pais.js";
 
 export class Ciudad {
-	id;
 	nombre;
 	pais;
 

@@ -1,15 +1,33 @@
 import { Ciudad } from "models/entities/Ciudad";
 import { Direccion } from "models/entities/Direccion";
 import mongoose from "mongoose";
+import ciudadSchema from "./ciudadSchema";
 
 const direccionSchema = new mongoose.Schema({
-	calle: String,
-	altura: Number,
-	ciudad: Ciudad,
-	latitud: Number,
-	longitud: Number
+	calle: {
+		type: String,
+		required: true
+	},
+	altura: {
+		type: Number,
+		required: true
+	},
+	ciudad: {
+		type: ciudadSchema,
+		required: true
+	},
+	latitud: {
+		type: Number,
+		required: true
+	},
+	longitud: {
+		type: Number,
+		required: true
+	}
 });
 
 direccionSchema.loadClass(Direccion);
 
-export const DireccionModel = mongoose.model("Direccion", direccionSchema);
+export default direccionSchema;
+
+// export const DireccionModel = mongoose.model("Direccion", direccionSchema);
