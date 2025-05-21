@@ -43,7 +43,7 @@ export class FactoryNotificacion {
 	static crearSegunReserva(
 		reserva: Reserva,
 		motivo: string
-	): Notificacion | undefined {
+	): Notificacion {
 		let mensaje: string;
 		const anfitrion = reserva.alojamiento.anfitrion;
 		const huesped = reserva.huespedReservador;
@@ -92,7 +92,7 @@ export class FactoryNotificacion {
 			}
 
 			default:
-				break;
+				throw new Error("Caso del factory no contemplado"); 
 		}
 	}
 }

@@ -3,6 +3,7 @@ import { Service } from "./service";
 import { FactoryNotificacion, Notificacion } from "../models/entities/Notificacion.js";
 import { NotificacionOutputDTO } from "../models/dtos/NotificacionOutputDTO.js";
 import { Reserva } from "models/entities/Reserva.js";
+import { NotFoundError } from "../errors/AppError.js";
 
 // TODO manejo de errores
 export class NotificacionService {
@@ -21,18 +22,25 @@ export class NotificacionService {
 	async findById(id: any): Promise<NotificacionOutputDTO> {
 		const notificacion: Notificacion = await this.notificationRepository.findById(id);
 
+		if (!notificacion) {
+			throw new NotFoundError(`Notificación con id ${id} no encontrado`);
+		}
+
 		return this.toDTO(notificacion);
 	}
 
 	async leerNotificacion(id: any): Promise<NotificacionOutputDTO> {
 		const notificacion: Notificacion = await this.notificationRepository.findById(id);
 
-		if(notificacion.leida) {
-			throw new Error("La notificacion ya estaba leida.");
+		if (!notificacion) {
+			throw new NotFoundError(`Notificación con id ${id} no encontrado`);
 		}
 
-		notificacion.leida=true;
-		notificacion.fechaLeida = new Date();
+		if (!notificacion.leida) {
+			notificacion.fechaLeida = new Date()
+		}
+
+		notificacion.leida = true;
 
 		const notificacionGuardada: Notificacion = await this.notificationRepository.save(notificacion);
 
