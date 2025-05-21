@@ -1,5 +1,9 @@
+
 import { Notificacion } from "../entities/Notificacion.js";
 import { NotificacionModel } from "../schemas/NotificacionSchema.js";
+
+import { Repository } from "./Repository.js";
+
 
 export class NotificacionRepository {
 	model: any;

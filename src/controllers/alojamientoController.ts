@@ -17,7 +17,9 @@
  *
  */
 
-import { AlojamientoService } from "services/alojamientoService";
+
+import { AlojamientoService } from "services/alojamientoService.js";
+
 import { Controller } from "./Controller.js";
 
 export class AlojamientoController extends Controller {

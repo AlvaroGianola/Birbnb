@@ -11,6 +11,7 @@ import { NotificacionRepository } from "./models/repositories/notificacionReposi
 import { NotificacionController } from "./controllers/notificacionController.js";
 import { NotificacionService } from "./services/notificacionService.js";
 
+
 async function main() {
 
 await MongoDBClient.connectDB();
