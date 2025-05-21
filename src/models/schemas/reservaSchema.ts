@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { Reserva } from '../entities/Reserva.js';
+import { EstadoReserva, Reserva } from '../entities/Reserva.js';
 
 export const ReservaSchema = new mongoose.Schema({
     /*
@@ -17,7 +17,7 @@ export const ReservaSchema = new mongoose.Schema({
     },
     huespedReservador: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Usuario',
+        ref: 'usuarioShcema',
         required: true
     },
     cantHuespedes: {
@@ -26,7 +26,7 @@ export const ReservaSchema = new mongoose.Schema({
     },
     alojamiento: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Alojamiento',
+        ref: 'alojamientoSchema',
         required: true
     },
     rangoFechas: {
@@ -36,7 +36,7 @@ export const ReservaSchema = new mongoose.Schema({
     },
     estado: {
         type: String,
-        enum: ['PENDIENTE', 'CONFIRMADA', 'CANCELADA'],
+        enum: EstadoReserva,
         default: 'PENDIENTE'
     },
     precioPorNoche: {
