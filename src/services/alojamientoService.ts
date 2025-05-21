@@ -50,6 +50,21 @@ export class AlojamientoService {
 		return reserva.alojamiento.estasDisponibleEn(rangoFechas);
 	}
 
+	agregarReservas(nuevaReserva: Reserva) {
+		nuevaReserva.alojamiento.agregarReserva(nuevaReserva);
+	}
+
+	borrarReservas(unaReserva: Reserva) {
+		unaReserva.alojamiento.borrarReserva(unaReserva.id);
+	}
+
+	modificarReservas(reservaModificada: Reserva) {
+		const id = reservaModificada.id;
+		const alojamiento: Alojamiento = reservaModificada.alojamiento;
+		alojamiento.borrarReserva(id);
+		alojamiento.agregarReserva(reservaModificada);
+	}
+
 	toDTO(alojamiento: Alojamiento) {
 		return {
 			anfitrion: alojamiento.anfitrion?.nombre,

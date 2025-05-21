@@ -1,3 +1,4 @@
+import { ReservaRepository } from "models/repositories/reservaRepository.js";
 import { Direccion } from "./Direccion.js";
 import { Foto } from "./Foto.js";
 import { RangoFechas } from "./RangoFechas.js";
@@ -69,12 +70,27 @@ export class Alojamiento {
 		return cantHuespedes <= this.#cantHuespedesMax;
 	}
 
-	agregarReserva(reserva: Reserva) {
+	agregarReserva(reserva: Reserva): void {
 		this.#reservas.push(reserva);
 	}
 
 	agregarCaracteristica(caracteristica: Caracteristica) {
 		this.#caracteristicas.push(caracteristica);
+	}
+
+	buscarReservaPorId(idReserva: number): Reserva {
+		return this.#reservas.find((reserva) => reserva.id === idReserva);
+	}
+
+	borrarReserva(idReserva: number): void {
+		const index = this.#reservas.findIndex(
+			(reserva) => reserva.id === idReserva
+		);
+		this.#reservas.splice(index, 1);
+	}
+
+	buscarUltimaReserva(): Reserva {
+		return this.#reservas.at(-1);
 	}
 
 	get reservas() {
