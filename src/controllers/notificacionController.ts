@@ -22,13 +22,22 @@ export class NotificacionController {
 		this.notificationService = notificationService;
 	}
 
-	async findAll(req, res) {
-		const notificaciones = await this.notificationService.findAll(); 
+	async findAllByUserId(req, res) {
+		const filters = {
+			idUsuario: req.params.id,
+			leida: req.query.leida
+		}
+		const notificaciones = await this.notificationService.findAll(filters); 
 		res.json(notificaciones);
 	}
 
 	async findById(req, res) {
 		const notificacion = await this.notificationService.findById(req.params.id);
+		res.json(notificacion);
+	}
+
+	async leerNotificacion(req, res) {
+		const notificacion = await this.notificationService.leerNotificacion(req.params.id);
 		res.json(notificacion);
 	}
 }

@@ -7,12 +7,23 @@ export class NotificacionRepository {
 	constructor() {
 		this.model = NotificacionModel;
 	}
-	async findAll(): Promise<Notificacion[]> {
-		return this.model.find();
+	async findAll(filters: any = {}): Promise<Notificacion[]> {
+		const query: any = {};
+
+		if(filters.idUsuario) {
+			query.usuario = filters.idUsuario;
+		}
+
+		if(filters.leida) {
+			query.leida = filters.leida;
+		}
+
+		return this.model.find(query);
 	}
 
 	async findById(id: any): Promise<Notificacion> {
 		const notificacion = await this.model.findById(id);
+		
 		return notificacion;
 	}
 
