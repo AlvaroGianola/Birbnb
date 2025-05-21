@@ -10,7 +10,8 @@ const direccionSchema = new mongoose.Schema({
 	},
 	altura: {
 		type: Number,
-		required: true
+		required: true,
+		min:0
 	},
 	ciudad: {
 		type: ciudadSchema,

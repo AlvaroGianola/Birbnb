@@ -26,7 +26,8 @@ const alojamientoSchema = new mongoose.Schema({
 	},
 	precioPorNoche: {
 		type: Number,
-		required: true
+		required: true,
+		min: 0
 	},
 	moneda: {
 		type: Number,
@@ -60,7 +61,8 @@ const alojamientoSchema = new mongoose.Schema({
 	},
 	cantHuespedesMax: {
 		type: Number,
-		required: true
+		required: true,
+		min:1
 	},
 	caracteristicas: {
 		type: [Number],

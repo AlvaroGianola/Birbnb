@@ -23,7 +23,8 @@ export const reservaSchema = new mongoose.Schema(
 		},
 		cantHuespedes: {
 			type: Number,
-			required: true
+			required: true,
+			min: 1
 		},
 		alojamiento: {
 			type: mongoose.Schema.Types.ObjectId,
@@ -42,7 +43,8 @@ export const reservaSchema = new mongoose.Schema(
 		},
 		precioPorNoche: {
 			type: Number,
-			required: true
+			required: true,
+			min:0
 		}
 	},
 	{
