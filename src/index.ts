@@ -7,6 +7,9 @@ import { Server } from "./server.js";
 import express from "express";
 import { ReservaService } from "./services/reservaService.js";
 import { MongoDBClient } from "./config/database.js";
+import { AlojamientoController } from "controllers/alojamientoController.js";
+import { AlojamientoRepository } from "models/repositories/alojamientoRepository.js";
+import { AlojamientoService } from "services/alojamientoService.js";
 
 async function main() {
 	await MongoDBClient.connectDB();
@@ -20,8 +23,13 @@ async function main() {
 	const reservaService = new ReservaService(reservaRepo);
 	const reservaController = new ReservaController(reservaService);
 
+	const alojamientoRepo = new AlojamientoRepository();
+	const alojamientoService = new AlojamientoService(alojamientoRepo);
+	const alojamientoController = new AlojamientoController(alojamientoService);
+
 	// Registro del controlador en el servidor
 	server.setController(ReservaController, reservaController);
+	server.setController(AlojamientoController, alojamientoController);
 
 	// Configuración de rutas y lanzamiento
 	server.configureRoutes();

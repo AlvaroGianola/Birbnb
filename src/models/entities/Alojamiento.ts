@@ -6,18 +6,19 @@ import { EstadoReserva, Reserva } from "./Reserva.js";
 import { Usuario } from "./Usuario.js";
 
 export class Alojamiento {
-	#anfitrion: Usuario;
-	#nombre: string;
-	#descripcion: string;
-	#precioPorNoche: number;
-	#moneda: Moneda;
-	#horarioCheckIn: string;
-	#horarioCheckOut: string;
-	#direccion: Direccion;
-	#cantHuespedesMax: number;
-	#caracteristicas: Caracteristica[] = [];
-	#reservas: Reserva[] = [];
-	#fotos: Foto[] = [];
+	id;
+	anfitrion: Usuario;
+	nombre: string;
+	descripcion: string;
+	precioPorNoche: number;
+	moneda: Moneda;
+	horarioCheckIn: string;
+	horarioCheckOut: string;
+	direccion: Direccion;
+	cantHuespedesMax: number;
+	caracteristicas: Caracteristica[] = [];
+	reservas: Reserva[] = [];
+	fotos: Foto[] = [];
 
 	// constructor de la clase
 	constructor(
@@ -31,15 +32,15 @@ export class Alojamiento {
 		direccion: Direccion,
 		cantHuespedesMax: number
 	) {
-		this.#anfitrion = anfitrion;
-		this.#nombre = nombre;
-		this.#descripcion = descripcion;
-		this.#precioPorNoche = precioPorNoche;
-		this.#moneda = moneda;
-		this.#horarioCheckIn = horarioCheckIn;
-		this.#horarioCheckOut = horarioCheckOut;
-		this.#direccion = direccion;
-		this.#cantHuespedesMax = cantHuespedesMax;
+		this.anfitrion = anfitrion;
+		this.nombre = nombre;
+		this.descripcion = descripcion;
+		this.precioPorNoche = precioPorNoche;
+		this.moneda = moneda;
+		this.horarioCheckIn = horarioCheckIn;
+		this.horarioCheckOut = horarioCheckOut;
+		this.direccion = direccion;
+		this.cantHuespedesMax = cantHuespedesMax;
 	}
 
 	estasDisponibleEn(rangoDeFechas: RangoFechas): boolean {
@@ -52,78 +53,45 @@ export class Alojamiento {
 	// .... : V reserva => ! ....
 
 	reservasConfirmadas() {
-		return this.#reservas.filter(
+		return this.reservas.filter(
 			(reserva) => reserva.estado == EstadoReserva.CONFIRMADA
 		);
 	}
 
 	tuPrecioEstaDentroDe(valorMinimo: number, valorMaximo: number) {
 		return (
-			this.#precioPorNoche <= valorMaximo &&
-			this.#precioPorNoche >= valorMinimo
+			this.precioPorNoche <= valorMaximo &&
+			this.precioPorNoche >= valorMinimo
 		);
 	}
 	tenesCaracteristica(caracteristica: Caracteristica) {
-		return this.#caracteristicas.includes(caracteristica);
+		return this.caracteristicas.includes(caracteristica);
 	}
 	puedenAlojarse(cantHuespedes: number) {
-		return cantHuespedes <= this.#cantHuespedesMax;
+		return cantHuespedes <= this.cantHuespedesMax;
 	}
 
 	agregarReserva(reserva: Reserva): void {
-		this.#reservas.push(reserva);
+		this.reservas.push(reserva);
 	}
 
 	agregarCaracteristica(caracteristica: Caracteristica) {
-		this.#caracteristicas.push(caracteristica);
+		this.caracteristicas.push(caracteristica);
 	}
 
 	buscarReservaPorId(idReserva: number): Reserva {
-		return this.#reservas.find((reserva) => reserva.id === idReserva);
+		return this.reservas.find((reserva) => reserva.id === idReserva);
 	}
 
 	borrarReserva(idReserva: number): void {
-		const index = this.#reservas.findIndex(
+		const index = this.reservas.findIndex(
 			(reserva) => reserva.id === idReserva
 		);
-		this.#reservas.splice(index, 1);
+		this.reservas.splice(index, 1);
 	}
 
 	buscarUltimaReserva(): Reserva {
-		return this.#reservas.at(-1);
-	}
-
-	get reservas() {
-		return this.#reservas;
-	}
-
-	get moneda() {
-		return this.#moneda;
-	}
-
-	get anfitrion() {
-		return this.#anfitrion;
-	}
-	get nombre() {
-		return this.#nombre;
-	}
-	get descripcion() {
-		return this.#descripcion;
-	}
-	get precioPorNoche() {
-		return this.#precioPorNoche;
-	}
-	get horarioCheckIn() {
-		return this.#horarioCheckIn;
-	}
-	get horarioCheckOut() {
-		return this.#horarioCheckOut;
-	}
-	get direccion() {
-		return this.#direccion;
-	}
-	get cantHuespedesMax() {
-		return this.#cantHuespedesMax;
+		return this.reservas.at(-1);
 	}
 }
 
