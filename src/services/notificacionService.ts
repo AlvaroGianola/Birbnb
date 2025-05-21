@@ -51,7 +51,6 @@ export class NotificacionService {
 		return new NotificacionOutputDTO(
 			notificacion.id,
 			notificacion.mensaje,
-			notificacion.usuario.id,
 			notificacion.fechaAlta,
 			notificacion.leida,
 			notificacion.fechaLeida
