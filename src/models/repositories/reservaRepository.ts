@@ -1,6 +1,7 @@
 import { Repository } from "./Repository.js";
 import { Reserva } from "../entities/Reserva.js";
 import { ReservaSchema } from "../schemas/reservaSchema.js";
+import {Reservas} from "../entities/Reserva.js";
 
 
 
@@ -44,9 +45,10 @@ export class ReservaRepository implements Repository {
 		const reservaActualizada = await this.model.findByIdAndUpdate(reserva._id, reserva, { new: true });
 		return reservaActualizada.toDTO();
 	}
-	async findByUsuario(id) {
+	async findByUsuario(id): Promise<Reservas> {
 		// Implementación de la lógica para encontrar todas las reservas
 		const reservas = await this.model.find({ huespedReservador: id });
+		return reservas;
 
 	}
 	

@@ -2,7 +2,7 @@ import { ReservaRepository } from "models/repositories/reservaRepository.js";
 import { Service } from "./service.js";
 import { AlojamientoService } from "./alojamientoService.js";
 import { NotificacionService } from "./notificacionService.js";
-import {Reservas} from "../entities/Reserva.js";
+import {Reservas} from "../models/entities/Reserva.js";
 
 
 export class ReservaService implements Service {
@@ -36,7 +36,7 @@ export class ReservaService implements Service {
 		if (reserva.fechaInicio > new Date()) {
 			const reservaExistente = await this.ReservaRepository.findById(reserva._id);
 			if (!reservaExistente) {
-				throw new ErrorNoExixte();
+				throw new ErrorNoExiste();
 			}
 			const reservaCancelada = await this.ReservaRepository.borrar(reserva);
 			const alojamiento = await this.AlojamientoService.borrarReservas(reservaCancelada);
@@ -49,12 +49,14 @@ export class ReservaService implements Service {
 	}
 	async consultarHistorialUsuario(idUsuario) {
 		//se le pasa el id del usuario y se le devuelve el historial de reservas
-		
+		try {
 		const reservas:Reservas = await this.ReservaRepository.findByUsuario(idUsuario);
-		if (!reservas) {
+		return reservas.toDTO();
+		}
+		catch (error) {
 			throw new ErrorNoExixte();
 		}
-		return reservas.toDTO();
+		
 	}
 
 	async modificarReserva(reserva, motivo) {
