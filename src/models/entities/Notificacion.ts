@@ -4,11 +4,12 @@ import { Reserva, EstadoReserva } from "./Reserva.js";
 // import { Date } from "date-fns";
 
 export class Notificacion {
-	#mensaje;
-	#usuario;
-	#fechaAlta;
-	#leida;
-	#fechaLeida;
+	id: Number;
+	mensaje: string;
+	usuario: Usuario;
+	fechaAlta: Date;
+	leida: boolean;
+	fechaLeida?: Date;
 
 	constructor(
 		mensaje: string,
@@ -17,28 +18,13 @@ export class Notificacion {
 		leida: boolean,
 		fechaLeida?: Date
 	) {
-		this.#mensaje = mensaje;
-		this.#usuario = usuario;
-		this.#fechaAlta = fechaAlta;
-		this.#leida = leida;
-		this.#fechaLeida = fechaLeida;
+		this.mensaje = mensaje;
+		this.usuario = usuario;
+		this.fechaAlta = fechaAlta;
+		this.leida = leida;
+		this.fechaLeida = fechaLeida;
 	}
 
-	get mensaje() {
-		return this.#mensaje;
-	}
-	get usuario() {
-		return this.#usuario;
-	}
-	get fechaAlta() {
-		return this.#fechaAlta;
-	}
-	get leida() {
-		return this.#leida;
-	}
-	get fechaLeida() {
-		return this.#fechaLeida;
-	}
 }
 
 export class FactoryNotificacion {
@@ -57,7 +43,7 @@ export class FactoryNotificacion {
 	static crearSegunReserva(
 		reserva: Reserva,
 		motivo: string
-	): Notificacion | undefined {
+	): Notificacion {
 		let mensaje: string;
 		const anfitrion = reserva.alojamiento.anfitrion;
 		const huesped = reserva.huespedReservador;
@@ -106,7 +92,7 @@ export class FactoryNotificacion {
 			}
 
 			default:
-				break;
+				throw new Error("Caso del factory no contemplado"); 
 		}
 	}
 }

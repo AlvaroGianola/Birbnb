@@ -13,7 +13,9 @@
 
  */
 
-import { ReservaService } from "services/reservaService.js";
+
+import { ReservaService } from "../services/reservaService.js";
+
 import { Controller } from "./Controller.js";
 import { ReservaRepository } from "models/repositories/reservaRepository.js";
 import { AlojamientoRepository } from "models/repositories/alojamientoRepository.js";

@@ -1,28 +1,18 @@
 export class Usuario {
-	#nombre;
-	#email;
-	#tipo;
-	#reservasIDs;
+	id;
+	nombre;
+	email;
+	tipo;
+  reservas;
 
 	constructor(nombre: string, email: string, tipo: TipoUsuario) {
-		this.#nombre = nombre;
-		this.#email = email;
-		this.#tipo = tipo;
-		this.#reservasIDs = [];
-	}
+		this.nombre = nombre;
+		this.email = email;
+		this.tipo = tipo;
+    this.reservas=[];
 
-	get nombre() {
-		return this.#nombre;
 	}
-	get email() {
-		return this.#email;
-	}
-	get tipo() {
-		return this.#tipo;
-	}
-	get reservas() {
-		return this.#reservasIDs;
-	}
+	
 	agregarReserva(reservaid) {
 		this.#reservasIDs.push(reservaid);
 	}
@@ -35,3 +25,4 @@ export enum TipoUsuario {
 	HUESPED,
 	ANFITRION
 }
+
