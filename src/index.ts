@@ -7,6 +7,10 @@ import { Server } from "./server.js";
 import express from "express";
 import { ReservaService } from "./services/reservaService.js";
 import { MongoDBClient } from "./config/database.js";
+import { NotificacionRepository } from "./models/repositories/notificacionRepository.js";
+import { NotificacionController } from "./controllers/notificacionController.js";
+import { NotificacionService } from "./services/notificacionService.js";
+
 
 async function main() {
 
@@ -21,8 +25,13 @@ const reservaRepo = new ReservaRepository();
 const reservaService = new ReservaService(reservaRepo);
 const reservaController = new ReservaController(reservaService);
 
+const notificacionRepository = new NotificacionRepository();
+const notificacionService = new NotificacionService(notificacionRepository);
+const notificacionController = new NotificacionController(notificacionService);
+
 // Registro del controlador en el servidor
 server.setController(ReservaController, reservaController);
+server.setController(NotificacionController, notificacionController);
 
 // Configuración de rutas y lanzamiento
 server.configureRoutes();

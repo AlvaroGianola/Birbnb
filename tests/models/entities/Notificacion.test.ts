@@ -1,6 +1,6 @@
 import { expect, test, describe, beforeEach } from "@jest/globals";
-import { FactoryNotificacion } from "../../domain/Notificacion.js";
-import { EstadoReserva } from "../../domain/Reserva.js";
+import { FactoryNotificacion } from "../../../src/models/entities/Notificacion.js";
+import { EstadoReserva } from "../../../src/models/entities/Reserva.js";
 
 // domain/Notificacion.test.js
 
@@ -9,7 +9,7 @@ describe("FactoryNotificacion", () => {
 
 	beforeEach(() => {
 		mockAnfitrion = { nombre: "Anfitrion 1" };
-		anfitrion = { nombre: "Anfitrion 1", email: "" };
+		const anfitrion = { nombre: "Anfitrion 1", email: "" };
 		mockHuesped = { nombre: "Huesped 1" };
 		mockAlojamiento = { anfitrion: mockAnfitrion };
 		mockReserva = {
@@ -22,10 +22,7 @@ describe("FactoryNotificacion", () => {
 
 	test("should create a notification for CANCELADA state", () => {
 		mockReserva.estado = EstadoReserva.CANCELADA;
-		const notificacion = FactoryNotificacion.crearSegunReserva(
-			mockReserva,
-			"Me arrepentí"
-		);
+		const notificacion = FactoryNotificacion.crearSegunReserva(mockReserva, "Me arrepentí");
 
 		const mensaje = JSON.parse(notificacion.mensaje);
 		expect(mensaje.estado).toBe(EstadoReserva.CANCELADA);
@@ -34,7 +31,7 @@ describe("FactoryNotificacion", () => {
 
 	test("should create a notification for CONFIRMADA state", () => {
 		mockReserva.estado = EstadoReserva.CONFIRMADA;
-		const notificacion = FactoryNotificacion.crearSegunReserva(mockReserva);
+		const notificacion = FactoryNotificacion.crearSegunReserva(mockReserva, "");
 
 		const mensaje = JSON.parse(notificacion.mensaje);
 		expect(mensaje.estado).toBe(EstadoReserva.CONFIRMADA);
@@ -43,7 +40,7 @@ describe("FactoryNotificacion", () => {
 
 	test("should create a notification for PENDIENTE state", () => {
 		mockReserva.estado = EstadoReserva.PENDIENTE;
-		const notificacion = FactoryNotificacion.crearSegunReserva(mockReserva);
+		const notificacion = FactoryNotificacion.crearSegunReserva(mockReserva, "");
 
 		const mensaje = JSON.parse(notificacion.mensaje);
 		expect(mensaje.estado).toBe(EstadoReserva.PENDIENTE);
@@ -52,10 +49,10 @@ describe("FactoryNotificacion", () => {
 		expect(mensaje.diaCheckOut).toBe("2025-10-05");
 	});
 
-	test("should return undefined for an unknown state", () => {
+	test("should throw an error for an unknown state", () => {
 		mockReserva.estado = "UNKNOWN_STATE";
-		const notificacion = FactoryNotificacion.crearSegunReserva(mockReserva);
+		const notificacion = FactoryNotificacion.crearSegunReserva(mockReserva, "");
 
-		expect(notificacion).toBeUndefined();
+		expect(notificacion).toThrow("Caso del factory no contemplado");
 	});
 });
