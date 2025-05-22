@@ -3,21 +3,21 @@ export class Usuario {
 	nombre;
 	email;
 	tipo;
-  reservas;
+  	reservasIDs;
 
 	constructor(nombre: string, email: string, tipo: TipoUsuario) {
 		this.nombre = nombre;
 		this.email = email;
 		this.tipo = tipo;
-    this.reservas=[];
+    	this.reservasIDs=[];
 
 	}
 	
 	agregarReserva(reservaid) {
-		this.#reservasIDs.push(reservaid);
+		this.reservasIDs.push(reservaid);
 	}
 	eliminarReserva(reservaid) {
-		this.#reservasIDs = this.#reservasIDs.deleteOne({_id:reservaid});
+		this.reservasIDs = this.reservasIDs.deleteOne({_id:reservaid});
 	}
 }
 

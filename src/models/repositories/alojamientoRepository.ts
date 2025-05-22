@@ -1,9 +1,9 @@
 import { Repository } from "./Repository.js";
 
 export class AlojamientoRepository implements Repository {
-	unaVariable: number;
+	unaVariable: any;
 
-	constructor(unParametro: number) {
+	constructor(unParametro: any) {
 		this.unaVariable = unParametro;
 	}
 }

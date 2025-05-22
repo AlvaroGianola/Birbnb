@@ -2,7 +2,10 @@ import { ReservaRepository } from "models/repositories/reservaRepository.js";
 import { Service } from "./service.js";
 import { AlojamientoService } from "./alojamientoService.js";
 import { NotificacionService } from "./notificacionService.js";
-import {Reservas} from "../models/entities/Reserva.js";
+
+import {Reserva} from "../models/entities/Reserva.js";
+import { NotFoundError, ErrorReservaYaConfirmada } from "errors/AppError.js";
+
 
 
 export class ReservaService implements Service {
@@ -36,7 +39,7 @@ export class ReservaService implements Service {
 		if (reserva.fechaInicio > new Date()) {
 			const reservaExistente = await this.ReservaRepository.findById(reserva._id);
 			if (!reservaExistente) {
-				throw new ErrorNoExiste();
+				throw new NotFoundError();
 			}
 			const reservaCancelada = await this.ReservaRepository.borrar(reserva);
 			const alojamiento = await this.AlojamientoService.borrarReservas(reservaCancelada);
@@ -44,17 +47,18 @@ export class ReservaService implements Service {
 			return reservaCancelada.toDTO();
 		}
 		else {
-			throw new ErrorReservaIniciada();
+			throw new ErrorReservaYaConfirmada();
+
 		}
 	}
 	async consultarHistorialUsuario(idUsuario) {
 		//se le pasa el id del usuario y se le devuelve el historial de reservas
 		try {
-		const reservas:Reservas = await this.ReservaRepository.findByUsuario(idUsuario);
-		return reservas.toDTO();
+		const reservas:Reserva[] = await this.ReservaRepository.findByUsuario(idUsuario);
+		return reservas.map((reserva) => this.toDTO(reserva));
 		}
 		catch (error) {
-			throw new ErrorNoExixte();
+			throw new NotFoundError();
 		}
 		
 	}
@@ -64,7 +68,7 @@ export class ReservaService implements Service {
 		// por ahora solo cambiar si no esta confirmada
 		const reservaVieja = await this.ReservaRepository.findById(reserva._id);
 		if (!reservaVieja) {
-			throw new ErrorNoExixte();
+			throw new NotFoundError();
 		}
 		if (reserva.estado === 'PENDIENTE') {
 			const reservaModificada = await this.ReservaRepository.update(reserva);
@@ -77,6 +81,21 @@ export class ReservaService implements Service {
 		// de alguna forma tenes que cancelar la reserva ver si esta disponible y si no lo esta volver a crear exactamente igual que antes 
 
 	}
+
 	
+		toDTO(reserva: Reserva) {
+			return {
+				fechaAlta: reserva.fechaAlta,
+				huespedReservador: reserva.huespedReservador?.nombre,
+				cantHuespedes: reserva.cantHuespedes,
+				alojamiento: reserva.alojamiento?.nombre,
+				rangoFechas: {
+					fechaInicio: reserva.rangoFechas?.fechaInicio,
+					fechaFin: reserva.rangoFechas?.fechaFin
+				},
+				estado: reserva.estado,
+				precioPorNoche: reserva.precioPorNoche
+			};
+		}
 }
 

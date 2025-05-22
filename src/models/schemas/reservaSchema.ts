@@ -51,3 +51,4 @@ export const ReservaSchema = new mongoose.Schema({
 
 // Vincular la clase Reserva con el schema
 ReservaSchema.loadClass(Reserva);
+export const ReservaModel = mongoose.model('Reserva', ReservaSchema);
