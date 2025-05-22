@@ -25,7 +25,7 @@ export function buildTestApp() {
 		alojamientoService,
 		notificacionService
 	);
-	const reservaController = new ReservaController();
+	const reservaController = new ReservaController(reservaService);
 
 	// Inyectamos el controller al server
 	server.setController(ReservaController, reservaController);

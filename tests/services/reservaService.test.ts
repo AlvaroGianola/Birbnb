@@ -4,6 +4,7 @@ import { ReservaService } from "../../src/services/reservaService";
 import { ReservaRepository } from "../../src/models/repositories/reservaRepository";
 import { AlojamientoService } from "../../src/services/alojamientoService";
 import { NotificacionService } from "../../src/services/notificacionService.js";
+import { Reserva } from "models/entities/Reserva.js";
 
 describe("ReservaService", () => {
 	let reservaService: ReservaService;
@@ -91,11 +92,12 @@ describe("ReservaService", () => {
 		});
 
 		it("lanza error si no hay disponibilidad", async () => {
-			const reserva = {
+			const reserva = new Reserva(
+
 				alojamiento: "a1",
 				fechaInicio: new Date("2025-06-01"),
 				fechaFin: new Date("2025-06-10")
-			};
+			);
 
 			mockAlojamientoService.buscarDisponibilidad = jest
 				.fn()
