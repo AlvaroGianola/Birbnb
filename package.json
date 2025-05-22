@@ -12,7 +12,8 @@
 		"build": "tsc --build --force ",
 		"test": "npm run build && npm run testDist",
 		"start": "node -r tsconfig-paths/register dist/src/index.js",
-		"dev": "tsx watch src/index.ts"
+		"dev": "tsx watch src/index.ts",
+		"seed": "tsx src/seed.ts"
 	},
 	"repository": {
 		"type": "git",
