@@ -48,8 +48,11 @@ export class AlojamientoService {
 		};
 	}
 
-	async buscarDisponibilidad(reserva: Reserva, rangoFechas: RangoFechas) {
-		return reserva.alojamiento.estasDisponibleEn(rangoFechas);
+	async buscarDisponibilidad(
+		alojamiento: Alojamiento,
+		rangoFechas: RangoFechas
+	) {
+		return alojamiento.estasDisponibleEn(rangoFechas);
 	}
 
 	async agregarReservas(nuevaReserva: Reserva) {

@@ -29,3 +29,9 @@ export class ConflictError extends AppError {
 		super(message, 409);
 	}
 }
+
+export class ErrorReservaYaConfirmada extends AppError {
+	constructor(message = "Reserva ya confirmada") {
+		super(message, 400);
+	}
+}
