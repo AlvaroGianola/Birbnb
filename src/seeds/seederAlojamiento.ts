@@ -87,7 +87,7 @@ export async function plantarAlojamientoSeeds() {
 		150,
 		Moneda.PESO_ARG,
 		"16:00",
-		"11:00",
+		"22:00",
 		new Direccion(
 			"Camino del Bosque",
 			77,
@@ -105,7 +105,7 @@ export async function plantarAlojamientoSeeds() {
 		250,
 		Moneda.DOLAR_USA,
 		"12:00",
-		"10:00",
+		"22:00",
 		new Direccion(
 			"Gorriti",
 			6000,
@@ -123,7 +123,7 @@ export async function plantarAlojamientoSeeds() {
 		50,
 		Moneda.PESO_ARG,
 		"10:00",
-		"23:00",
+		"24:00",
 		new Direccion(
 			"San Martín",
 			1234,
@@ -141,7 +141,7 @@ export async function plantarAlojamientoSeeds() {
 		120,
 		Moneda.DOLAR_USA,
 		"13:00",
-		"11:00",
+		"24:00",
 		new Direccion(
 			"Gran Vía",
 			45,
@@ -159,7 +159,7 @@ export async function plantarAlojamientoSeeds() {
 		80,
 		Moneda.DOLAR_USA,
 		"15:00",
-		"10:00",
+		"24:00",
 		new Direccion(
 			"Ruta 40",
 			500,
