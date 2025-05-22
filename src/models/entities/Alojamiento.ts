@@ -1,4 +1,3 @@
-import { ReservaRepository } from "models/repositories/reservaRepository.js";
 import { Direccion } from "./Direccion.js";
 import { Foto } from "./Foto.js";
 import { RangoFechas } from "./RangoFechas.js";
