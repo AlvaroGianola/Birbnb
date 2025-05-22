@@ -1,4 +1,3 @@
-import { Ciudad } from "models/entities/Ciudad";
 import { Direccion } from "models/entities/Direccion";
 import mongoose from "mongoose";
 import ciudadSchema from "./ciudadSchema";

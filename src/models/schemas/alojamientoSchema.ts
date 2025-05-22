@@ -16,6 +16,7 @@ const alojamientoSchema = new mongoose.Schema(
 		// #caracteristicas: Caracteristica[] = [];
 		// #reservas: Reserva[] = [];
 		// #fotos: Foto[] = [];
+		anfitrion: Usuario,
 		nombre: {
 			type: String,
 			required: true,
