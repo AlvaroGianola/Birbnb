@@ -62,19 +62,12 @@ const rangoPreciosSchema = z
 		message: "min must be less than or equal to max"
 	});
 
-const alojamientoFilterSchema = z
-	.object({
-		direccion: direccionSchema.optional(),
-		rangoPrecios: rangoPreciosSchema.optional(),
-		cantHuespedesMax: z.number().min(1).optional(),
-		caracteristicas: z.array(z.nativeEnum(Caracteristica)).optional()
-	})
-	.refine(
-		(data) => Object.values(data).some((value) => value !== undefined),
-		{
-			message: "At least one field must be provided"
-		}
-	);
+const alojamientoFilterSchema = z.object({
+	direccion: direccionSchema.optional(),
+	rangoPrecios: rangoPreciosSchema.optional(),
+	cantHuespedesMax: z.number().min(1).optional(),
+	caracteristicas: z.array(z.nativeEnum(Caracteristica)).optional()
+}); // si el filter esta vacio, entonces se traen todos los elementos.
 
 export type AlojamientoFilter = z.infer<typeof alojamientoFilterSchema>;
 export type Pagination = z.infer<typeof paginationSchema>;
