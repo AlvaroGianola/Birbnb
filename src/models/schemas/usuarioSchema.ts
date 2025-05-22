@@ -1,22 +1,38 @@
-import { TipoUsuario, Usuario } from "../entities/Usuario.js";
+import { Usuario } from "models/entities/Usuario";
 import mongoose from "mongoose";
 
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const usuarioSchema = new mongoose.Schema({
-    nombre: {
-        type: String
-    },
-    email: {
-        type: String
-    },
-    tipo: {
-        type: TipoUsuario
-    }
-},
-{
-    timestamps: true,
-    collection: 'usuarios'
-})
+	nombre: {
+		type: String,
+		required: [true, "Debe ingresar un nombre"],
+		validation: {
+			validator: function (v) {
+				return v.length > 3;
+			},
+			message: "Nombre de usuario debe tener más de 3 caracteres."
+		}
+	},
+	email: {
+		type: String,
+		required: [true, "Debe ingresar un email."],
+		unique: true,
+		trim: true,
+		lowercase: true,
+		match: [emailRegex, "Ingrese un email válido."]
+	},
+	tipo: {
+		type: Number,
+		required: [
+			true,
+			"Se espera especificar un tipo de usuario. \n0: HUESPED, 1: ANFITRION"
+		],
+		min: 0,
+		max: 1
+	}
+});
 
-usuarioSchema.loadClass(Usuario)
+usuarioSchema.loadClass(Usuario);
 
-export const UsuarioModel = mongoose.model('usuario', usuarioSchema); 
+export default usuarioSchema;

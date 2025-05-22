@@ -1,5 +1,9 @@
 import { Repository } from "models/repositories/Repository";
 
-export interface Service {
+export abstract class Service {
 	associatedRepository: Repository;
+
+	constructor(associatedRepository: Repository) {
+		this.associatedRepository = associatedRepository;
+	}
 }

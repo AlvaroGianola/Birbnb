@@ -11,30 +11,42 @@ import { NotificacionRepository } from "./models/repositories/notificacionReposi
 import { NotificacionController } from "./controllers/notificacionController.js";
 import { NotificacionService } from "./services/notificacionService.js";
 
+import { AlojamientoController } from "controllers/alojamientoController.js";
+import { AlojamientoRepository } from "models/repositories/alojamientoRepository.js";
+import { AlojamientoService } from "services/alojamientoService.js";
 
 async function main() {
+	await MongoDBClient.connectDB();
 
-await MongoDBClient.connectDB();
+	const app = express();
+	const port: number = parseInt(process.env.SERVER_PORT || "3000");
+	const server = new Server(app, port);
 
-const app = express();
-const port: number = parseInt(process.env.SERVER_PORT || "3000");
-const server = new Server(app, port);
+	// Configuración de dependencias
+	const reservaRepo = new ReservaRepository();
+	const reservaService = new ReservaService(reservaRepo);
+	const reservaController = new ReservaController(reservaService);
 
-// Configuración de dependencias
-const reservaRepo = new ReservaRepository();
-const reservaService = new ReservaService(reservaRepo);
-const reservaController = new ReservaController(reservaService);
+	const notificacionRepository = new NotificacionRepository();
+	const notificacionService = new NotificacionService(notificacionRepository);
+	const notificacionController = new NotificacionController(
+		notificacionService
+	);
+	const alojamientoRepo = new AlojamientoRepository();
+	const alojamientoService = new AlojamientoService(alojamientoRepo);
+	const alojamientoController = new AlojamientoController(alojamientoService);
 
-const notificacionRepository = new NotificacionRepository();
-const notificacionService = new NotificacionService(notificacionRepository);
-const notificacionController = new NotificacionController(notificacionService);
+	// Registro del controlador en el servidor
+	server.setController(ReservaController, reservaController);
+	server.setController(NotificacionController, notificacionController);
+	// Registro del controlador en el servidor
+	server.setController(ReservaController, reservaController);
+	server.setController(AlojamientoController, alojamientoController);
 
-// Registro del controlador en el servidor
-server.setController(ReservaController, reservaController);
-server.setController(NotificacionController, notificacionController);
-
-// Configuración de rutas y lanzamiento
-server.configureRoutes();
-server.launch();
+	// Configuración de rutas y lanzamiento
+	server.configureRoutes();
+	server.launch();
 }
-main().catch((error) => {console.error("Error en la inicialización de la aplicación:", error);});
+main().catch((error) => {
+	console.error("Error en la inicialización de la aplicación:", error);
+});

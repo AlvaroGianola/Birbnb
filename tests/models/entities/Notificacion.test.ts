@@ -22,7 +22,10 @@ describe("FactoryNotificacion", () => {
 
 	test("should create a notification for CANCELADA state", () => {
 		mockReserva.estado = EstadoReserva.CANCELADA;
-		const notificacion = FactoryNotificacion.crearSegunReserva(mockReserva, "Me arrepentí");
+		const notificacion = FactoryNotificacion.crearSegunReserva(
+			mockReserva,
+			"Me arrepentí"
+		);
 
 		const mensaje = JSON.parse(notificacion.mensaje);
 		expect(mensaje.estado).toBe(EstadoReserva.CANCELADA);
@@ -31,7 +34,10 @@ describe("FactoryNotificacion", () => {
 
 	test("should create a notification for CONFIRMADA state", () => {
 		mockReserva.estado = EstadoReserva.CONFIRMADA;
-		const notificacion = FactoryNotificacion.crearSegunReserva(mockReserva, "");
+		const notificacion = FactoryNotificacion.crearSegunReserva(
+			mockReserva,
+			""
+		);
 
 		const mensaje = JSON.parse(notificacion.mensaje);
 		expect(mensaje.estado).toBe(EstadoReserva.CONFIRMADA);
@@ -40,7 +46,10 @@ describe("FactoryNotificacion", () => {
 
 	test("should create a notification for PENDIENTE state", () => {
 		mockReserva.estado = EstadoReserva.PENDIENTE;
-		const notificacion = FactoryNotificacion.crearSegunReserva(mockReserva, "");
+		const notificacion = FactoryNotificacion.crearSegunReserva(
+			mockReserva,
+			""
+		);
 
 		const mensaje = JSON.parse(notificacion.mensaje);
 		expect(mensaje.estado).toBe(EstadoReserva.PENDIENTE);
@@ -51,7 +60,10 @@ describe("FactoryNotificacion", () => {
 
 	test("should throw an error for an unknown state", () => {
 		mockReserva.estado = "UNKNOWN_STATE";
-		const notificacion = FactoryNotificacion.crearSegunReserva(mockReserva, "");
+		const notificacion = FactoryNotificacion.crearSegunReserva(
+			mockReserva,
+			""
+		);
 
 		expect(notificacion).toThrow("Caso del factory no contemplado");
 	});

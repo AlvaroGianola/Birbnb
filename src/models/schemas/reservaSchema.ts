@@ -1,8 +1,9 @@
-import mongoose from 'mongoose';
-import { EstadoReserva, Reserva } from '../entities/Reserva.js';
+import mongoose from "mongoose";
+import { Reserva } from "../entities/Reserva.js";
 
-export const ReservaSchema = new mongoose.Schema({
-    /*
+export const reservaSchema = new mongoose.Schema(
+	{
+		/*
     #fechaAlta;
     #huespedReservador;
     #cantHuespedes;
@@ -11,44 +12,48 @@ export const ReservaSchema = new mongoose.Schema({
     #estado;
     #precioPorNoche;
     */
-    fechaAlta: {
-        type: Date,
-        default: Date.now
-    },
-    huespedReservador: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'usuarioShcema',
-        required: true
-    },
-    cantHuespedes: {
-        type: Number,
-        required: true,
-    },
-    alojamiento: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'alojamientoSchema',
-        required: true
-    },
-    rangoFechas: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'RangoFechas',
-        required: true
-    },
-    estado: {
-        type: String,
-        enum: EstadoReserva,
-        default: 'PENDIENTE'
-    },
-    precioPorNoche: {
-        type: Number,
-        required: true
-    },
-}, 
-{
-    timestamps: true,
-    collection: 'reservas'
-});
+		fechaAlta: {
+			type: Date,
+			default: Date.now
+		},
+		huespedReservador: {
+			type: mongoose.Schema.Types.ObjectId,
+			ref: "Usuario",
+			required: true
+		},
+		cantHuespedes: {
+			type: Number,
+			required: true,
+			min: 1
+		},
+		alojamiento: {
+			type: mongoose.Schema.Types.ObjectId,
+			ref: "Alojamiento",
+			required: true
+		},
+		rangoFechas: {
+			type: mongoose.Schema.Types.ObjectId,
+			ref: "RangoFechas",
+			required: true
+		},
+		estado: {
+			type: String,
+			enum: ["PENDIENTE", "CONFIRMADA", "CANCELADA"],
+			default: "PENDIENTE"
+		},
+		precioPorNoche: {
+			type: Number,
+			required: true,
+			min: 0
+		}
+	},
+	{
+		timestamps: true,
+		collection: "reservas"
+	}
+);
 
 // Vincular la clase Reserva con el schema
-ReservaSchema.loadClass(Reserva);
-export const ReservaModel = mongoose.model('Reserva', ReservaSchema);
+reservaSchema.loadClass(Reserva);
+
+export const ReservaModel = mongoose.model("Reserva", reservaSchema);
