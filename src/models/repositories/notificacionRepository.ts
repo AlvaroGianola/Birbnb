@@ -3,7 +3,7 @@ import { Notificacion } from "../entities/Notificacion.js";
 import { Model } from "mongoose";
 
 export class NotificacionRepository {
-	model: Model;
+	model;
 
 	constructor() {
 		this.model = NotificacionModel;
