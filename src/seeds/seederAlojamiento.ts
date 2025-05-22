@@ -80,6 +80,96 @@ export async function plantarAlojamientoSeeds() {
 		5
 	);
 
+	alojs[3] = new Alojamiento(
+		new Usuario("sofia", "sofia@gmail.com", TipoUsuario.ANFITRION),
+		"Cabaña en el Bosque",
+		"Cabaña rústica rodeada de árboles",
+		150,
+		Moneda.PESO_ARG,
+		"16:00",
+		"11:00",
+		new Direccion(
+			"Camino del Bosque",
+			77,
+			new Ciudad("El Bolsón", new Pais("Argentina")),
+			-41.9645,
+			-71.5333
+		),
+		6
+	);
+
+	alojs[4] = new Alojamiento(
+		new Usuario("lucas", "lucas@gmail.com", TipoUsuario.ANFITRION),
+		"Loft Palermo",
+		"Moderno loft en el corazón de Palermo",
+		250,
+		Moneda.DOLAR_USA,
+		"12:00",
+		"10:00",
+		new Direccion(
+			"Gorriti",
+			6000,
+			new Ciudad("Buenos Aires", new Pais("Argentina")),
+			-34.5895,
+			-58.4302
+		),
+		2
+	);
+
+	alojs[5] = new Alojamiento(
+		new Usuario("ana", "ana@gmail.com", TipoUsuario.ANFITRION),
+		"Hostel Centro",
+		"Hostel económico en el centro de la ciudad",
+		50,
+		Moneda.PESO_ARG,
+		"10:00",
+		"23:00",
+		new Direccion(
+			"San Martín",
+			1234,
+			new Ciudad("Córdoba", new Pais("Argentina")),
+			-31.4167,
+			-64.1833
+		),
+		30
+	);
+
+	alojs[6] = new Alojamiento(
+		new Usuario("marco", "marco@gmail.com", TipoUsuario.ANFITRION),
+		"Apartamento Madrid",
+		"Apartamento céntrico y luminoso",
+		120,
+		Moneda.DOLAR_USA,
+		"13:00",
+		"11:00",
+		new Direccion(
+			"Gran Vía",
+			45,
+			new Ciudad("Madrid", new Pais("España")),
+			40.42,
+			-3.705
+		),
+		3
+	);
+
+	alojs[7] = new Alojamiento(
+		new Usuario("emily", "emily@gmail.com", TipoUsuario.ANFITRION),
+		"Tiny House",
+		"Pequeña casa moderna ideal para parejas",
+		80,
+		Moneda.DOLAR_USA,
+		"15:00",
+		"10:00",
+		new Direccion(
+			"Ruta 40",
+			500,
+			new Ciudad("San Martín de los Andes", new Pais("Argentina")),
+			-40.1579,
+			-71.3534
+		),
+		2
+	);
+
 	const alojRepo = new AlojamientoRepository();
 
 	alojs.forEach(async (aloj) => {
