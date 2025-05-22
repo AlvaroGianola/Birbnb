@@ -1,18 +1,11 @@
 import { Pais } from "./Pais.js";
 
 export class Ciudad {
-	#nombre;
-	#pais;
+	nombre;
+	pais;
 
 	constructor(nombre: string, pais: Pais) {
-		this.#nombre = nombre;
-		this.#pais = pais;
-	}
-
-	get nombre() {
-		return this.#nombre;
-	}
-	get pais() {
-		return this.#pais;
+		this.nombre = nombre;
+		this.pais = pais;
 	}
 }

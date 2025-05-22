@@ -1,6 +1,9 @@
 import { NotificacionRepository } from "../models/repositories/notificacionRepository.js";
 import { Service } from "./service";
-import { FactoryNotificacion, Notificacion } from "../models/entities/Notificacion.js";
+import {
+	FactoryNotificacion,
+	Notificacion
+} from "../models/entities/Notificacion.js";
 import { NotificacionOutputDTO } from "../models/dtos/NotificacionOutputDTO.js";
 import { Reserva } from "models/entities/Reserva.js";
 import { NotFoundError } from "../errors/AppError.js";
@@ -14,13 +17,15 @@ export class NotificacionService {
 	}
 
 	async findAll(filters = {}): Promise<NotificacionOutputDTO[]> {
-		const notificaciones: Notificacion[] = await this.notificationRepository.findAll(filters);
+		const notificaciones: Notificacion[] =
+			await this.notificationRepository.findAll(filters);
 
-		return notificaciones.map(n => this.toDTO(n));
+		return notificaciones.map((n) => this.toDTO(n));
 	}
 
 	async findById(id: any): Promise<NotificacionOutputDTO> {
-		const notificacion: Notificacion = await this.notificationRepository.findById(id);
+		const notificacion: Notificacion =
+			await this.notificationRepository.findById(id);
 
 		if (!notificacion) {
 			throw new NotFoundError(`Notificación con id ${id} no encontrado`);
@@ -30,32 +35,40 @@ export class NotificacionService {
 	}
 
 	async leerNotificacion(id: any): Promise<NotificacionOutputDTO> {
-		const notificacion: Notificacion = await this.notificationRepository.findById(id);
+		const notificacion: Notificacion =
+			await this.notificationRepository.findById(id);
 
 		if (!notificacion) {
 			throw new NotFoundError(`Notificación con id ${id} no encontrado`);
 		}
 
 		if (!notificacion.leida) {
-			notificacion.fechaLeida = new Date()
+			notificacion.fechaLeida = new Date();
 		}
 
 		notificacion.leida = true;
 
-		const notificacionGuardada: Notificacion = await this.notificationRepository.save(notificacion);
+		const notificacionGuardada: Notificacion =
+			await this.notificationRepository.save(notificacion);
 
 		return this.toDTO(notificacionGuardada);
 	}
 
-	async crear(reserva: Reserva, motivo: string): Promise<NotificacionOutputDTO> {
-		const notificacion = FactoryNotificacion.crearSegunReserva(reserva, motivo);
-		const nuevaNotificacion: Notificacion = await this.notificationRepository.save(notificacion);
+	async crear(
+		reserva: Reserva,
+		motivo: string
+	): Promise<NotificacionOutputDTO> {
+		const notificacion = FactoryNotificacion.crearSegunReserva(
+			reserva,
+			motivo
+		);
+		const nuevaNotificacion: Notificacion =
+			await this.notificationRepository.save(notificacion);
 
 		return this.toDTO(nuevaNotificacion);
 	}
 
 	toDTO(notificacion: Notificacion) {
-
 		return new NotificacionOutputDTO(
 			notificacion.id,
 			notificacion.mensaje,

@@ -40,6 +40,8 @@ export default defineConfig([
 			"@typescript-eslint/no-explicit-any": "warn",
 			"arrow-body-style": "off",
 			"prefer-arrow-callback": "off"
-		}
+		},
+
+		ignores: ["build/", "dist/"]
 	}
 ]);

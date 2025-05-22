@@ -1,9 +1,7 @@
-
 import { Notificacion } from "../entities/Notificacion.js";
 import { NotificacionModel } from "../schemas/NotificacionSchema.js";
 
 import { Repository } from "./Repository.js";
-
 
 export class NotificacionRepository {
 	model: any;
@@ -14,11 +12,11 @@ export class NotificacionRepository {
 	async findAll(filters: any = {}): Promise<Notificacion[]> {
 		const query: any = {};
 
-		if(filters.idUsuario) {
+		if (filters.idUsuario) {
 			query.usuario = filters.idUsuario;
 		}
 
-		if(filters.leida) {
+		if (filters.leida) {
 			query.leida = filters.leida;
 		}
 
@@ -27,23 +25,23 @@ export class NotificacionRepository {
 
 	async findById(id: any): Promise<Notificacion> {
 		const notificacion = await this.model.findById(id);
-		
+
 		return notificacion;
 	}
 
 	async save(notificacion: any): Promise<Notificacion> {
-		if(notificacion.id) {
+		if (notificacion.id) {
 			const notificacionActualizada = await this.model.findByIdAndUpdate(
 				notificacion.id,
 				notificacion,
-				{ new: true, runValidators: true}
+				{ new: true, runValidators: true }
 			);
 
 			return notificacionActualizada;
 		} else {
 			const nuevaNotificacion = new this.model(notificacion);
 			const notificacionGuardada = await nuevaNotificacion.save();
-			
+
 			return notificacionGuardada;
 		}
 	}

@@ -24,7 +24,6 @@ export class Notificacion {
 		this.leida = leida;
 		this.fechaLeida = fechaLeida;
 	}
-
 }
 
 export class FactoryNotificacion {
@@ -40,10 +39,7 @@ export class FactoryNotificacion {
 		);
 	}
 
-	static crearSegunReserva(
-		reserva: Reserva,
-		motivo: string
-	): Notificacion {
+	static crearSegunReserva(reserva: Reserva, motivo: string): Notificacion {
 		let mensaje: string;
 		const anfitrion = reserva.alojamiento.anfitrion;
 		const huesped = reserva.huespedReservador;
@@ -92,7 +88,7 @@ export class FactoryNotificacion {
 			}
 
 			default:
-				throw new Error("Caso del factory no contemplado"); 
+				throw new Error("Caso del factory no contemplado");
 		}
 	}
 }

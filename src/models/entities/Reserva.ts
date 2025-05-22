@@ -3,13 +3,14 @@ import { RangoFechas } from "./RangoFechas.js";
 import { Usuario } from "./Usuario.js";
 
 export class Reserva {
-	#fechaAlta;
-	#huespedReservador;
-	#cantHuespedes;
-	#alojamiento;
+	#id: number;
+	#fechaAlta: Date;
+	#huespedReservador: Usuario;
+	#cantHuespedes: number;
+	#alojamiento: Alojamiento;
 	#rangoFechas: RangoFechas;
-	#estado;
-	#precioPorNoche;
+	#estado: EstadoReserva;
+	#precioPorNoche: number;
 
 	constructor(
 		huespedReservador: Usuario,
@@ -19,19 +20,27 @@ export class Reserva {
 		estado: EstadoReserva,
 		precioPorNoche: number
 	) {
-		this.#fechaAlta = new Date();
 		this.#huespedReservador = huespedReservador;
 		this.#cantHuespedes = cantHuespedes;
 		this.#alojamiento = alojamiento;
 		this.#rangoFechas = rangoFechas;
 		this.#estado = estado;
 		this.#precioPorNoche = precioPorNoche;
+		this.#fechaAlta = new Date();
+		this.#id = this.asignarId();
+	}
+
+	asignarId() {
+		return this.alojamiento.buscarUltimaReserva().id; // manera algo ineficiente creo, pero resuelve por ahora.
 	}
 
 	actualizarEstado(nuevoEstado: EstadoReserva) {
 		this.#estado = nuevoEstado;
 	}
 
+	get id() {
+		return this.#id;
+	}
 	get estado() {
 		return this.#estado;
 	}
@@ -44,13 +53,16 @@ export class Reserva {
 	get huespedReservador() {
 		return this.#huespedReservador;
 	}
+	get fechaAlta() {
+		return this.#fechaAlta;
+	}
 
 	toDTO() {
 		return {
 			fechaAlta: this.#fechaAlta,
 			huespedReservador: this.#huespedReservador?.nombre,
 			cantHuespedes: this.#cantHuespedes,
-			alojamiento: this.#alojamiento.toDTO(),
+			alojamiento: this.#alojamiento,
 			rangoFechas: this.#rangoFechas.toDTO(),
 			estado: this.#estado,
 			precioPorNoche: this.#precioPorNoche

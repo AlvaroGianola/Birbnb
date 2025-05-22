@@ -1,8 +1,7 @@
 export class Usuario {
-	id;
-	nombre;
-	email;
-	tipo;
+	nombre: string;
+	email: string;
+	tipo: TipoUsuario;
 
 	constructor(nombre: string, email: string, tipo: TipoUsuario) {
 		this.nombre = nombre;
