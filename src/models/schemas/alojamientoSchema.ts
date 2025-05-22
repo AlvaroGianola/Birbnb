@@ -2,6 +2,7 @@ import { Alojamiento } from "models/entities/Alojamiento";
 import mongoose from "mongoose";
 import direccionSchema from "./direccionSchema";
 import fotoSchema from "./fotoSchema";
+import usuarioSchema from "./usuarioSchema";
 
 const alojamientoSchema = new mongoose.Schema(
 	{
@@ -16,11 +17,21 @@ const alojamientoSchema = new mongoose.Schema(
 		// #caracteristicas: Caracteristica[] = [];
 		// #reservas: Reserva[] = [];
 		// #fotos: Foto[] = [];
-		anfitrion: Usuario,
+		anfitrion: {
+			type: usuarioSchema,
+			required: true,
+			trim: true
+		},
 		nombre: {
 			type: String,
 			required: true,
-			trim: true
+			trim: true,
+			validation: {
+				validator: function (v) {
+					return v.length > 5;
+				},
+				message: "Nombre de alojamiento debe tener más de 5 caracteres."
+			}
 		},
 		descripcion: {
 			type: String,
@@ -33,12 +44,15 @@ const alojamientoSchema = new mongoose.Schema(
 		},
 		moneda: {
 			type: Number,
-			required: true,
+			required: [
+				true,
+				"Se espera especificar un tipo de moneda. \n0: DOLAR_USA, 1: PESO_ARG, 2: REALES"
+			],
 			validate: {
 				validator: function (v) {
 					return v >= 0 && v <= 2;
 				},
-				message: "solo valores entre 0 y 2"
+				message: "Solo valores entre 0 y 2."
 			}
 		},
 		horarioCheckIn: {
@@ -55,12 +69,13 @@ const alojamientoSchema = new mongoose.Schema(
 					return this.horarioCheckIn < v;
 				},
 				message:
-					"el horario de check-out debe ser mayor que el de check-in"
+					"El horario de check-out debe ser mayor que el de check-in."
 			}
 		},
 		direccion: {
 			type: direccionSchema,
-			required: true
+			required: true,
+			unique: true
 		},
 		cantHuespedesMax: {
 			type: Number,
