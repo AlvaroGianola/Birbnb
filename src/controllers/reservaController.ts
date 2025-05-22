@@ -16,12 +16,16 @@
 import { ReservaService } from "../services/reservaService.js";
 
 export class ReservaController {
-	ReservaService: ReservaService;
+	reservaService: ReservaService;
+
+	constructor(reservaService) {
+		this.reservaService = reservaService;
+	}
 
 	async findById(req, res) {
 		try {
 			const id = req.body.id;
-			const reserva = this.ReservaService.findById(id);
+			const reserva = this.reservaService.findById(id);
 			res.status(200).json(reserva);
 		} catch (error) {
 			//ver mejor el manejo de errores
@@ -38,7 +42,7 @@ export class ReservaController {
 			const reserva = req.body.reserva;
 			const motivo = req.body.motivo;
 			const reservaCreada =
-				await this.ReservaService.crearSegunDisponibilidad(
+				await this.reservaService.crearSegunDisponibilidad(
 					reserva,
 					motivo
 				);
@@ -53,7 +57,7 @@ export class ReservaController {
 		try {
 			const reserva = req.body.reserva;
 			const motivo = req.body.motivo;
-			const reservaCancelada = await this.ReservaService.cancelarReserva(
+			const reservaCancelada = await this.reservaService.cancelarReserva(
 				reserva,
 				motivo
 			);
@@ -68,7 +72,7 @@ export class ReservaController {
 		try {
 			const idUsuario = req.body.idUsuario;
 			const reservas =
-				await this.ReservaService.consultarHistorialUsuario(idUsuario);
+				await this.reservaService.consultarHistorialUsuario(idUsuario);
 			res.status(200).json(reservas);
 		} catch (error) {
 			//ver mejor el manejo de errores
@@ -81,7 +85,7 @@ export class ReservaController {
 			const reservaId = req.body.reservaId;
 			const motivo = req.body.motivo;
 			const reservaModificada =
-				await this.ReservaService.modificarReserva(reservaId, motivo);
+				await this.reservaService.modificarReserva(reservaId, motivo);
 			res.status(200).json(reservaModificada);
 		} catch (error) {
 			//ver mejor el manejo de errores
