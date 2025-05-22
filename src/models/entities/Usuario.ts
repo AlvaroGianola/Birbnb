@@ -7,6 +7,9 @@ export class Usuario {
 		this.nombre = nombre;
 		this.email = email;
 		this.tipo = tipo;
+		this.nombre = nombre;
+		this.email = email;
+		this.tipo = tipo;
 	}
 }
 
