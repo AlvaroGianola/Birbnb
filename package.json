@@ -13,7 +13,7 @@
 		"test": "npm run build && npm run testDist",
 		"start": "node -r tsconfig-paths/register dist/src/index.js",
 		"dev": "tsx watch src/index.ts",
-		"seed": "tsx src/seed.ts"
+		"seed": "tsx src/seeds/seeder.ts"
 	},
 	"repository": {
 		"type": "git",
