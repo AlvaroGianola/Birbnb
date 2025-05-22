@@ -23,7 +23,7 @@ async function main() {
 	const server = new Server(app, port);
 
 	// Configuración de dependencias
-	
+
 	const notificacionRepository = new NotificacionRepository();
 	const notificacionService = new NotificacionService(notificacionRepository);
 	const notificacionController = new NotificacionController(
@@ -34,7 +34,11 @@ async function main() {
 	const alojamientoController = new AlojamientoController(alojamientoService);
 
 	const reservaRepo = new ReservaRepository();
-	const reservaService = new ReservaService(reservaRepo,alojamientoService,notificacionService);
+	const reservaService = new ReservaService(
+		reservaRepo,
+		alojamientoService,
+		notificacionService
+	);
 	const reservaController = new ReservaController();
 
 	// Registro del controlador en el servidor
