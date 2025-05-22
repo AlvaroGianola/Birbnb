@@ -25,14 +25,13 @@ export class ValidationError extends AppError {
 }
 
 export class ConflictError extends AppError {
-  constructor(message = 'Conflicto con el recurso existente') {
-    super(message, 409);
-  }
-} 
-
-export class ErrorReservaYaConfirmada extends AppError {
-  constructor(message = 'Reserva ya confirmada') {
-    super(message, 400);
-  }
+	constructor(message = "Conflicto con el recurso existente") {
+		super(message, 409);
+	}
 }
 
+export class ErrorReservaYaConfirmada extends AppError {
+	constructor(message = "Reserva ya confirmada") {
+		super(message, 400);
+	}
+}

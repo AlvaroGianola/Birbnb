@@ -3,7 +3,7 @@ import { RangoFechas } from "./RangoFechas.js";
 import { Usuario } from "./Usuario.js";
 
 export class Reserva {
-	//id: number;
+	id: number;
 	fechaAlta: Date;
 	huespedReservador: Usuario;
 	cantHuespedes: number;
@@ -13,7 +13,7 @@ export class Reserva {
 	precioPorNoche: number;
 
 	constructor(
-		fechaAlta = new Date(),
+		fechaAlta: Date,
 		huespedReservador: Usuario,
 		cantHuespedes: number,
 		alojamiento: Alojamiento,
@@ -30,11 +30,9 @@ export class Reserva {
 		this.fechaAlta = new Date();
 	}
 
-
 	actualizarEstado(nuevoEstado: EstadoReserva) {
 		this.estado = nuevoEstado;
 	}
-
 }
 
 export enum EstadoReserva {
