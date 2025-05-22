@@ -39,13 +39,11 @@ async function main() {
 		alojamientoService,
 		notificacionService
 	);
-	const reservaController = new ReservaController();
+	const reservaController = new ReservaController(reservaService);
 
 	// Registro del controlador en el servidor
 	server.setController(ReservaController, reservaController);
 	server.setController(NotificacionController, notificacionController);
-	// Registro del controlador en el servidor
-	server.setController(ReservaController, reservaController);
 	server.setController(AlojamientoController, alojamientoController);
 
 	// Configuración de rutas y lanzamiento
