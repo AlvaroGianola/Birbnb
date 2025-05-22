@@ -48,7 +48,7 @@ const paginationSchema = z.object({
 // la ubicacion o es por direccion ciudad pais, o por latitud y longitud
 const direccionSchema = z.object({
 	calle: z.string(),
-	altura: z.number(),
+	altura: z.coerce.number(),
 	ciudad: z.string(),
 	lat: z.number(),
 	long: z.number()
