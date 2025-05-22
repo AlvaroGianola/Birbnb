@@ -36,5 +36,3 @@ const usuarioSchema = new mongoose.Schema({
 usuarioSchema.loadClass(Usuario);
 
 export default usuarioSchema;
-
-// export const DireccionModel = mongoose.model("Direccion", direccionSchema);
