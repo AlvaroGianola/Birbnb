@@ -1,11 +1,9 @@
+import { NotificacionModel } from "models/schemas/notificacionSchema.js";
 import { Notificacion } from "../entities/Notificacion.js";
-import { NotificacionModel } from "../schemas/notificacionSchema.js";
-
-import { Repository } from "./Repository.js";
+import { Model } from "mongoose";
 
 export class NotificacionRepository {
-	unaVariable: any;
-	model: any;
+	model: Model;
 
 	constructor() {
 		this.model = NotificacionModel;
