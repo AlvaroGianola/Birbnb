@@ -1,8 +1,6 @@
-import { Alojamiento, Caracteristica } from "models/entities/Alojamiento";
-import { Repository } from "./Repository";
+import { Alojamiento } from "models/entities/Alojamiento";
 import { AlojamientoFilter } from "controllers/alojamientoController";
 import { AlojamientoModel } from "models/schemas/alojamientoSchema";
-import { Model } from "mongoose";
 
 export class AlojamientoRepository {
 	model;
@@ -11,22 +9,37 @@ export class AlojamientoRepository {
 		this.model = AlojamientoModel;
 	}
 
-	async findAll(): Promise<Alojamiento[]> {
-		return this.model.find();
-	}
+	async findAll(filter: AlojamientoFilter): Promise<Alojamiento[]> {
+		const query: any = {}; // a continuacion juntamos queries
 
-	async findAllBy(filter: AlojamientoFilter) {
-		this.model.find(filter);
+		if (filter.direccion) {
+			query.direccion = filter.direccion;
+		}
+		if (filter.rangoPrecios) {
+			query.precioPorNoche = {
+				$gte: filter.rangoPrecios.min,
+				$lte: filter.rangoPrecios.max
+			};
+		}
+		if (filter.cantHuespedesMax) {
+			query.cantHuespedesMax = filter.cantHuespedesMax;
+		}
+		if (filter.caracteristicas) {
+			query.caracteristicas = { $all: filter.caracteristicas };
+		}
+
+		return this.model.find(query);
 	}
 
 	async save(alojamiento: Alojamiento) {
 		if (alojamiento.id) {
 			// si ya tiene un id asignado significa que ya existe en la BD, entonces se trata de una actualizacion
-			this.model.findByIdAndUpdate();
+			return this.model.findByIdAndUpdate();
 		} else {
-			const nuevoAlojamiento = this.model(alojamiento);
-			const instanciaAlojamiento = await nuevoAlojamiento.save();
-			instanciaAlojamiento.
+			const nuevoAlojamiento = new this.model(alojamiento);
+			const alojamientoGuardado = await nuevoAlojamiento.save(); // devuelve una instancia de Alojamiento
+			alojamientoGuardado.reservas = [];
+			return alojamientoGuardado;
 		}
 	}
 

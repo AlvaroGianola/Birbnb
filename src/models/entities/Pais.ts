@@ -1,11 +1,7 @@
 export class Pais {
-	#nombre;
+	nombre: string;
 
 	constructor(nombre: string) {
-		this.#nombre = nombre;
-	}
-
-	get nombre() {
-		return this.#nombre;
+		this.nombre = nombre;
 	}
 }

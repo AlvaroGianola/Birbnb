@@ -14,16 +14,18 @@ export class AlojamientoService {
 		this.alojamientoRepository = alojamientoRepository;
 	}
 
-	findByFilter(filter: AlojamientoFilter, pagination: Pagination) {
+	async findAll(filter: AlojamientoFilter = {}, pagination: Pagination) {
 		const page = pagination.page;
 		const limit = pagination.limit;
 		const _offset = (page - 1) * limit; // indice por donde empieza a tomar datos
 
-		const listaAlojamientos = this.alojamientoRepository
-			.findAllBy(filter)
-			.map((alojamiento) => this.toDTO(alojamiento));
+		const listaAlojamientos =
+			await this.alojamientoRepository.findAll(filter);
+		const listaAlojamientosDTO = listaAlojamientos.map((alojamiento) =>
+			this.toDTO(alojamiento)
+		);
 
-		const total = listaAlojamientos.length;
+		const total = listaAlojamientosDTO.length;
 		const total_pages = Math.ceil(total / limit);
 
 		// si el indice offset se sale de la lista...
@@ -32,7 +34,7 @@ export class AlojamientoService {
 		}
 
 		// traer desde el indice indicado por offset y desde ahi tomamos los datos hasta el punto que el limite maximo define
-		const paginaDeListaAlojamientos = listaAlojamientos.slice(
+		const paginaDeListaAlojamientosDTO = listaAlojamientosDTO.slice(
 			_offset,
 			_offset + limit
 		);
@@ -42,23 +44,23 @@ export class AlojamientoService {
 			per_page: limit,
 			total: total,
 			total_pages: total_pages,
-			data: paginaDeListaAlojamientos
+			data: paginaDeListaAlojamientosDTO
 		};
 	}
 
-	buscarDisponibilidad(reserva: Reserva, rangoFechas: RangoFechas) {
+	async buscarDisponibilidad(reserva: Reserva, rangoFechas: RangoFechas) {
 		return reserva.alojamiento.estasDisponibleEn(rangoFechas);
 	}
 
-	agregarReservas(nuevaReserva: Reserva) {
+	async agregarReservas(nuevaReserva: Reserva) {
 		nuevaReserva.alojamiento.agregarReserva(nuevaReserva);
 	}
 
-	borrarReservas(unaReserva: Reserva) {
+	async borrarReservas(unaReserva: Reserva) {
 		unaReserva.alojamiento.borrarReserva(unaReserva.id);
 	}
 
-	modificarReservas(reservaModificada: Reserva) {
+	async modificarReservas(reservaModificada: Reserva) {
 		const id = reservaModificada.id;
 		const alojamiento: Alojamiento = reservaModificada.alojamiento;
 		alojamiento.borrarReserva(id);
@@ -74,7 +76,7 @@ export class AlojamientoService {
 			moneda: alojamiento.moneda,
 			horarioCheckIn: alojamiento.horarioCheckIn,
 			horarioCheckOut: alojamiento.horarioCheckOut,
-			direccion: alojamiento.direccion.toDTO(),
+			direccion: alojamiento.direccion,
 			cantHuespedesMax: alojamiento.cantHuespedesMax
 		};
 	}

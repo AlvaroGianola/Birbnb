@@ -44,7 +44,7 @@ export const reservaSchema = new mongoose.Schema(
 		precioPorNoche: {
 			type: Number,
 			required: true,
-			min:0
+			min: 0
 		}
 	},
 	{

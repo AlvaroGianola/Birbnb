@@ -45,17 +45,13 @@ const paginationSchema = z.object({
 //});
 
 // la ubicacion o es por direccion ciudad pais, o por latitud y longitud
-const ubicacionSchema = z.union([
-	z.object({
-		direccion: z.string(),
-		ciudad: z.string(),
-		pais: z.string()
-	}),
-	z.object({
-		lat: z.number(),
-		long: z.number()
-	})
-]);
+const direccionSchema = z.object({
+	calle: z.string(),
+	altura: z.number(),
+	ciudad: z.string(),
+	lat: z.number(),
+	long: z.number()
+});
 
 const rangoPreciosSchema = z
 	.object({
@@ -68,9 +64,9 @@ const rangoPreciosSchema = z
 
 const alojamientoFilterSchema = z
 	.object({
-		ubicacion: ubicacionSchema.optional(),
+		direccion: direccionSchema.optional(),
 		rangoPrecios: rangoPreciosSchema.optional(),
-		cantHuespedesPermitidos: z.number().min(1).optional(),
+		cantHuespedesMax: z.number().min(1).optional(),
 		caracteristicas: z.array(z.nativeEnum(Caracteristica)).optional()
 	})
 	.refine(
@@ -90,7 +86,7 @@ export class AlojamientoController {
 		this.alojamientoService = alojamientoService;
 	}
 
-	findDisponibles = (req: Request, res: Response) => {
+	findDisponibles = async (req: Request, res: Response) => {
 		const resultPagination = paginationSchema.safeParse(req.query);
 		// const resultId = idTransform.safeParse(req.params.id);
 		const resultFilter = alojamientoFilterSchema.safeParse(req.body.filter);
@@ -104,7 +100,7 @@ export class AlojamientoController {
 			return;
 		}
 
-		const listaPaginadaAlojamientos = this.alojamientoService.findByFilter(
+		const listaPaginadaAlojamientos = await this.alojamientoService.findAll(
 			resultFilter.data,
 			resultPagination.data
 		);
