@@ -16,12 +16,12 @@ export function buildTestApp() {
 
 	// Creamos los mocks (pueden venir por parámetro si querés más control)
 	const reservaRepository = new ReservaRepository();
-	const alojamientoRepository = new AlojamientoRepository(0);
+	const alojamientoRepository = new AlojamientoRepository();
 	const notificacionRepository = new NotificacionRepository();
 	const alojamientoService = new AlojamientoService(alojamientoRepository);
 	const notificacionService = new NotificacionService(notificacionRepository);
-	const reservaService = new ReservaService(reservaRepository);
-	const reservaController = new ReservaController(reservaService);
+	const reservaService = new ReservaService(reservaRepository, alojamientoService, notificacionService);
+	const reservaController = new ReservaController();
 
 	// Inyectamos el controller al server
 	server.setController(ReservaController, reservaController);

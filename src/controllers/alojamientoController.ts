@@ -21,8 +21,8 @@
 import { Request, Response } from "express";
 import { z } from "zod";
 
-import { AlojamientoService } from "../services/alojamientoService.js";
-import { Controller } from "./Controller";
+import { AlojamientoService } from "services/alojamientoService";
+
 // import { alojamientoFilterSchema } from "schemas/alojamiento.schemas";
 import { Caracteristica } from "../models/entities/Alojamiento.js";
 
