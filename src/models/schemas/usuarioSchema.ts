@@ -17,7 +17,7 @@ const usuarioSchema = new mongoose.Schema({
 	email: {
 		type: String,
 		required: [true, "Debe ingresar un email."],
-		unique: true,
+		// unique: true,
 		trim: true,
 		lowercase: true,
 		match: [emailRegex, "Ingrese un email válido."]
