@@ -1,8 +1,8 @@
-import { Alojamiento } from "models/entities/Alojamiento";
+import { Alojamiento } from "../entities/Alojamiento.js";
 import mongoose from "mongoose";
-import direccionSchema from "./direccionSchema";
-import fotoSchema from "./fotoSchema";
-import usuarioSchema from "./usuarioSchema";
+import direccionSchema from "./direccionSchema.js";
+import fotoSchema from "./fotoSchema.js";
+import usuarioSchema from "./usuarioSchema.js";
 
 const alojamientoSchema = new mongoose.Schema(
 	{

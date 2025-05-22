@@ -1,6 +1,6 @@
-import { Alojamiento } from "models/entities/Alojamiento";
-import { AlojamientoFilter } from "controllers/alojamientoController";
-import { AlojamientoModel } from "models/schemas/alojamientoSchema";
+import { Alojamiento } from "../entities/Alojamiento.js";
+import { AlojamientoFilter } from "../../controllers/alojamientoController.js";
+import { AlojamientoModel } from "../schemas/alojamientoSchema.js";
 
 export class AlojamientoRepository {
 	model;

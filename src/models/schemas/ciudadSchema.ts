@@ -1,6 +1,6 @@
-import { Ciudad } from "models/entities/Ciudad";
+import { Ciudad } from "../entities/Ciudad.js";
 import mongoose from "mongoose";
-import paisSchema from "./paisSchema";
+import paisSchema from "./paisSchema.js";
 
 const ciudadSchema = new mongoose.Schema({
 	nombre: {

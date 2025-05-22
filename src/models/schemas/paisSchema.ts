@@ -1,4 +1,4 @@
-import { Pais } from "models/entities/Pais";
+import { Pais } from "../entities/Pais.js";
 import mongoose from "mongoose";
 
 const paisSchema = new mongoose.Schema({

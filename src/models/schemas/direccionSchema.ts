@@ -1,6 +1,6 @@
-import { Direccion } from "models/entities/Direccion";
+import { Direccion } from "../entities/Direccion.js";
 import mongoose from "mongoose";
-import ciudadSchema from "./ciudadSchema";
+import ciudadSchema from "./ciudadSchema.js";
 
 const direccionSchema = new mongoose.Schema({
 	calle: {

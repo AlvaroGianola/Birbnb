@@ -21,10 +21,10 @@
 import { Request, Response } from "express";
 import { z } from "zod";
 
-import { AlojamientoService } from "services/alojamientoService";
+import { AlojamientoService } from "../services/alojamientoService.js";
 import { Controller } from "./Controller";
 // import { alojamientoFilterSchema } from "schemas/alojamiento.schemas";
-import { Caracteristica } from "models/entities/Alojamiento";
+import { Caracteristica } from "../models/entities/Alojamiento.js";
 
 const paginationSchema = z.object({
 	page: z.coerce

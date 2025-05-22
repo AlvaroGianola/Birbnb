@@ -1,4 +1,4 @@
-import { Usuario } from "models/entities/Usuario";
+import { Usuario } from "../entities/Usuario.js";
 import mongoose from "mongoose";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

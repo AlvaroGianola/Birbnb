@@ -11,9 +11,9 @@ import { NotificacionRepository } from "./models/repositories/notificacionReposi
 import { NotificacionController } from "./controllers/notificacionController.js";
 import { NotificacionService } from "./services/notificacionService.js";
 
-import { AlojamientoController } from "controllers/alojamientoController.js";
-import { AlojamientoRepository } from "models/repositories/alojamientoRepository.js";
-import { AlojamientoService } from "services/alojamientoService.js";
+import { AlojamientoController } from "./controllers/alojamientoController.js";
+import { AlojamientoRepository } from "./models/repositories/alojamientoRepository.js";
+import { AlojamientoService } from "./services/alojamientoService.js";
 
 async function main() {
 	await MongoDBClient.connectDB();

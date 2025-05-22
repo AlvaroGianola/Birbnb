@@ -1,4 +1,4 @@
-import { Foto } from "models/entities/Foto";
+import { Foto } from "../entities/Foto.js";
 import mongoose from "mongoose";
 
 const fotoSchema = new mongoose.Schema({
