@@ -13,7 +13,6 @@ export class Reserva {
 	precioPorNoche: number;
 
 	constructor(
-		fechaAlta: Date,
 		huespedReservador: Usuario,
 		cantHuespedes: number,
 		alojamiento: Alojamiento,
