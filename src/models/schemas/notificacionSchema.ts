@@ -1,32 +1,36 @@
 import { Notificacion } from "../entities/Notificacion.js";
 import mongoose from "mongoose";
 
+const notificacionSchema = new mongoose.Schema(
+	{
+		mensaje: {
+			type: String
+		},
+		usuario: {
+			type: mongoose.Schema.Types.ObjectId,
+			ref: "usuario",
+			required: true
+		},
+		fechaAlta: {
+			type: Date
+		},
+		leida: {
+			type: Boolean,
+			required: true
+		},
+		fechaLeida: {
+			type: Date
+		}
+	},
+	{
+		timestamps: true,
+		collection: "notificaciones"
+	}
+);
 
-const notificacionSchema = new mongoose.Schema({
-    mensaje: {
-        type: String,
-    },
-    usuario: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'usuario',
-        required: true
-    },
-    fechaAlta: {
-        type: Date
-    },
-    leida: {
-        type: Boolean,
-        required: true
-    },
-    fechaLeida: {
-        type: Date
-    }
-},
-{
-    timestamps: true,
-    collection: 'notificaciones'
-})
+notificacionSchema.loadClass(Notificacion);
 
-notificacionSchema.loadClass(Notificacion)
-
-export const NotificacionModel = mongoose.model('Notificacion', notificacionSchema); 
+export const NotificacionModel = mongoose.model(
+	"Notificacion",
+	notificacionSchema
+);
