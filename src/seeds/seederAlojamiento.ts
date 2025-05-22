@@ -32,6 +32,54 @@ export async function plantarAlojamientoSeeds() {
 		100
 	);
 
+	const anfitrion2 = new Usuario(
+		"maria",
+		"maria@gmail.com",
+		TipoUsuario.ANFITRION
+	);
+
+	alojs[1] = new Alojamiento(
+		anfitrion2,
+		"Casa del Lago",
+		"Casa tranquila frente al lago",
+		200,
+		Moneda.PESO_ARG,
+		"15:00",
+		"21:00",
+		new Direccion(
+			"Lago Azul",
+			101,
+			new Ciudad("Bariloche", new Pais("Argentina")),
+			-41.133472,
+			-71.310278
+		),
+		8
+	);
+
+	const anfitrion3 = new Usuario(
+		"joao",
+		"joao@gmail.com",
+		TipoUsuario.ANFITRION
+	);
+
+	alojs[2] = new Alojamiento(
+		anfitrion3,
+		"Depto Copacabana",
+		"Departamento con vista al mar",
+		300,
+		Moneda.REALES,
+		"14:00",
+		"20:00",
+		new Direccion(
+			"Avenida Atlântica",
+			5000,
+			new Ciudad("Rio de Janeiro", new Pais("Brasil")),
+			-22.971177,
+			-43.182543
+		),
+		5
+	);
+
 	const alojRepo = new AlojamientoRepository();
 
 	alojs.forEach(async (aloj) => {

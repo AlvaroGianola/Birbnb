@@ -29,6 +29,7 @@ import { Caracteristica } from "../models/entities/Alojamiento.js";
 const paginationSchema = z.object({
 	page: z.coerce
 		.number()
+		.min(1)
 		.nonnegative()
 		.refine((val) => !isNaN(val), {
 			message: "page muste be a number"
