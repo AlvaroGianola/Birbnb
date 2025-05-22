@@ -87,7 +87,7 @@ const alojamientoSchema = new mongoose.Schema(
 			required: true
 		},
 		reservas: {
-			type: mongoose.Schema.Types.ObjectId,
+			type: [mongoose.Schema.Types.ObjectId],
 			ref: "Reserva",
 			default: []
 		},

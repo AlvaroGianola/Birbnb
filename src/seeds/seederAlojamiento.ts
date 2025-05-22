@@ -1,4 +1,3 @@
-import { MongoDBClient } from "config/database";
 import { Alojamiento, Moneda } from "models/entities/Alojamiento";
 import { Ciudad } from "models/entities/Ciudad";
 import { Direccion } from "models/entities/Direccion";
@@ -7,8 +6,6 @@ import { TipoUsuario, Usuario } from "models/entities/Usuario";
 import { AlojamientoRepository } from "models/repositories/alojamientoRepository";
 
 export async function plantarAlojamientoSeeds() {
-	await MongoDBClient.connectDB();
-
 	const anfitrion = new Usuario(
 		"pepito",
 		"pepito@gmail.com",
@@ -37,7 +34,8 @@ export async function plantarAlojamientoSeeds() {
 
 	const alojRepo = new AlojamientoRepository();
 
-	alojs.forEach((aloj) => {
-		alojRepo.save(aloj);
+	alojs.forEach(async (aloj) => {
+		const res = await alojRepo.save(aloj);
+		console.log(res);
 	});
 }
