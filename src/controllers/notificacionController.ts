@@ -14,7 +14,6 @@
 
 import { NotificacionService } from "../services/notificacionService.js";
 
-
 // TODO implementar middleware de errores
 export class NotificacionController {
 	notificationService: NotificacionService;

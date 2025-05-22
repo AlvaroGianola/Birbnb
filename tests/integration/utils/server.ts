@@ -20,7 +20,11 @@ export function buildTestApp() {
 	const notificacionRepository = new NotificacionRepository();
 	const alojamientoService = new AlojamientoService(alojamientoRepository);
 	const notificacionService = new NotificacionService(notificacionRepository);
-	const reservaService = new ReservaService(reservaRepository, alojamientoService, notificacionService);
+	const reservaService = new ReservaService(
+		reservaRepository,
+		alojamientoService,
+		notificacionService
+	);
 	const reservaController = new ReservaController();
 
 	// Inyectamos el controller al server

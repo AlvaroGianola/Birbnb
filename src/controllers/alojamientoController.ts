@@ -56,8 +56,8 @@ const direccionSchema = z.object({
 
 const rangoPreciosSchema = z
 	.object({
-		min: z.number().nonnegative(),
-		max: z.number().nonnegative()
+		min: z.coerce.number().nonnegative(),
+		max: z.coerce.number().nonnegative()
 	})
 	.refine((data) => data.min <= data.max, {
 		message: "min must be less than or equal to max"

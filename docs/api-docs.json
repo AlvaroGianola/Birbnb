@@ -1,284 +1,336 @@
 {
-    "openapi": "3.0.0",
-    "info": {
-      "title": "API de Birbnb",
-      "version": "1.0.0",
-      "description": "API para gestión de reservas, notificaciones y búsqueda de alojamientos."
-    },
-    "components": {
-      "schemas": {
-        "NuevaReserva": {
-          "type": "object",
-          "required": ["alojamiento", "huespedReservador", "rangoFechas", "cantHuespedes", "precioPorNoche"],
-          "properties": {
-            "alojamiento": { "type": "string" },
-            "huespedReservador": { "type": "string" },
-            "rangoFechas": { "type": "string" },
-            "cantHuespedes": { "type": "integer" },
-            "precioPorNoche": { "type": "number" }
-          }
-        },
-        
-        "ModificarReserva": {
-          "type": "object",
-          "required": ["rangoFechas"],
-          "properties": {
-            "rangoFechas": { "type": "string" }
-          }
-        },
-        "Reserva": {
-          "type": "object",
-          "required": ["huespedReservador", "cantHuespedes", "alojamiento", "rangoFechas", "precioPorNoche"],
-          "properties": {
-            "id": { "type": "string" },
-            "fechaAlta": { "type": "string", "format": "date-time" },
-            "huespedReservador": { "type": "string" },
-            "cantHuespedes": { "type": "integer" },
-            "alojamiento": { "type": "string" },
-            "rangoFechas": { "type": "string" },
-            "estado": {
-              "type": "string",
-              "enum": ["PENDIENTE", "CONFIRMADA", "CANCELADA"],
-              "default": "PENDIENTE"
-            },
-            "precioPorNoche": { "type": "number" },
-            "createdAt": { "type": "string", "format": "date-time" },
-            "updatedAt": { "type": "string", "format": "date-time" }
-          }
-        },
-        "Alojamiento": {
-          "type": "object",
-          "properties": {
-            "id": { "type": "string" },
-            "nombre": { "type": "string" },
-            "ciudad": { "type": "string" },
-            "pais": { "type": "string" },
-            "precioPorNoche": { "type": "number" },
-            "huespedes": { "type": "integer" },
-            "caracteristicas": {
-              "type": "array",
-              "items": { "type": "string" }
-            }
-          }
-        },
-        "Notificacion": {
-          "type": "object",
-          "required": ["usuario", "leida"],
-          "properties": {
-            "id": { "type": "string" },
-            "mensaje": { "type": "string" },
-            "fechaAlta": { "type": "string", "format": "date-time" },
-            "leida": { "type": "boolean" },
-            "fechaLeida": { "type": "string", "format": "date-time" },
-            "createdAt": { "type": "string", "format": "date-time" },
-            "updatedAt": { "type": "string", "format": "date-time" }
-          }
-        },
-        "MarcarNotificacionLeida": {
-          "type": "object",
-          "required": ["leida"],
-          "properties": {
-          "leida": {
-              "type": "boolean"
-    }
-  }
-}
+	"openapi": "3.0.0",
+	"info": {
+		"title": "API de Birbnb",
+		"version": "1.0.0",
+		"description": "API para gestión de reservas, notificaciones y búsqueda de alojamientos."
+	},
+	"components": {
+		"schemas": {
+			"NuevaReserva": {
+				"type": "object",
+				"required": [
+					"alojamiento",
+					"huespedReservador",
+					"rangoFechas",
+					"cantHuespedes",
+					"precioPorNoche"
+				],
+				"properties": {
+					"alojamiento": { "type": "string" },
+					"huespedReservador": { "type": "string" },
+					"rangoFechas": { "type": "string" },
+					"cantHuespedes": { "type": "integer" },
+					"precioPorNoche": { "type": "number" }
+				}
+			},
 
-      }
-    },
-    "paths": {
-      "/reservas": {
-        "post": {
-          "summary": "Crear una nueva reserva",
-          "requestBody": {
-            "required": true,
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/NuevaReserva"
-                }
-              }
-            }
-          },
-          "responses": {
-            "201": {
-              "description": "Reserva creada exitosamente"
-            },
-            "400": {
-              "description": "Error de validación o alojamiento no disponible"
-            }
-          }
-        }
-      },
-      "/reservas/{id}": {
-        "delete": {
-          "summary": "Cancelar una reserva",
-          "parameters": [
-            {
-              "in": "path",
-              "name": "id",
-              "schema": {
-                "type": "string"
-              },
-              "required": true,
-              "description": "ID de la reserva a cancelar"
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "Reserva cancelada"
-            },
-            "404": {
-              "description": "Reserva no encontrada"
-            }
-          }
-        },
-        "put": {
-          "summary": "Modificar una reserva",
-          "parameters": [
-            {
-              "in": "path",
-              "name": "id",
-              "schema": {
-                "type": "string"
-              },
-              "required": true,
-              "description": "ID de la reserva"
-            }
-          ],
-          "requestBody": {
-            "required": true,
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ModificarReserva"
-                }
-              }
-            }
-          },
-          "responses": {
-            "200": {
-              "description": "Reserva modificada"
-            },
-            "400": {
-              "description": "No se puede modificar (conflicto de fechas u otra regla)"
-            }
-          }
-        }
-      },
-      "/usuarios/{id}/reservas": {
-        "get": {
-          "summary": "Historial de reservas de un usuario",
-          "parameters": [
-            {
-              "in": "path",
-              "name": "id",
-              "schema": {
-                "type": "string"
-              },
-              "required": true,
-              "description": "ID del usuario"
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "Lista de reservas",
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "type": "array",
-                    "items": {
-                      "$ref": "#/components/schemas/Reserva"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "/alojamientos": {
-        "get": {
-          "summary": "Buscar alojamientos disponibles",
-          "parameters": [
-            { "in": "query", "name": "ciudad", "schema": { "type": "string" } },
-            { "in": "query", "name": "pais", "schema": { "type": "string" } },
-            { "in": "query", "name": "minPrecio", "schema": { "type": "number" } },
-            { "in": "query", "name": "maxPrecio", "schema": { "type": "number" } },
-            { "in": "query", "name": "huespedes", "schema": { "type": "integer" } },
-            {
-              "in": "query",
-              "name": "caracteristicas",
-              "schema": { "type": "string" },
-              "description": "Lista separada por comas (wifi,piscina,etc.)"
-            },
-            { "in": "query", "name": "page", "schema": { "type": "integer", "default": 1 } },
-            { "in": "query", "name": "limit", "schema": { "type": "integer", "default": 10 } }
-          ],
-          "responses": {
-            "200": {
-              "description": "Lista de alojamientos filtrados",
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "type": "array",
-                    "items": { "$ref": "#/components/schemas/Alojamiento" }
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "/usuarios/{id}/notificaciones": {
-        "get": {
-          "summary": "Obtener notificaciones",
-          "parameters": [
-            { "in": "path", "name": "id", "schema": { "type": "string" }, "required": true },
-            { "in": "query", "name": "leidas", "schema": { "type": "boolean" }, "required": false }
-          ],
-          "responses": {
-            "200": {
-              "description": "Lista de notificaciones",
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "type": "array",
-                    "items": { "$ref": "#/components/schemas/Notificacion" }
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "/notificaciones/{id}": {
-        "post": {
-          "summary": "Marcar una notificación como leída",
-          "parameters": [
-            {
-              "in": "path",
-              "name": "id",
-              "schema": { "type": "string" },
-              "required": true
-            }
-          ],
-          "requestBody": {
-    "required": true,
-    "content": {
-      "application/json": {
-        "schema": {
-          "$ref": "#/components/schemas/MarcarNotificacionLeida"
-        }
-      }
-    }
-  },
-          "responses": {
-            "200": { "description": "Notificación marcada como leída" },
-            "404": { "description": "Notificación no encontrada" }
-          }
-        }
-      }
-    }
-  }
-  
+			"ModificarReserva": {
+				"type": "object",
+				"required": ["rangoFechas"],
+				"properties": {
+					"rangoFechas": { "type": "string" }
+				}
+			},
+			"Reserva": {
+				"type": "object",
+				"required": [
+					"huespedReservador",
+					"cantHuespedes",
+					"alojamiento",
+					"rangoFechas",
+					"precioPorNoche"
+				],
+				"properties": {
+					"id": { "type": "string" },
+					"fechaAlta": { "type": "string", "format": "date-time" },
+					"huespedReservador": { "type": "string" },
+					"cantHuespedes": { "type": "integer" },
+					"alojamiento": { "type": "string" },
+					"rangoFechas": { "type": "string" },
+					"estado": {
+						"type": "string",
+						"enum": ["PENDIENTE", "CONFIRMADA", "CANCELADA"],
+						"default": "PENDIENTE"
+					},
+					"precioPorNoche": { "type": "number" },
+					"createdAt": { "type": "string", "format": "date-time" },
+					"updatedAt": { "type": "string", "format": "date-time" }
+				}
+			},
+			"Alojamiento": {
+				"type": "object",
+				"properties": {
+					"id": { "type": "string" },
+					"nombre": { "type": "string" },
+					"ciudad": { "type": "string" },
+					"pais": { "type": "string" },
+					"precioPorNoche": { "type": "number" },
+					"huespedes": { "type": "integer" },
+					"caracteristicas": {
+						"type": "array",
+						"items": { "type": "string" }
+					}
+				}
+			},
+			"Notificacion": {
+				"type": "object",
+				"required": ["usuario", "leida"],
+				"properties": {
+					"id": { "type": "string" },
+					"mensaje": { "type": "string" },
+					"fechaAlta": { "type": "string", "format": "date-time" },
+					"leida": { "type": "boolean" },
+					"fechaLeida": { "type": "string", "format": "date-time" },
+					"createdAt": { "type": "string", "format": "date-time" },
+					"updatedAt": { "type": "string", "format": "date-time" }
+				}
+			},
+			"MarcarNotificacionLeida": {
+				"type": "object",
+				"required": ["leida"],
+				"properties": {
+					"leida": {
+						"type": "boolean"
+					}
+				}
+			}
+		}
+	},
+	"paths": {
+		"/reservas": {
+			"post": {
+				"summary": "Crear una nueva reserva",
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/NuevaReserva"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"description": "Reserva creada exitosamente"
+					},
+					"400": {
+						"description": "Error de validación o alojamiento no disponible"
+					}
+				}
+			}
+		},
+		"/reservas/{id}": {
+			"delete": {
+				"summary": "Cancelar una reserva",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"schema": {
+							"type": "string"
+						},
+						"required": true,
+						"description": "ID de la reserva a cancelar"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Reserva cancelada"
+					},
+					"404": {
+						"description": "Reserva no encontrada"
+					}
+				}
+			},
+			"put": {
+				"summary": "Modificar una reserva",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"schema": {
+							"type": "string"
+						},
+						"required": true,
+						"description": "ID de la reserva"
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ModificarReserva"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Reserva modificada"
+					},
+					"400": {
+						"description": "No se puede modificar (conflicto de fechas u otra regla)"
+					}
+				}
+			}
+		},
+		"/usuarios/{id}/reservas": {
+			"get": {
+				"summary": "Historial de reservas de un usuario",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"schema": {
+							"type": "string"
+						},
+						"required": true,
+						"description": "ID del usuario"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Lista de reservas",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"$ref": "#/components/schemas/Reserva"
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/alojamientos": {
+			"get": {
+				"summary": "Buscar alojamientos disponibles",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "ciudad",
+						"schema": { "type": "string" }
+					},
+					{
+						"in": "query",
+						"name": "pais",
+						"schema": { "type": "string" }
+					},
+					{
+						"in": "query",
+						"name": "minPrecio",
+						"schema": { "type": "number" }
+					},
+					{
+						"in": "query",
+						"name": "maxPrecio",
+						"schema": { "type": "number" }
+					},
+					{
+						"in": "query",
+						"name": "huespedes",
+						"schema": { "type": "integer" }
+					},
+					{
+						"in": "query",
+						"name": "caracteristicas",
+						"schema": { "type": "string" },
+						"description": "Lista separada por comas (wifi,piscina,etc.)"
+					},
+					{
+						"in": "query",
+						"name": "page",
+						"schema": { "type": "integer", "default": 1 }
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"schema": { "type": "integer", "default": 10 }
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Lista de alojamientos filtrados",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"$ref": "#/components/schemas/Alojamiento"
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/usuarios/{id}/notificaciones": {
+			"get": {
+				"summary": "Obtener notificaciones",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"schema": { "type": "string" },
+						"required": true
+					},
+					{
+						"in": "query",
+						"name": "leidas",
+						"schema": { "type": "boolean" },
+						"required": false
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Lista de notificaciones",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"$ref": "#/components/schemas/Notificacion"
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/notificaciones/{id}": {
+			"post": {
+				"summary": "Marcar una notificación como leída",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"schema": { "type": "string" },
+						"required": true
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/MarcarNotificacionLeida"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": { "description": "Notificación marcada como leída" },
+					"404": { "description": "Notificación no encontrada" }
+				}
+			}
+		}
+	}
+}
