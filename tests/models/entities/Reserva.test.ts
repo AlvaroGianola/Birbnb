@@ -13,6 +13,7 @@ import {
 	Reserva,
 	EstadoReserva
 } from "../../../src/models/entities/Reserva.js";
+import { ObjectId } from "mongodb";
 
 describe("Reserva class", () => {
 	test("should create a Reserva instance with correct properties", () => {
@@ -23,13 +24,15 @@ describe("Reserva class", () => {
 			-34,
 			-58.3816
 		);
-		const gaspi = new Usuario("Gaspar", "gaspi845", TipoUsuario.ANFITRION);
+		const gaspi = new Usuario(new ObjectId("afitrion1"),"Gaspar", "gaspi845", TipoUsuario.ANFITRION);
 		const huesped1 = new Usuario(
+			new ObjectId("huesped1"),
 			"Huesped 1",
 			"mailhuesped",
 			TipoUsuario.HUESPED
 		);
 		const aloj1 = new Alojamiento(
+			new ObjectId("alojamiento1"),
 			gaspi,
 			"Casa de Gaspi",
 			"Casa de Gaspar",
@@ -64,13 +67,20 @@ describe("Reserva class", () => {
 			-34,
 			-58.3816
 		);
-		const gaspi = new Usuario("Gaspar", "gaspi845", TipoUsuario.ANFITRION);
+		const gaspi = new Usuario(
+			new ObjectId("anfitrion1"),
+			"Gaspar", 
+			"gaspi845", 
+			TipoUsuario.ANFITRION
+		);
 		const huesped1 = new Usuario(
+			new ObjectId("huesped1"),
 			"Huesped 1",
 			"mailhuesped",
 			TipoUsuario.HUESPED
 		);
 		const aloj1 = new Alojamiento(
+			new ObjectId("alojamiento1"),
 			gaspi,
 			"Casa de Gaspi",
 			"Casa de Gaspar",

@@ -1,3 +1,4 @@
+import { ObjectId } from 'mongodb';
 export class Usuario {
 	id;
 	nombre;
@@ -5,7 +6,8 @@ export class Usuario {
 	tipo;
 	reservasIDs;
 
-	constructor(nombre: string, email: string, tipo: TipoUsuario) {
+	constructor(id: ObjectId ,nombre: string, email: string, tipo: TipoUsuario) {
+		this.id = this.nuevoId(id);
 		this.nombre = nombre;
 		this.email = email;
 		this.tipo = tipo;
@@ -17,6 +19,13 @@ export class Usuario {
 	}
 	eliminarReserva(reservaid) {
 		this.reservasIDs = this.reservasIDs.deleteOne({ _id: reservaid });
+	}
+	nuevoId(id:ObjectId): ObjectId {
+		if (id) {
+			return id;
+		} else {
+			return new ObjectId();
+		}
 	}
 }
 

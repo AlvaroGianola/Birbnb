@@ -6,8 +6,8 @@ import { ReservaService } from "../../../src/services/reservaService";
 import { ReservaRepository } from "../../../src/models/repositories/reservaRepository";
 import { AlojamientoService } from "../../../src/services/alojamientoService";
 import { NotificacionService } from "../../../src/services/notificacionService";
-import { AlojamientoRepository } from "models/repositories/alojamientoRepository";
-import { NotificacionRepository } from "models/repositories/notificacionRepository";
+import { AlojamientoRepository } from "../../../src/models/repositories/alojamientoRepository";
+import { NotificacionRepository } from "../../../src/models/repositories/notificacionRepository";
 
 // Aquí podés pasar tus propios mocks si querés testear edge cases.
 export function buildTestApp() {

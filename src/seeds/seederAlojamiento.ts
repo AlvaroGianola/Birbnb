@@ -4,9 +4,11 @@ import { Direccion } from "models/entities/Direccion";
 import { Pais } from "models/entities/Pais";
 import { TipoUsuario, Usuario } from "models/entities/Usuario";
 import { AlojamientoRepository } from "models/repositories/alojamientoRepository";
+import {ObjectId} from "mongodb";
 
 export async function plantarAlojamientoSeeds() {
 	const anfitrion = new Usuario(
+		new ObjectId("anfitrion1"),
 		"pepito",
 		"pepito@gmail.com",
 		TipoUsuario.ANFITRION
@@ -15,6 +17,7 @@ export async function plantarAlojamientoSeeds() {
 	const alojs = [];
 
 	alojs[0] = new Alojamiento(
+		new ObjectId("alojamiento1"),
 		anfitrion,
 		"Hotel dosvagos",
 		"buen hotel",
@@ -33,12 +36,14 @@ export async function plantarAlojamientoSeeds() {
 	);
 
 	const anfitrion2 = new Usuario(
+		new ObjectId("anfitrion2"),
 		"maria",
 		"maria@gmail.com",
 		TipoUsuario.ANFITRION
 	);
 
 	alojs[1] = new Alojamiento(
+		new ObjectId("alojamiento2"),
 		anfitrion2,
 		"Casa del Lago",
 		"Casa tranquila frente al lago",
@@ -57,12 +62,14 @@ export async function plantarAlojamientoSeeds() {
 	);
 
 	const anfitrion3 = new Usuario(
+		new ObjectId("anfitrion3"),
 		"joao",
 		"joao@gmail.com",
 		TipoUsuario.ANFITRION
 	);
 
 	alojs[2] = new Alojamiento(
+		new ObjectId("alojamiento3"),
 		anfitrion3,
 		"Depto Copacabana",
 		"Departamento con vista al mar",

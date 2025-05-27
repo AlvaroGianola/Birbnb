@@ -14,6 +14,7 @@ import {
 	Reserva,
 	EstadoReserva
 } from "../../../src/models/entities/Reserva.js";
+import { ObjectId } from "mongodb";
 
 // domain/Alojamiento.test.js
 
@@ -26,8 +27,9 @@ describe("Alojamiento class", () => {
 		const pais = new Pais("Argentina");
 		const ciudad = new Ciudad("Buenos Aires", pais);
 		direccion = new Direccion("Calle Falsa", 123, ciudad, -34, -58.3816);
-		anfitrion = new Usuario("Gaspar", "gaspi845", TipoUsuario.ANFITRION);
+		anfitrion = new Usuario(new ObjectId("anfitrion1"),"Gaspar", "gaspi845", TipoUsuario.ANFITRION);
 		alojamiento = new Alojamiento(
+			new ObjectId("1"),
 			anfitrion,
 			"Casa de Gaspi",
 			"Casa de Gaspar",
@@ -79,6 +81,7 @@ describe("Alojamiento class", () => {
 
 	test("should add a reservation to the Alojamiento", () => {
 		const huesped = new Usuario(
+			new ObjectId("huesped1"),
 			"Huesped 1",
 			"mailhuesped",
 			TipoUsuario.HUESPED
@@ -102,6 +105,7 @@ describe("Alojamiento class", () => {
 
 	test("should return confirmed reservations", () => {
 		const huesped = new Usuario(
+			new ObjectId("huesped1"),
 			"Huesped 1",
 			"mailhuesped",
 			TipoUsuario.HUESPED
@@ -137,6 +141,7 @@ describe("Alojamiento class", () => {
 
 	test("should check availability for a date range", () => {
 		const huesped = new Usuario(
+			new ObjectId("huesped1"),
 			"Huesped 1",
 			"mailhuesped",
 			TipoUsuario.HUESPED

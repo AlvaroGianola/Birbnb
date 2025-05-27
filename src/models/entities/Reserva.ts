@@ -1,9 +1,10 @@
 import { Alojamiento } from "./Alojamiento.js";
 import { RangoFechas } from "./RangoFechas.js";
 import { Usuario } from "./Usuario.js";
+import { ObjectId } from "mongodb";
 
 export class Reserva {
-	id: number;
+	id: ObjectId;
 	fechaAlta: Date;
 	huespedReservador: Usuario;
 	cantHuespedes: number;

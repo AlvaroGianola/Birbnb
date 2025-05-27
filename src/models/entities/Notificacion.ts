@@ -1,10 +1,11 @@
 import { Usuario } from "./Usuario.js";
+import { ObjectId } from "mongodb";
 
 import { Reserva, EstadoReserva } from "./Reserva.js";
 // import { Date } from "date-fns";
 
 export class Notificacion {
-	id: Number;
+	id: ObjectId;
 	mensaje: string;
 	usuario: Usuario;
 	fechaAlta: Date;

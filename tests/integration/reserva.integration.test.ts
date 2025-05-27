@@ -1,10 +1,11 @@
 // tests/integration/reserva.integration.test.ts
 import request from "supertest";
-import { Server } from "../../src/server"; // Asegúrate de que la ruta sea correcta
-import { ReservaService } from "../../src/services/reservaService";
-import { ReservaRepository } from "../../src/models/repositories/reservaRepository";
+import { Server } from "../../src/server.js"; // Asegúrate de que la ruta sea correcta
+import { ReservaService } from "../../src/services/reservaService.js";
+import { ReservaRepository } from "../../src/models/repositories/reservaRepository.js";
 import { buildTestApp } from "./utils/server.js";
-
+import { NotificacionService } from "../../src/services/notificacionService.js";
+import { AlojamientoService } from "../../src/services/alojamientoService.js";
 // MOCKEOS
 
 jest.mock("../../src/services/notificacionService");
@@ -71,8 +72,6 @@ describe("Test integración de /reservas", () => {
 	});
 });
 
-import { NotificacionService } from "../../src/services/notificacionService.js";
-import { AlojamientoService } from "../../src/services/alojamientoService.js";
 
 describe("Test integración de /reservas", () => {
 	beforeEach(() => {

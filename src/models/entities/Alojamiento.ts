@@ -3,6 +3,7 @@ import { Foto } from "./Foto.js";
 import { RangoFechas } from "./RangoFechas.js";
 import { EstadoReserva, Reserva } from "./Reserva.js";
 import { Usuario } from "./Usuario.js";
+import { ObjectId } from "mongodb";
 
 export class Alojamiento {
 	id;
@@ -21,6 +22,7 @@ export class Alojamiento {
 
 	// constructor de la clase
 	constructor(
+		id: ObjectId,
 		anfitrion: Usuario,
 		nombre: string,
 		descripcion: string,
@@ -31,6 +33,7 @@ export class Alojamiento {
 		direccion: Direccion,
 		cantHuespedesMax: number
 	) {
+		this.id = this.nuevoId(id);
 		this.anfitrion = anfitrion;
 		this.nombre = nombre;
 		this.descripcion = descripcion;
@@ -78,19 +81,27 @@ export class Alojamiento {
 		this.caracteristicas.push(caracteristica);
 	}
 
-	buscarReservaPorId(idReserva: number): Reserva {
-		return this.reservas.find((reserva) => reserva.id === idReserva);
+	buscarReservaPorId(idReserva): Reserva {
+		return this.reservas.find((reserva) => reserva.id == idReserva);
 	}
 
-	borrarReserva(idReserva: number): void {
+	borrarReserva(idReserva): void {
 		const index = this.reservas.findIndex(
-			(reserva) => reserva.id === idReserva
+			(reserva) => reserva.id == idReserva
 		);
 		this.reservas.splice(index, 1);
 	}
 
 	buscarUltimaReserva(): Reserva {
 		return this.reservas.at(-1);
+	}
+
+	nuevoId(id:ObjectId): ObjectId {
+		if (id) {
+			return id;
+		} else {
+			return new ObjectId();
+		}
 	}
 }
 
