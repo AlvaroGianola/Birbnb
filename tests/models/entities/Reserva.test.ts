@@ -24,15 +24,20 @@ describe("Reserva class", () => {
 			-34,
 			-58.3816
 		);
-		const gaspi = new Usuario(new ObjectId("afitrion1"),"Gaspar", "gaspi845", TipoUsuario.ANFITRION);
+		const gaspi = new Usuario(
+			new ObjectId(),
+			"Gaspar", 
+			"gaspi845", 
+			TipoUsuario.ANFITRION
+		);
 		const huesped1 = new Usuario(
-			new ObjectId("huesped1"),
+			new ObjectId(),
 			"Huesped 1",
 			"mailhuesped",
 			TipoUsuario.HUESPED
 		);
 		const aloj1 = new Alojamiento(
-			new ObjectId("alojamiento1"),
+			new ObjectId(),
 			gaspi,
 			"Casa de Gaspi",
 			"Casa de Gaspar",
@@ -48,6 +53,7 @@ describe("Reserva class", () => {
 			new Date("2025-10-05")
 		);
 		const reserva1 = new Reserva(
+			new ObjectId("000000000000000000000000"), // Simulando un ID de MongoDB
 			huesped1,
 			2,
 			aloj1,
@@ -68,19 +74,19 @@ describe("Reserva class", () => {
 			-58.3816
 		);
 		const gaspi = new Usuario(
-			new ObjectId("anfitrion1"),
+			new ObjectId(),
 			"Gaspar", 
 			"gaspi845", 
 			TipoUsuario.ANFITRION
 		);
 		const huesped1 = new Usuario(
-			new ObjectId("huesped1"),
+			new ObjectId(),
 			"Huesped 1",
 			"mailhuesped",
 			TipoUsuario.HUESPED
 		);
 		const aloj1 = new Alojamiento(
-			new ObjectId("alojamiento1"),
+			new ObjectId(),
 			gaspi,
 			"Casa de Gaspi",
 			"Casa de Gaspar",
@@ -96,6 +102,7 @@ describe("Reserva class", () => {
 			new Date("2025-10-05")
 		);
 		const reserva1 = new Reserva(
+			new ObjectId("000000000000000000000000"), // Simulando un ID de MongoDB
 			huesped1,
 			2,
 			aloj1,

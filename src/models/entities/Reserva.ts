@@ -14,6 +14,7 @@ export class Reserva {
 	precioPorNoche: number;
 
 	constructor(
+		id: ObjectId | null,
 		huespedReservador: Usuario,
 		cantHuespedes: number,
 		alojamiento: Alojamiento,
@@ -21,6 +22,7 @@ export class Reserva {
 		estado = EstadoReserva.PENDIENTE,
 		precioPorNoche: number
 	) {
+		this.id = id ? new ObjectId() : id;
 		this.huespedReservador = huespedReservador;
 		this.cantHuespedes = cantHuespedes;
 		this.alojamiento = alojamiento;

@@ -4,7 +4,7 @@ import { AlojamientoService } from "./alojamientoService.js";
 import { NotificacionService } from "./notificacionService.js";
 
 import { Reserva } from "../models/entities/Reserva.js";
-import { NotFoundError, ErrorReservaYaConfirmada } from "errors/AppError.js";
+import { NotFoundError, ErrorReservaYaConfirmada } from "../../src/errors/AppError.js";
 
 export class ReservaService {
 	reservaRepository: ReservaRepository;
@@ -33,7 +33,7 @@ export class ReservaService {
 			reserva.alojamiento,
 			reserva.rangoFechas
 		);
-		const nuevaReserva = await this.reservaRepository.crear(reserva);
+		const nuevaReserva = await this.reservaRepository.create(reserva);
 		await this.alojamientoService.agregarReservas(reserva);
 		await this.notificacionService.crear(reserva, motivo);
 		return this.toDTO(nuevaReserva);
@@ -48,7 +48,7 @@ export class ReservaService {
 				throw new NotFoundError();
 			}
 			const reservaCancelada =
-				await this.reservaRepository.borrar(reserva);
+				await this.reservaRepository.delete(reserva);
 			await this.alojamientoService.borrarReservas(reservaCancelada);
 			await this.notificacionService.crear(reservaCancelada, motivo);
 			return reservaCancelada.toDTO();

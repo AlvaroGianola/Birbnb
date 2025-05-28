@@ -35,3 +35,5 @@ export class ErrorReservaYaConfirmada extends AppError {
 		super(message, 400);
 	}
 }
+
+

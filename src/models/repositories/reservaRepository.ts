@@ -15,7 +15,7 @@ export class ReservaRepository {
 			.populate("alojamiento")
 			.populate("rangoFechas");
 	}
-	async crear(reserva) {
+	async create(reserva) {
 		// Implementación de la lógica para crear una nueva reserva con schemas de mongoose
 		const nuevaReserva = new this.model(reserva);
 		nuevaReserva.fechaAlta = new Date();
@@ -30,7 +30,7 @@ export class ReservaRepository {
 		await nuevaReserva.save();
 		return nuevaReserva.toDTO();
 	}
-	async borrar(reserva) {
+	async delete(reserva) {
 		// Implementación de la lógica para eliminar una reserva
 		const reservaEliminada = await this.model.findByIdAndDelete(
 			reserva._id

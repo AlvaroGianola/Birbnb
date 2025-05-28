@@ -27,9 +27,13 @@ describe("Alojamiento class", () => {
 		const pais = new Pais("Argentina");
 		const ciudad = new Ciudad("Buenos Aires", pais);
 		direccion = new Direccion("Calle Falsa", 123, ciudad, -34, -58.3816);
-		anfitrion = new Usuario(new ObjectId("anfitrion1"),"Gaspar", "gaspi845", TipoUsuario.ANFITRION);
+		anfitrion = new Usuario(
+			new ObjectId(),
+			"Gaspar", 
+			"gaspi845", 
+			TipoUsuario.ANFITRION);
 		alojamiento = new Alojamiento(
-			new ObjectId("1"),
+			new ObjectId(),
 			anfitrion,
 			"Casa de Gaspi",
 			"Casa de Gaspar",
@@ -81,7 +85,7 @@ describe("Alojamiento class", () => {
 
 	test("should add a reservation to the Alojamiento", () => {
 		const huesped = new Usuario(
-			new ObjectId("huesped1"),
+			new ObjectId(),
 			"Huesped 1",
 			"mailhuesped",
 			TipoUsuario.HUESPED
@@ -91,6 +95,7 @@ describe("Alojamiento class", () => {
 			new Date("2025-10-05")
 		);
 		const reserva = new Reserva(
+			new ObjectId("000000000000000000000001"), // Simulando un ID de MongoDB
 			huesped,
 			2,
 			alojamiento,
@@ -105,7 +110,7 @@ describe("Alojamiento class", () => {
 
 	test("should return confirmed reservations", () => {
 		const huesped = new Usuario(
-			new ObjectId("huesped1"),
+			new ObjectId(),
 			"Huesped 1",
 			"mailhuesped",
 			TipoUsuario.HUESPED
@@ -115,6 +120,7 @@ describe("Alojamiento class", () => {
 			new Date("2025-10-05")
 		);
 		const reserva1 = new Reserva(
+			new ObjectId("000000000000000000000001"), // Simulando un ID de MongoDB
 			huesped,
 			2,
 			alojamiento,
@@ -123,6 +129,7 @@ describe("Alojamiento class", () => {
 			200
 		);
 		const reserva2 = new Reserva(
+			new ObjectId("000000000000000000000002"), // Simulando otro ID de MongoDB
 			huesped,
 			2,
 			alojamiento,
@@ -141,7 +148,7 @@ describe("Alojamiento class", () => {
 
 	test("should check availability for a date range", () => {
 		const huesped = new Usuario(
-			new ObjectId("huesped1"),
+			new ObjectId(),
 			"Huesped 1",
 			"mailhuesped",
 			TipoUsuario.HUESPED
@@ -155,6 +162,7 @@ describe("Alojamiento class", () => {
 			new Date("2025-10-10")
 		);
 		const reserva = new Reserva(
+			new ObjectId("000000000000000000000001"), // Simulando un ID de MongoDB
 			huesped,
 			2,
 			alojamiento,
