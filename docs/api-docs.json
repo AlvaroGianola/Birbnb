@@ -307,37 +307,6 @@
 				}
 			}
 		},
-		"/usuarios/{id}/reservas": {
-			"get": {
-				"summary": "Historial de reservas de un usuario",
-				"parameters": [
-					{
-						"in": "path",
-						"name": "id",
-						"schema": {
-							"type": "string"
-						},
-						"required": true,
-						"description": "ID del usuario"
-					}
-				],
-				"responses": {
-					"200": {
-						"description": "Lista de reservas",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "array",
-									"items": {
-										"$ref": "#/components/schemas/Reserva"
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		},
 		"/alojamientos": {
 			"get": {
 				"summary": "Buscar alojamientos disponibles con filtros",
