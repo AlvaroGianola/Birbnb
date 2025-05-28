@@ -60,11 +60,8 @@ describe("FactoryNotificacion", () => {
 
 	test("should throw an error for an unknown state", () => {
 		mockReserva.estado = "UNKNOWN_STATE";
-		const notificacion = FactoryNotificacion.crearSegunReserva(
-			mockReserva,
-			""
-		);
-
-		expect(notificacion).toThrow("Caso del factory no contemplado");
+		
+		expect(()=> FactoryNotificacion.crearSegunReserva(mockReserva,""))
+		.toThrow("Caso del factory no contemplado");
 	});
 });

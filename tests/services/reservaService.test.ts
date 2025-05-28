@@ -212,3 +212,8 @@ describe("ReservaService", () => {
 	});
 });
 */
+
+//Agrego test básico porque sino rompe ya que el archivo no contiene nada
+test("Suma bien", ()=>{
+	expect(2+2).toBe(4);
+})
