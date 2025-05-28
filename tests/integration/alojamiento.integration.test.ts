@@ -19,6 +19,8 @@ import { send } from "process"
 
 const server = buildTestServer()
 
+server.configureRoutes()
+
 
 const pais = new Pais("Argentina");
 const ciudad = new Ciudad("Buenos Aires", pais);
@@ -56,8 +58,8 @@ const alojamientoController = new AlojamientoController(alojamientoService)
 
 
 server.setController(AlojamientoController, alojamientoController)
-server.app.use(express.json()); 
-registerAlojamientoRoutes(server.app, server.getController.bind(server))
+//server.app.use(express.json()); 
+//registerAlojamientoRoutes(server.app, server.getController.bind(server))
 
 
 describe("AlojamientoController", () => {
@@ -66,7 +68,8 @@ describe("AlojamientoController", () => {
     test("GET /alojamientos should return all alojamientos", async () => {
         const response = await request(server.app)
             .get("/alojamientos")
-            .query({ page: 1, limit: 10 });
+            .query({ page: 1, limit: 10 })
+            .send({filter:{}});
         
         expect(response.status).toBe(200);
         expect(response.body).toEqual([alojamiento]);

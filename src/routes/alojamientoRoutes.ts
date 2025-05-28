@@ -1,12 +1,12 @@
-/*import { AlojamientoController } from "../controllers/alojamientoController.js";
+import { AlojamientoController } from "../controllers/alojamientoController.js";
 
 export function registerAlojamientoRoutes(app, getController) {
 	app.get("/alojamientos", (req, res) =>
 		getController(AlojamientoController).findDisponibles(req, res)
 	);
-}*/
+}
 // src/routes/alojamientoRoutes.ts
-import { Router } from "express";
+/*import { Router } from "express";
 import { AlojamientoController } from "../controllers/alojamientoController.js";
 
 export function registerAlojamientoRoutes(app, getController) {
@@ -18,4 +18,4 @@ export function registerAlojamientoRoutes(app, getController) {
 	router.delete("/:id", (req, res) => controller.deleteById(req, res));
 
 	app.use("/alojamientos", router); // 👈 esto monta el router en /alojamientos
-}
+}*/
