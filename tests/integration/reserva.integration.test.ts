@@ -163,7 +163,7 @@ describe("Tests de integración para /reservas", () => {
 			.get("/reservas/000000000000000000000003")
 
 		expect(response.status).toBe(200)
-		expect(response.body._id).toBe("000000000000000000000003")
+		expect(response.body.id).toBe("000000000000000000000003")
 		expect(reservaRepository.findById).toHaveBeenCalledWith("000000000000000000000003")
 	})
 

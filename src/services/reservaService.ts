@@ -24,7 +24,7 @@ export class ReservaService {
 	}
 
 	async findById(id) {
-		const reserva = this.reservaRepository.findById(id);
+		const reserva = await this.reservaRepository.findById(id);
 		return reserva;
 	}
 
@@ -44,7 +44,7 @@ export class ReservaService {
 		//teniendo en cuenta que debe ser antes de la fecha de inicio
 		if (reserva.fechaInicio > new Date()) {
 			const reservaExistente = await this.reservaRepository.findById(
-				reserva._id
+				reserva.id
 			);
 			if (!reservaExistente) {
 				throw new NotFoundError();
@@ -72,7 +72,7 @@ export class ReservaService {
 	async modificarReserva(reserva, motivo) {
 		//se le pasa el id de la reserva y se le devuelve la reserva modificada
 		// por ahora solo cambiar si no esta confirmada
-		const reservaVieja = await this.reservaRepository.findById(reserva._id);
+		const reservaVieja = await this.reservaRepository.findById(reserva.id);
 		if (!reservaVieja) {
 			throw new NotFoundError();
 		}
@@ -89,6 +89,7 @@ export class ReservaService {
 
 	toDTO(reserva: Reserva) {
 		return {
+			id: reserva.id,
 			fechaAlta: reserva.fechaAlta,
 			huespedReservador: reserva.huespedReservador?.nombre,
 			cantHuespedes: reserva.cantHuespedes,

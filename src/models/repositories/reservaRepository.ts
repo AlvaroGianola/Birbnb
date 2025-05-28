@@ -1,5 +1,6 @@
 import { Reserva } from "../entities/Reserva.js";
 import { ReservaModel } from "../schemas/reservaSchema.js";
+import { ObjectId } from "mongodb";
 
 export class ReservaRepository {
 	model: any; //capaz podemos modificar unaVariable para que sea el model
@@ -9,38 +10,35 @@ export class ReservaRepository {
 	}
 	async findById(idBuscado) {
 		// Implementación de la lógica para encontrar una reserva por ID con mognoDb mongoose
-		return this.model
-			.find((c) => c._id === idBuscado)
+		return await this.model
+			.findById(idBuscado)
 			.populate("huespedReservador")
 			.populate("alojamiento")
 			.populate("rangoFechas");
 	}
 	async create(reserva) {
-		// Implementación de la lógica para crear una nueva reserva con schemas de mongoose
-		const nuevaReserva = new this.model(reserva);
-		nuevaReserva.fechaAlta = new Date();
-		nuevaReserva.estado = "PENDIENTE";
-		nuevaReserva.precioPorNoche = reserva.precioPorNoche;
-		nuevaReserva.huespedReservador = reserva.huespedReservador;
-		nuevaReserva.cantHuespedes = reserva.cantHuespedes;
-		nuevaReserva.alojamiento = reserva.alojamiento;
-		nuevaReserva.rangoFechas = reserva.rangoFechas;
-		nuevaReserva.fechaInicio = reserva.rangoFechas.fechaInicio;
-		nuevaReserva.fechaFin = reserva.rangoFechas.fechaFin;
-		await nuevaReserva.save();
-		return nuevaReserva.toDTO();
-	}
+	const doc = new this.model({
+		...reserva,
+		_id: reserva.id ? new ObjectId(reserva.id) : new ObjectId(), // Aseguramos que el ID sea un ObjectId si se proporciona
+		fechaAlta: new Date(),
+		estado: "PENDIENTE",
+	});
+
+	await doc.save();
+	return doc.toDTO(); // Asegurate de que `toDTO()` exista o lo podés remover
+}
+
 	async delete(reserva) {
 		// Implementación de la lógica para eliminar una reserva
 		const reservaEliminada = await this.model.findByIdAndDelete(
-			reserva._id
+			reserva.id
 		);
 		return reservaEliminada.toDTO();
 	}
 	async update(reserva) {
 		// Implementación de la lógica para actualizar una reserva
 		const reservaActualizada = await this.model.findByIdAndUpdate(
-			reserva._id,
+			reserva.id,
 			reserva,
 			{ new: true }
 		);

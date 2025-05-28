@@ -24,8 +24,8 @@ export class ReservaController {
 
 	async findById(req, res) {
 		try {
-			const id = req.body.id;
-			const reserva = this.reservaService.findById(id);
+			const id = req.params.id;
+			const reserva = await this.reservaService.findById(id);
 			res.status(200).json(reserva);
 		} catch (error) {
 			//ver mejor el manejo de errores
@@ -39,7 +39,7 @@ export class ReservaController {
 	async crearSegunDisponibilidad(req, res) {
 		//se fija si esta disponible en un rango de fechas y si no lo esta, se le avisa al usuario
 		try {
-			const reserva = req.body.reserva;
+			const reserva = req.body;
 			const motivo = req.body.motivo;
 			const reservaCreada =
 				await this.reservaService.crearSegunDisponibilidad(
@@ -49,6 +49,10 @@ export class ReservaController {
 			res.status(201).json(reservaCreada);
 		} catch (error) {
 			//ver mejor el manejo de errores
+			res.status(500).json({
+				errorMsg: "Error al crear la reserva",
+				error: error
+			});
 		}
 	}
 
@@ -64,31 +68,44 @@ export class ReservaController {
 			res.status(200).json(reservaCancelada);
 		} catch (error) {
 			//ver mejor el manejo de errores
+			res.status(500).json({
+				errorMsg: "Error al cancelar la reserva",
+				error: error
+			});
 		}
 	}
 
 	async consultarHistorialUsuario(req, res) {
 		//se le pasa el id del usuario y se le devuelve el historial de reservas
 		try {
-			const idUsuario = req.body.idUsuario;
+			const idUsuario = req.params.idUsuario;
 			const reservas =
 				await this.reservaService.consultarHistorialUsuario(idUsuario);
 			res.status(200).json(reservas);
 		} catch (error) {
 			//ver mejor el manejo de errores
+			res.status(500).json({
+				errorMsg: "Error al consultar el historial de reservas",
+				error: error
+			});
 		}
 	}
 	async modificarReserva(req, res) {
 		//se le pasa el id de la reserva y se le devuelve la reserva modificada
 		// solo cambia si no esta confirmada \
 		try {
-			const reservaId = req.body.reservaId;
+			
 			const motivo = req.body.motivo;
-			const reservaModificada =
-				await this.reservaService.modificarReserva(reservaId, motivo);
+			const reserva = req.body.reserva;
+			const reservaModificada=await this.reservaService.modificarReserva(reserva, motivo);
+
 			res.status(200).json(reservaModificada);
 		} catch (error) {
 			//ver mejor el manejo de errores
+			res.status(500).json({
+				errorMsg: "Error al modificar la reserva",
+				error: error
+			});
 		}
 	}
 }
