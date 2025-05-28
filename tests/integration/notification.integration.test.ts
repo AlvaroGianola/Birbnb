@@ -12,20 +12,22 @@ import { RangoFechas } from "../../src/models/entities/RangoFechas.js"
 import { NotificacionService } from "../../src/services/notificacionService.js"
 import { NotificacionRepository } from "../../src/models/repositories/notificacionRepository.js"
 import { NotificacionController } from "../../src/controllers/notificacionController.js"
+import { ObjectId } from "mongodb"
 
 
 const server = buildTestServer()
 server.configureRoutes()
 
-const usuarioJuan = new Usuario("Juan", "juan@gmail.com", TipoUsuario.HUESPED)
-usuarioJuan.id = 2;
+const usuarioJuan = new Usuario(new ObjectId("000000000000000000000002"),"Juan", "juan@gmail.com", TipoUsuario.HUESPED)
+
 
 
 const pais = new Pais("Argentina");
 const ciudad = new Ciudad("Buenos Aires", pais);
 const direccion = new Direccion("Calle Falsa", 123, ciudad, -34, -58.3816);
-const anfitrion = new Usuario("Gaspar", "gaspi845", TipoUsuario.ANFITRION);
+const anfitrion = new Usuario(new ObjectId() ,"Gaspar", "gaspi845", TipoUsuario.ANFITRION);
 const alojamiento = new Alojamiento(
+    new ObjectId(),
     anfitrion,
     "Casa de Gaspi",
     "Casa de Gaspar",
@@ -42,13 +44,12 @@ const rangoFechas1 = new RangoFechas(
     new Date("2025-10-05")
 );
 
-const reserva = new Reserva(usuarioJuan, 2, alojamiento, rangoFechas1, EstadoReserva.PENDIENTE, 200);
+const reserva = new Reserva(new ObjectId(),usuarioJuan, 2, alojamiento, rangoFechas1, EstadoReserva.PENDIENTE, 200);
 
 const notificacionDeJuan = FactoryNotificacion.crearSegunReserva(reserva, "");
-notificacionDeJuan.id = 1;
+notificacionDeJuan.id = new ObjectId("000000000000000000000001");
 
 const notificacionLeidaDeJuan = FactoryNotificacion.crearSegunReserva(reserva, "");
-notificacionLeidaDeJuan.id = 2;
 notificacionLeidaDeJuan.leida = true;
 
 // Mockeo del repository de notificacion
@@ -86,7 +87,7 @@ const notificationController = new NotificacionController(notificacionService);
 
 server.setController(NotificacionController, notificationController);
 
-describe("GET y PATCH /notificaciones/1", () => {
+describe("GET y PATCH /notificaciones/", () => {
     beforeEach(() => {
         // Manualmente seteo esto porque en los test los modifico
         notificacionDeJuan.leida = false
@@ -94,16 +95,16 @@ describe("GET y PATCH /notificaciones/1", () => {
     });
     test("Obtener una notificación con una id espefícica", async () => {
         const response = await request(server.app)
-            .get("/notificaciones/1");
+            .get("/notificaciones/000000000000000000000001");
 
         expect(response.status).toBe(200);
-        expect(response.body.id).toBe(1);
+        expect(response.body.id).toBe("000000000000000000000001");
 
 
     });
     test("La notificacion no está leida", async () => {
         const response = await request(server.app)
-            .get("/notificaciones/1");
+            .get("/notificaciones/000000000000000000000001");
 
         expect(response.status).toBe(200);
         expect(response.body.leida).toBeFalsy();
@@ -112,7 +113,7 @@ describe("GET y PATCH /notificaciones/1", () => {
     });
     test("Leer una notificación", async () => {
         const response = await request(server.app)
-            .patch("/notificaciones/1")
+            .patch("/notificaciones/000000000000000000000001")
             .send({
                 leida: true
             })
@@ -132,7 +133,7 @@ describe("GET /usuarios/2/notificaciones", () => {
     });
     test("Obtener todas las notificaciones de Juan", async () => {
         const response = await request(server.app)
-            .get("/usuarios/2/notificaciones");
+            .get("/usuarios/000000000000000000000002/notificaciones");
 
         expect(response.status).toBe(200);
         expect(response.body).toHaveLength(2);
@@ -140,7 +141,7 @@ describe("GET /usuarios/2/notificaciones", () => {
 
     test("Obtener notificaciones leidas de Juan", async () => {
         const response = await request(server.app)
-            .get("/usuarios/2/notificaciones?leida=true");
+            .get("/usuarios/000000000000000000000002/notificaciones?leida=true");
 
         expect(response.status).toBe(200);
         expect(response.body).toHaveLength(1);
@@ -149,7 +150,7 @@ describe("GET /usuarios/2/notificaciones", () => {
 
     test("Obtener notificaciones NO leidas de Juan", async () => {
         const response = await request(server.app)
-            .get("/usuarios/2/notificaciones?leida=false");
+            .get("/usuarios/000000000000000000000002/notificaciones?leida=false");
 
         expect(response.status).toBe(200);
         expect(response.body).toHaveLength(1);

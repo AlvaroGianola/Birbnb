@@ -14,22 +14,7 @@ export function buildTestApp() {
 	const app = express();
 	const server = new Server(app);
 
-	// Creamos los mocks (pueden venir por parámetro si querés más control)
-	const reservaRepository = new ReservaRepository();
-	const alojamientoRepository = new AlojamientoRepository();
-	const notificacionRepository = new NotificacionRepository();
-	const alojamientoService = new AlojamientoService(alojamientoRepository);
-	const notificacionService = new NotificacionService(notificacionRepository);
-	const reservaService = new ReservaService(
-		reservaRepository,
-		alojamientoService,
-		notificacionService
-	);
-	const reservaController = new ReservaController(reservaService);
-
-	// Inyectamos el controller al server
-	server.setController(ReservaController, reservaController);
-	server.configureRoutes(); // Importante: registrar las rutas
+	
 
 	return server.app; // ← esto es lo que usás en supertest
 }

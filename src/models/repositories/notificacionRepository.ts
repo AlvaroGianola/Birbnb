@@ -7,6 +7,7 @@ export class NotificacionRepository {
 	constructor() {
 		this.model = NotificacionModel;
 	}
+
 	async findAll(filters: any = {}): Promise<Notificacion[]> {
 		const query: any = {};
 

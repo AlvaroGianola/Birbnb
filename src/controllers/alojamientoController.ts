@@ -17,7 +17,7 @@
  * Implementación de paginación para mejorar la eficiencia de las consultas.
  *
  */
-
+import { Express } from "express";
 import { Request, Response } from "express";
 import { z } from "zod";
 
@@ -80,18 +80,20 @@ export class AlojamientoController {
 		this.alojamientoService = alojamientoService;
 	}
 
+	configureRoutes(app: Express) {
+		app.get("/alojamientos", this.findDisponibles.bind(this)); // para GET con filtros por query o body
+		// podés agregar más rutas aquí como POST, DELETE, etc.
+	}
+
 	findDisponibles = async (req: Request, res: Response) => {
 		const resultPagination = paginationSchema.safeParse(req.query);
-		// const resultId = idTransform.safeParse(req.params.id);
 		const resultFilter = alojamientoFilterSchema.safeParse(req.body.filter);
 
 		if (resultPagination.error) {
-			res.status(400).json(resultPagination.error.issues);
-			return;
+			return res.status(400).json(resultPagination.error.issues);
 		}
 		if (resultFilter.error) {
-			res.status(400).json(resultFilter.error.issues);
-			return;
+			return res.status(400).json(resultFilter.error.issues);
 		}
 
 		const listaPaginadaAlojamientos = await this.alojamientoService.findAll(
