@@ -33,3 +33,9 @@ export function buildTestApp() {
 
 	return server.app; // ← esto es lo que usás en supertest
 }
+
+// Se usa en notificacion.itegration.test.ts ya que quiero mockear el repositorio de notificacion
+export function buildTestServer() {
+  const server = new Server(express())
+  return server
+}

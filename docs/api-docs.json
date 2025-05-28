@@ -17,19 +17,32 @@
 					"precioPorNoche"
 				],
 				"properties": {
-					"alojamiento": { "type": "string" },
-					"huespedReservador": { "type": "string" },
-					"rangoFechas": { "type": "string" },
-					"cantHuespedes": { "type": "integer" },
-					"precioPorNoche": { "type": "number" }
+					"alojamiento": {
+						"type": "string"
+					},
+					"huespedReservador": {
+						"type": "string"
+					},
+					"rangoFechas": {
+						"type": "string"
+					},
+					"cantHuespedes": {
+						"type": "integer"
+					},
+					"precioPorNoche": {
+						"type": "number"
+					}
 				}
 			},
-
 			"ModificarReserva": {
 				"type": "object",
-				"required": ["rangoFechas"],
+				"required": [
+					"rangoFechas"
+				],
 				"properties": {
-					"rangoFechas": { "type": "string" }
+					"rangoFechas": {
+						"type": "string"
+					}
 				}
 			},
 			"Reserva": {
@@ -42,53 +55,115 @@
 					"precioPorNoche"
 				],
 				"properties": {
-					"id": { "type": "string" },
-					"fechaAlta": { "type": "string", "format": "date-time" },
-					"huespedReservador": { "type": "string" },
-					"cantHuespedes": { "type": "integer" },
-					"alojamiento": { "type": "string" },
-					"rangoFechas": { "type": "string" },
+					"id": {
+						"type": "string"
+					},
+					"fechaAlta": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"huespedReservador": {
+						"type": "string"
+					},
+					"cantHuespedes": {
+						"type": "integer"
+					},
+					"alojamiento": {
+						"type": "string"
+					},
+					"rangoFechas": {
+						"type": "string"
+					},
 					"estado": {
 						"type": "string",
-						"enum": ["PENDIENTE", "CONFIRMADA", "CANCELADA"],
+						"enum": [
+							"PENDIENTE",
+							"CONFIRMADA",
+							"CANCELADA"
+						],
 						"default": "PENDIENTE"
 					},
-					"precioPorNoche": { "type": "number" },
-					"createdAt": { "type": "string", "format": "date-time" },
-					"updatedAt": { "type": "string", "format": "date-time" }
+					"precioPorNoche": {
+						"type": "number"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					}
 				}
 			},
 			"Alojamiento": {
 				"type": "object",
 				"properties": {
-					"id": { "type": "string" },
-					"nombre": { "type": "string" },
-					"ciudad": { "type": "string" },
-					"pais": { "type": "string" },
-					"precioPorNoche": { "type": "number" },
-					"huespedes": { "type": "integer" },
+					"id": {
+						"type": "string"
+					},
+					"nombre": {
+						"type": "string"
+					},
+					"ciudad": {
+						"type": "string"
+					},
+					"pais": {
+						"type": "string"
+					},
+					"precioPorNoche": {
+						"type": "number"
+					},
+					"huespedes": {
+						"type": "integer"
+					},
 					"caracteristicas": {
 						"type": "array",
-						"items": { "type": "string" }
+						"items": {
+							"type": "string"
+						}
 					}
 				}
 			},
 			"Notificacion": {
 				"type": "object",
-				"required": ["usuario", "leida"],
+				"required": [
+					"usuario",
+					"leida"
+				],
 				"properties": {
-					"id": { "type": "string" },
-					"mensaje": { "type": "string" },
-					"fechaAlta": { "type": "string", "format": "date-time" },
-					"leida": { "type": "boolean" },
-					"fechaLeida": { "type": "string", "format": "date-time" },
-					"createdAt": { "type": "string", "format": "date-time" },
-					"updatedAt": { "type": "string", "format": "date-time" }
+					"id": {
+						"type": "string"
+					},
+					"mensaje": {
+						"type": "string"
+					},
+					"fechaAlta": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"leida": {
+						"type": "boolean"
+					},
+					"fechaLeida": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					}
 				}
 			},
 			"MarcarNotificacionLeida": {
 				"type": "object",
-				"required": ["leida"],
+				"required": [
+					"leida"
+				],
 				"properties": {
 					"leida": {
 						"type": "boolean"
@@ -99,6 +174,32 @@
 	},
 	"paths": {
 		"/reservas": {
+			"get": {
+				"summary": "Obtener reservas por ID de usuario",
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"idUsuario": {
+										"type": "string"
+									}
+								},
+								"required": [
+									"idUsuario"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Reservas encontradas"
+					}
+				}
+			},
 			"post": {
 				"summary": "Crear una nueva reserva",
 				"requestBody": {
@@ -122,6 +223,35 @@
 			}
 		},
 		"/reservas/{id}": {
+			"get": {
+				"summary": "Obtener una reserva por ID",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"schema": {
+							"type": "string"
+						},
+						"required": true,
+						"description": "ID de la reserva a consultar"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Reserva encontrada",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Reserva"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Reserva no encontrada"
+					}
+				}
+			},
 			"delete": {
 				"summary": "Cancelar una reserva",
 				"parameters": [
@@ -177,83 +307,118 @@
 				}
 			}
 		},
-		"/usuarios/{id}/reservas": {
+		"/alojamientos": {
 			"get": {
-				"summary": "Historial de reservas de un usuario",
+				"summary": "Buscar alojamientos disponibles con filtros",
+				"description": "Filtra alojamientos por dirección, rango de precios, cantidad de huéspedes y características. La paginación se hace por query params, y los filtros se envían en el body.",
 				"parameters": [
 					{
-						"in": "path",
-						"name": "id",
+						"in": "query",
+						"name": "page",
+						"required": false,
 						"schema": {
-							"type": "string"
-						},
-						"required": true,
-						"description": "ID del usuario"
+							"type": "integer",
+							"minimum": 1,
+							"default": 1
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"required": false,
+						"schema": {
+							"type": "integer",
+							"minimum": 1,
+							"default": 10
+						}
 					}
 				],
-				"responses": {
-					"200": {
-						"description": "Lista de reservas",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "array",
-									"items": {
-										"$ref": "#/components/schemas/Reserva"
+				"requestBody": {
+					"required": false,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"filter": {
+										"type": "object",
+										"properties": {
+											"direccion": {
+												"type": "object",
+												"properties": {
+													"calle": {
+														"type": "string"
+													},
+													"altura": {
+														"type": "number"
+													},
+													"ciudad": {
+														"type": "string"
+													},
+													"lat": {
+														"type": "number"
+													},
+													"long": {
+														"type": "number"
+													}
+												}
+											},
+											"rangoPrecios": {
+												"type": "object",
+												"properties": {
+													"min": {
+														"type": "number",
+														"minimum": 0
+													},
+													"max": {
+														"type": "number",
+														"minimum": 0
+													}
+												}
+											},
+											"cantHuespedesMax": {
+												"type": "integer",
+												"minimum": 1
+											},
+											"caracteristicas": {
+												"type": "array",
+												"items": {
+													"type": "string",
+													"enum": [
+														"WIFI",
+														"PISCINA",
+														"MASCOTAS_PERMITIDAS",
+														"ESTACIONAMIENTO"
+													]
+												}
+											}
+										}
+									}
+								}
+							},
+							"examples": {
+								"filtroEjemplo": {
+									"value": {
+										"filter": {
+											"direccion": {
+												"ciudad": "Buenos Aires"
+											},
+											"rangoPrecios": {
+												"min": 1000,
+												"max": 5000
+											},
+											"cantHuespedesMax": 4,
+											"caracteristicas": [
+												"WIFI",
+												"MASCOTAS"
+											]
+										}
 									}
 								}
 							}
 						}
 					}
-				}
-			}
-		},
-		"/alojamientos": {
-			"get": {
-				"summary": "Buscar alojamientos disponibles",
-				"parameters": [
-					{
-						"in": "query",
-						"name": "ciudad",
-						"schema": { "type": "string" }
-					},
-					{
-						"in": "query",
-						"name": "pais",
-						"schema": { "type": "string" }
-					},
-					{
-						"in": "query",
-						"name": "minPrecio",
-						"schema": { "type": "number" }
-					},
-					{
-						"in": "query",
-						"name": "maxPrecio",
-						"schema": { "type": "number" }
-					},
-					{
-						"in": "query",
-						"name": "huespedes",
-						"schema": { "type": "integer" }
-					},
-					{
-						"in": "query",
-						"name": "caracteristicas",
-						"schema": { "type": "string" },
-						"description": "Lista separada por comas (wifi,piscina,etc.)"
-					},
-					{
-						"in": "query",
-						"name": "page",
-						"schema": { "type": "integer", "default": 1 }
-					},
-					{
-						"in": "query",
-						"name": "limit",
-						"schema": { "type": "integer", "default": 10 }
-					}
-				],
+				},
 				"responses": {
 					"200": {
 						"description": "Lista de alojamientos filtrados",
@@ -267,6 +432,12 @@
 								}
 							}
 						}
+					},
+					"400": {
+						"description": "Error en los filtros o parámetros de paginación"
+					},
+					"404": {
+						"description": "No hay alojamientos disponibles"
 					}
 				}
 			}
@@ -276,16 +447,22 @@
 				"summary": "Obtener notificaciones",
 				"parameters": [
 					{
-						"in": "path",
-						"name": "id",
-						"schema": { "type": "string" },
-						"required": true
-					},
-					{
 						"in": "query",
-						"name": "leidas",
-						"schema": { "type": "boolean" },
-						"required": false
+						"name": "leida",
+						"schema": {
+							"type": "boolean"
+						},
+						"required": false,
+						"examples": {
+							"Solo leídas": {
+								"summary": "Filtrar solo notificaciones leídas",
+								"value": true
+							},
+							"Solo no leídas": {
+								"summary": "Filtrar solo notificaciones no leídas",
+								"value": false
+							}
+						}
 					}
 				],
 				"responses": {
@@ -306,13 +483,48 @@
 			}
 		},
 		"/notificaciones/{id}": {
-			"post": {
+			"get": {
+				"summary": "Obtener una notificación por ID",
+				"description": "Devuelve la información detallada de una notificación específica.",
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"required": true,
+						"description": "ID de la notificación",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Notificación encontrada",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Notificacion"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "No se encontró la notificación con ese ID"
+					},
+					"400": {
+						"description": "ID inválido"
+					}
+				}
+			},
+			"patch": {
 				"summary": "Marcar una notificación como leída",
 				"parameters": [
 					{
 						"in": "path",
 						"name": "id",
-						"schema": { "type": "string" },
+						"schema": {
+							"type": "string"
+						},
 						"required": true
 					}
 				],
@@ -327,8 +539,12 @@
 					}
 				},
 				"responses": {
-					"200": { "description": "Notificación marcada como leída" },
-					"404": { "description": "Notificación no encontrada" }
+					"200": {
+						"description": "Notificación marcada como leída"
+					},
+					"404": {
+						"description": "Notificación no encontrada"
+					}
 				}
 			}
 		}
