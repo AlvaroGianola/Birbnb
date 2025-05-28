@@ -10,13 +10,15 @@ import { Usuario, TipoUsuario } from "../../src/models/entities/Usuario.js"
 import { Pais } from "../../src/models/entities/Pais.js"
 import { Ciudad } from "../../src/models/entities/Ciudad.js"
 import { Direccion } from "../../src/models/entities/Direccion.js"
-
+import { registerAlojamientoRoutes } from "../../src/routes/alojamientoRoutes.js"
+import express from "express"
 
 import { ObjectId } from "mongodb"
 import { send } from "process"
 
 
 const server = buildTestServer()
+
 
 const pais = new Pais("Argentina");
 const ciudad = new Ciudad("Buenos Aires", pais);
@@ -53,9 +55,9 @@ const alojamientoService = new AlojamientoService(alojamientoRepository)
 const alojamientoController = new AlojamientoController(alojamientoService)
 
 
-server.setController(AlojamientoController, alojamientoController);
-server.configureRoutes()
-
+server.setController(AlojamientoController, alojamientoController)
+server.app.use(express.json()); 
+registerAlojamientoRoutes(server.app, server.getController.bind(server))
 
 
 describe("AlojamientoController", () => {

@@ -14,12 +14,15 @@ import { NotificacionRepository } from "../../src/models/repositories/notificaci
 import { NotificacionController } from "../../src/controllers/notificacionController.js"
 import { ObjectId } from "mongodb"
 
+import { registerNotificacionRoutes } from "../../src/routes/notificacionRoutes"
+
+
 
 const server = buildTestServer()
-server.configureRoutes()
+
+registerNotificacionRoutes(server.app, server.getController.bind(server));
 
 const usuarioJuan = new Usuario(new ObjectId("000000000000000000000002"),"Juan", "juan@gmail.com", TipoUsuario.HUESPED)
-
 
 
 const pais = new Pais("Argentina");
@@ -85,7 +88,11 @@ const notificacionRepository: jest.Mocked<NotificacionRepository> = {
 const notificacionService = new NotificacionService(notificacionRepository);
 const notificationController = new NotificacionController(notificacionService);
 
+
 server.setController(NotificacionController, notificationController);
+
+
+registerNotificacionRoutes(server.app, server.getController.bind(server));
 
 describe("GET y PATCH /notificaciones/", () => {
     beforeEach(() => {

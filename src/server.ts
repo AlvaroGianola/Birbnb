@@ -4,6 +4,7 @@ import { registerAlojamientoRoutes } from "./routes/alojamientoRoutes.js";
 import { registerNotificacionRoutes } from "./routes/notificacionRoutes.js";
 import { registerSwaggerRoutes } from "./routes/swaggerRoutes.js";
 
+
 export class Server {
 	#controllers = {};
 	#app: Application;
