@@ -72,7 +72,20 @@ describe("AlojamientoController", () => {
             .send({filter:{}});
         
         expect(response.status).toBe(200);
-        expect(response.body).toEqual([alojamiento]);
+        expect(response.body.data[0]).toMatchObject({
+         nombre: "Casa de Gaspi",
+         anfitrion: "Gaspar", // ya no es un Usuario
+         direccion: {
+             calle: "Calle Falsa",
+             ciudad: {
+                 nombre: "Buenos Aires",
+                 pais: {
+                     nombre: "Argentina"
+                 }
+             }
+         }
+});
+
         expect(alojamientoRepository.findAll).toHaveBeenCalledWith({});
     });
 
