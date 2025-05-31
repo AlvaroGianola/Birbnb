@@ -22,7 +22,7 @@ export class Reserva {
 		estado = EstadoReserva.PENDIENTE,
 		precioPorNoche: number
 	) {
-		this.id = id ? new ObjectId() : id;
+		this.id = id ? id:new ObjectId() ;
 		this.huespedReservador = huespedReservador;
 		this.cantHuespedes = cantHuespedes;
 		this.alojamiento = alojamiento;
