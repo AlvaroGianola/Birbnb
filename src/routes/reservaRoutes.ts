@@ -9,6 +9,10 @@ export function registerReservaRoutes(app, getController) {
 		getController(ReservaController).findById(req, res)
 	);
 
+	app.get("/reservas/usuario/:id", (req, res) =>
+		getController(ReservaController).consultarHistorialUsuario(req, res)
+	);
+
 	app.post("/reservas", (req, res) =>
 		getController(ReservaController).crearSegunDisponibilidad(req, res)
 	);

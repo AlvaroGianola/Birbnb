@@ -6,6 +6,8 @@ import {
 import { Alojamiento } from "models/entities/Alojamiento.js";
 import { Reserva } from "models/entities/Reserva.js";
 import { RangoFechas } from "models/entities/RangoFechas.js";
+import { ConflictError } from "../errors/AppError.js";
+
 
 export class AlojamientoService {
 	alojamientoRepository: AlojamientoRepository;
@@ -52,7 +54,13 @@ export class AlojamientoService {
 		alojamiento: Alojamiento,
 		rangoFechas: RangoFechas
 	) {
-		return alojamiento.estasDisponibleEn(rangoFechas);
+		const disponible = alojamiento.estasDisponibleEn(rangoFechas);
+		if (!disponible) {
+			throw new ConflictError(
+				`El alojamiento ${alojamiento.nombre} no está disponible en las fechas seleccionadas.`
+			);
+		}
+		return disponible;
 	}
 
 	async agregarReservas(nuevaReserva: Reserva) {
