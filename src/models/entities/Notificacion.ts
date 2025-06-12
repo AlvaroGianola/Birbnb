@@ -40,6 +40,42 @@ export class FactoryNotificacion {
 		);
 	}
 
+	static crearRecordatorioCheckIn(reserva: Reserva): Notificacion {
+		const anfitrion = reserva.alojamiento.anfitrion;
+		const huesped = reserva.huespedReservador;
+		let mensaje
+
+		const diaCheckIn: Date = reserva.rangoFechas.fechaInicio;
+
+		mensaje = JSON.stringify({
+			anfitrion: anfitrion,
+			huesped: huesped,
+			alojamiento: reserva.alojamiento,
+			diaCheckIn: diaCheckIn,
+			saludo: `Hola ${anfitrion.nombre}, recordatorio: el horario de check-in es "${diaCheckIn}".`
+		});
+		return this._crearNotificacion(mensaje, huesped);
+
+	}
+
+	static crearRecordatorioCheckOut(reserva: Reserva): Notificacion {
+		const anfitrion = reserva.alojamiento.anfitrion;
+		const huesped = reserva.huespedReservador;
+		let mensaje
+
+		const diaCheckOut: Date = reserva.rangoFechas.fechaFin;
+
+		mensaje = JSON.stringify({
+			anfitrion: anfitrion,
+			huesped: huesped,
+			alojamiento: reserva.alojamiento,
+			diaCheckOut: diaCheckOut,
+			saludo: `Hola ${anfitrion.nombre}, recordatorio: el horario de check-out es "${diaCheckOut}".`
+		});
+		return this._crearNotificacion(mensaje, huesped);
+
+	}
+
 	static crearSegunReserva(reserva: Reserva, motivo: string): Notificacion {
 		let mensaje: string;
 		const anfitrion = reserva.alojamiento.anfitrion;

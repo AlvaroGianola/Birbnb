@@ -1,19 +1,22 @@
 import { ObjectId } from 'mongodb';
 export class NotificacionOutputDTO {
-	id: ObjectId;
+	id: any;
+	usuarioId: any;
 	mensaje: string;
 	fechaAlta: Date;
 	leida: boolean;
 	fechaLeida?: Date;
 
 	constructor(
-		id: ObjectId ,
+		id: any,
+		usuarioId: any,
 		mensaje: string,
 		fechaAlta: Date,
 		leida: boolean,
 		fechaLeida?: Date
 	) {
 		this.id = id;
+		this.usuarioId = usuarioId;
 		this.mensaje = mensaje;
 		this.fechaAlta = fechaAlta;
 		this.leida = leida;

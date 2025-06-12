@@ -5,7 +5,7 @@ import {
 	Notificacion
 } from "../models/entities/Notificacion.js";
 import { NotificacionOutputDTO } from "../models/dtos/NotificacionOutputDTO.js";
-import { Reserva } from "models/entities/Reserva.js";
+import { EstadoReserva, Reserva } from "../models/entities/Reserva.js";
 import { NotFoundError } from "../errors/AppError.js";
 
 // TODO manejo de errores
@@ -58,12 +58,18 @@ export class NotificacionService {
 		reserva: Reserva,
 		motivo: string
 	): Promise<NotificacionOutputDTO> {
-		const notificacion = FactoryNotificacion.crearSegunReserva(
-			reserva,
-			motivo
-		);
-		const nuevaNotificacion: Notificacion =
-			await this.notificationRepository.save(notificacion);
+		const notificacion = FactoryNotificacion.crearSegunReserva(reserva, motivo);
+
+		if(reserva.estado == EstadoReserva.CONFIRMADA) {
+			// Se crean los recordatorios
+			const notificacionCheckIn: Notificacion = FactoryNotificacion.crearRecordatorioCheckIn(reserva);
+			const notificacionCheckOut: Notificacion = FactoryNotificacion.crearRecordatorioCheckOut(reserva);
+
+			await this.notificationRepository.save(notificacionCheckIn);
+			await this.notificationRepository.save(notificacionCheckOut);
+		}
+		
+		const nuevaNotificacion: Notificacion = await this.notificationRepository.save(notificacion);
 
 		return this.toDTO(nuevaNotificacion);
 	}
@@ -71,6 +77,7 @@ export class NotificacionService {
 	toDTO(notificacion: Notificacion) {
 		return new NotificacionOutputDTO(
 			notificacion.id,
+			notificacion.usuario.id,
 			notificacion.mensaje,
 			notificacion.fechaAlta,
 			notificacion.leida,

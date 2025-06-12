@@ -47,7 +47,7 @@ const rangoFechas1 = new RangoFechas(
     new Date("2025-10-05")
 );
 
-const reserva = new Reserva(new ObjectId(),usuarioJuan, 2, alojamiento, rangoFechas1, EstadoReserva.PENDIENTE, 200);
+const reserva = new Reserva(new ObjectId(),usuarioJuan, 2, alojamiento, rangoFechas1, EstadoReserva.CONFIRMADA, 200);
 
 const notificacionDeJuan = FactoryNotificacion.crearSegunReserva(reserva, "");
 notificacionDeJuan.id = new ObjectId("000000000000000000000001");
