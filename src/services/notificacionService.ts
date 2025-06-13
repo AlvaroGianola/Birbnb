@@ -58,18 +58,24 @@ export class NotificacionService {
 		reserva: Reserva,
 		motivo: string
 	): Promise<NotificacionOutputDTO> {
-		const notificacion = FactoryNotificacion.crearSegunReserva(reserva, motivo);
+		const notificacion = FactoryNotificacion.crearSegunReserva(
+			reserva,
+			motivo
+		);
 
-		if(reserva.estado == EstadoReserva.CONFIRMADA) {
+		if (reserva.estado == EstadoReserva.CONFIRMADA) {
 			// Se crean los recordatorios
-			const notificacionCheckIn: Notificacion = FactoryNotificacion.crearRecordatorioCheckIn(reserva);
-			const notificacionCheckOut: Notificacion = FactoryNotificacion.crearRecordatorioCheckOut(reserva);
+			const notificacionCheckIn: Notificacion =
+				FactoryNotificacion.crearRecordatorioCheckIn(reserva);
+			const notificacionCheckOut: Notificacion =
+				FactoryNotificacion.crearRecordatorioCheckOut(reserva);
 
 			await this.notificationRepository.save(notificacionCheckIn);
 			await this.notificationRepository.save(notificacionCheckOut);
 		}
-		
-		const nuevaNotificacion: Notificacion = await this.notificationRepository.save(notificacion);
+
+		const nuevaNotificacion: Notificacion =
+			await this.notificationRepository.save(notificacion);
 
 		return this.toDTO(nuevaNotificacion);
 	}

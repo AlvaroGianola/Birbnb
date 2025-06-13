@@ -8,7 +8,6 @@ import { Reserva } from "models/entities/Reserva.js";
 import { RangoFechas } from "models/entities/RangoFechas.js";
 import { ConflictError } from "../errors/AppError.js";
 
-
 export class AlojamientoService {
 	alojamientoRepository: AlojamientoRepository;
 
