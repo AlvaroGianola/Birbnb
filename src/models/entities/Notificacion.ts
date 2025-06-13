@@ -43,7 +43,7 @@ export class FactoryNotificacion {
 	static crearRecordatorioCheckIn(reserva: Reserva): Notificacion {
 		const anfitrion = reserva.alojamiento.anfitrion;
 		const huesped = reserva.huespedReservador;
-		let mensaje
+		let mensaje;
 
 		const diaCheckIn: Date = reserva.rangoFechas.fechaInicio;
 
@@ -55,13 +55,12 @@ export class FactoryNotificacion {
 			saludo: `Hola ${anfitrion.nombre}, recordatorio: el horario de check-in es "${diaCheckIn}".`
 		});
 		return this._crearNotificacion(mensaje, huesped);
-
 	}
 
 	static crearRecordatorioCheckOut(reserva: Reserva): Notificacion {
 		const anfitrion = reserva.alojamiento.anfitrion;
 		const huesped = reserva.huespedReservador;
-		let mensaje
+		let mensaje;
 
 		const diaCheckOut: Date = reserva.rangoFechas.fechaFin;
 
@@ -73,7 +72,6 @@ export class FactoryNotificacion {
 			saludo: `Hola ${anfitrion.nombre}, recordatorio: el horario de check-out es "${diaCheckOut}".`
 		});
 		return this._crearNotificacion(mensaje, huesped);
-
 	}
 
 	static crearSegunReserva(reserva: Reserva, motivo: string): Notificacion {

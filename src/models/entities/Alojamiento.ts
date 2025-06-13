@@ -33,7 +33,7 @@ export class Alojamiento {
 		cantHuespedesMax: number,
 		id?: ObjectId
 	) {
-		this.id = this.nuevoId(id);
+		this.id = this.id = id ? id : new ObjectId();
 		this.anfitrion = anfitrion;
 		this.nombre = nombre;
 		this.descripcion = descripcion;
@@ -94,14 +94,6 @@ export class Alojamiento {
 
 	buscarUltimaReserva(): Reserva {
 		return this.reservas.at(-1);
-	}
-
-	nuevoId(id?: ObjectId): ObjectId {
-		if (id) {
-			return id;
-		} else {
-			return new ObjectId();
-		}
 	}
 }
 

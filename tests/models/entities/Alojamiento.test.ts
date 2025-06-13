@@ -28,12 +28,12 @@ describe("Alojamiento class", () => {
 		const ciudad = new Ciudad("Buenos Aires", pais);
 		direccion = new Direccion("Calle Falsa", 123, ciudad, -34, -58.3816);
 		anfitrion = new Usuario(
-			new ObjectId(),
-			"Gaspar", 
-			"gaspi845", 
-			TipoUsuario.ANFITRION);
+			"Gaspar",
+			"gaspi845",
+			TipoUsuario.ANFITRION,
+			new ObjectId()
+		);
 		alojamiento = new Alojamiento(
-			new ObjectId(),
 			anfitrion,
 			"Casa de Gaspi",
 			"Casa de Gaspar",
@@ -42,7 +42,8 @@ describe("Alojamiento class", () => {
 			"14:00",
 			"12:00",
 			direccion,
-			4
+			4,
+			new ObjectId()
 		);
 	});
 
@@ -85,23 +86,23 @@ describe("Alojamiento class", () => {
 
 	test("should add a reservation to the Alojamiento", () => {
 		const huesped = new Usuario(
-			new ObjectId(),
 			"Huesped 1",
 			"mailhuesped",
-			TipoUsuario.HUESPED
+			TipoUsuario.HUESPED,
+			new ObjectId()
 		);
 		const rangoFechas = new RangoFechas(
 			new Date("2025-10-01"),
 			new Date("2025-10-05")
 		);
 		const reserva = new Reserva(
-			new ObjectId("000000000000000000000001"), // Simulando un ID de MongoDB
 			huesped,
 			2,
 			alojamiento,
 			rangoFechas,
 			EstadoReserva.PENDIENTE,
-			200
+			200,
+			new ObjectId("000000000000000000000001") // Simulando un ID de MongoDB
 		);
 
 		alojamiento.agregarReserva(reserva);
@@ -110,32 +111,32 @@ describe("Alojamiento class", () => {
 
 	test("should return confirmed reservations", () => {
 		const huesped = new Usuario(
-			new ObjectId(),
 			"Huesped 1",
 			"mailhuesped",
-			TipoUsuario.HUESPED
+			TipoUsuario.HUESPED,
+			new ObjectId()
 		);
 		const rangoFechas = new RangoFechas(
 			new Date("2025-10-01"),
 			new Date("2025-10-05")
 		);
 		const reserva1 = new Reserva(
-			new ObjectId("000000000000000000000001"), // Simulando un ID de MongoDB
 			huesped,
 			2,
 			alojamiento,
 			rangoFechas,
 			EstadoReserva.CONFIRMADA,
-			200
+			200,
+			new ObjectId("000000000000000000000001") // Simulando un ID de MongoDB
 		);
 		const reserva2 = new Reserva(
-			new ObjectId("000000000000000000000002"), // Simulando otro ID de MongoDB
 			huesped,
 			2,
 			alojamiento,
 			rangoFechas,
 			EstadoReserva.PENDIENTE,
-			200
+			200,
+			new ObjectId("000000000000000000000002") // Simulando otro ID de MongoDB
 		);
 
 		alojamiento.agregarReserva(reserva1);
@@ -148,10 +149,10 @@ describe("Alojamiento class", () => {
 
 	test("should check availability for a date range", () => {
 		const huesped = new Usuario(
-			new ObjectId(),
 			"Huesped 1",
 			"mailhuesped",
-			TipoUsuario.HUESPED
+			TipoUsuario.HUESPED,
+			new ObjectId()
 		);
 		const rangoFechas1 = new RangoFechas(
 			new Date("2025-10-01"),
@@ -162,13 +163,13 @@ describe("Alojamiento class", () => {
 			new Date("2025-10-10")
 		);
 		const reserva = new Reserva(
-			new ObjectId("000000000000000000000001"), // Simulando un ID de MongoDB
 			huesped,
 			2,
 			alojamiento,
 			rangoFechas2,
 			EstadoReserva.CONFIRMADA,
-			200
+			200,
+			new ObjectId("000000000000000000000001") // Simulando un ID de MongoDB
 		);
 
 		alojamiento.agregarReserva(reserva);
