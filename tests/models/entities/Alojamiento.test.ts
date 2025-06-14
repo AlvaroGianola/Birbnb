@@ -4,13 +4,17 @@ import {
 	Alojamiento,
 	Caracteristica,
 	Moneda
-} from "../../src/domain/Alojamiento.js";
-import { TipoUsuario, Usuario } from "../../src/domain/Usuario.js";
-import { Direccion } from "../../src/domain/Direccion.js";
-import { Ciudad } from "../../src/domain/Ciudad.js";
-import { Pais } from "../../src/domain/Pais.js";
-import { RangoFechas } from "../../src/domain/RangoFechas.js";
-import { Reserva, EstadoReserva } from "../../src/domain/Reserva.js";
+} from "../../../src/models/entities/Alojamiento.js";
+import { TipoUsuario, Usuario } from "../../../src/models/entities/Usuario.js";
+import { Direccion } from "../../../src/models/entities/Direccion.js";
+import { Ciudad } from "../../../src/models/entities/Ciudad.js";
+import { Pais } from "../../../src/models/entities/Pais.js";
+import { RangoFechas } from "../../../src/models/entities/RangoFechas.js";
+import {
+	Reserva,
+	EstadoReserva
+} from "../../../src/models/entities/Reserva.js";
+import { ObjectId } from "mongodb";
 
 // domain/Alojamiento.test.js
 
@@ -23,7 +27,12 @@ describe("Alojamiento class", () => {
 		const pais = new Pais("Argentina");
 		const ciudad = new Ciudad("Buenos Aires", pais);
 		direccion = new Direccion("Calle Falsa", 123, ciudad, -34, -58.3816);
-		anfitrion = new Usuario("Gaspar", "gaspi845", TipoUsuario.ANFITRION);
+		anfitrion = new Usuario(
+			"Gaspar",
+			"gaspi845",
+			TipoUsuario.ANFITRION,
+			new ObjectId()
+		);
 		alojamiento = new Alojamiento(
 			anfitrion,
 			"Casa de Gaspi",
@@ -33,7 +42,8 @@ describe("Alojamiento class", () => {
 			"14:00",
 			"12:00",
 			direccion,
-			4
+			4,
+			new ObjectId()
 		);
 	});
 
@@ -78,7 +88,8 @@ describe("Alojamiento class", () => {
 		const huesped = new Usuario(
 			"Huesped 1",
 			"mailhuesped",
-			TipoUsuario.HUESPED
+			TipoUsuario.HUESPED,
+			new ObjectId()
 		);
 		const rangoFechas = new RangoFechas(
 			new Date("2025-10-01"),
@@ -90,7 +101,8 @@ describe("Alojamiento class", () => {
 			alojamiento,
 			rangoFechas,
 			EstadoReserva.PENDIENTE,
-			200
+			200,
+			new ObjectId("000000000000000000000001") // Simulando un ID de MongoDB
 		);
 
 		alojamiento.agregarReserva(reserva);
@@ -101,7 +113,8 @@ describe("Alojamiento class", () => {
 		const huesped = new Usuario(
 			"Huesped 1",
 			"mailhuesped",
-			TipoUsuario.HUESPED
+			TipoUsuario.HUESPED,
+			new ObjectId()
 		);
 		const rangoFechas = new RangoFechas(
 			new Date("2025-10-01"),
@@ -113,7 +126,8 @@ describe("Alojamiento class", () => {
 			alojamiento,
 			rangoFechas,
 			EstadoReserva.CONFIRMADA,
-			200
+			200,
+			new ObjectId("000000000000000000000001") // Simulando un ID de MongoDB
 		);
 		const reserva2 = new Reserva(
 			huesped,
@@ -121,7 +135,8 @@ describe("Alojamiento class", () => {
 			alojamiento,
 			rangoFechas,
 			EstadoReserva.PENDIENTE,
-			200
+			200,
+			new ObjectId("000000000000000000000002") // Simulando otro ID de MongoDB
 		);
 
 		alojamiento.agregarReserva(reserva1);
@@ -136,7 +151,8 @@ describe("Alojamiento class", () => {
 		const huesped = new Usuario(
 			"Huesped 1",
 			"mailhuesped",
-			TipoUsuario.HUESPED
+			TipoUsuario.HUESPED,
+			new ObjectId()
 		);
 		const rangoFechas1 = new RangoFechas(
 			new Date("2025-10-01"),
@@ -152,7 +168,8 @@ describe("Alojamiento class", () => {
 			alojamiento,
 			rangoFechas2,
 			EstadoReserva.CONFIRMADA,
-			200
+			200,
+			new ObjectId("000000000000000000000001") // Simulando un ID de MongoDB
 		);
 
 		alojamiento.agregarReserva(reserva);

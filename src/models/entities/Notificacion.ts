@@ -1,14 +1,16 @@
 import { Usuario } from "./Usuario.js";
+import { ObjectId } from "mongodb";
 
 import { Reserva, EstadoReserva } from "./Reserva.js";
 // import { Date } from "date-fns";
 
 export class Notificacion {
-	#mensaje;
-	#usuario;
-	#fechaAlta;
-	#leida;
-	#fechaLeida;
+	id: ObjectId;
+	mensaje: string;
+	usuario: Usuario;
+	fechaAlta: Date;
+	leida: boolean;
+	fechaLeida?: Date;
 
 	constructor(
 		mensaje: string,
@@ -17,27 +19,11 @@ export class Notificacion {
 		leida: boolean,
 		fechaLeida?: Date
 	) {
-		this.#mensaje = mensaje;
-		this.#usuario = usuario;
-		this.#fechaAlta = fechaAlta;
-		this.#leida = leida;
-		this.#fechaLeida = fechaLeida;
-	}
-
-	get mensaje() {
-		return this.#mensaje;
-	}
-	get usuario() {
-		return this.#usuario;
-	}
-	get fechaAlta() {
-		return this.#fechaAlta;
-	}
-	get leida() {
-		return this.#leida;
-	}
-	get fechaLeida() {
-		return this.#fechaLeida;
+		this.mensaje = mensaje;
+		this.usuario = usuario;
+		this.fechaAlta = fechaAlta;
+		this.leida = leida;
+		this.fechaLeida = fechaLeida;
 	}
 }
 
@@ -54,10 +40,41 @@ export class FactoryNotificacion {
 		);
 	}
 
-	static crearSegunReserva(
-		reserva: Reserva,
-		motivo: string
-	): Notificacion | undefined {
+	static crearRecordatorioCheckIn(reserva: Reserva): Notificacion {
+		const anfitrion = reserva.alojamiento.anfitrion;
+		const huesped = reserva.huespedReservador;
+		let mensaje;
+
+		const diaCheckIn: Date = reserva.rangoFechas.fechaInicio;
+
+		mensaje = JSON.stringify({
+			anfitrion: anfitrion,
+			huesped: huesped,
+			alojamiento: reserva.alojamiento,
+			diaCheckIn: diaCheckIn,
+			saludo: `Hola ${anfitrion.nombre}, recordatorio: el horario de check-in es "${diaCheckIn}".`
+		});
+		return this._crearNotificacion(mensaje, huesped);
+	}
+
+	static crearRecordatorioCheckOut(reserva: Reserva): Notificacion {
+		const anfitrion = reserva.alojamiento.anfitrion;
+		const huesped = reserva.huespedReservador;
+		let mensaje;
+
+		const diaCheckOut: Date = reserva.rangoFechas.fechaFin;
+
+		mensaje = JSON.stringify({
+			anfitrion: anfitrion,
+			huesped: huesped,
+			alojamiento: reserva.alojamiento,
+			diaCheckOut: diaCheckOut,
+			saludo: `Hola ${anfitrion.nombre}, recordatorio: el horario de check-out es "${diaCheckOut}".`
+		});
+		return this._crearNotificacion(mensaje, huesped);
+	}
+
+	static crearSegunReserva(reserva: Reserva, motivo: string): Notificacion {
 		let mensaje: string;
 		const anfitrion = reserva.alojamiento.anfitrion;
 		const huesped = reserva.huespedReservador;
@@ -106,7 +123,7 @@ export class FactoryNotificacion {
 			}
 
 			default:
-				break;
+				throw new Error("Caso del factory no contemplado");
 		}
 	}
 }

@@ -33,13 +33,15 @@ export default defineConfig([
 		},
 
 		rules: {
-			"no-unused-vars": "off",
+			"@typescript-eslint/no-unused-vars": "warn",
 			"prefer-const": "warn",
 			quotes: ["warn", "double"],
 			indent: "off",
-			"@typescript-eslint/no-explicit-any": "error",
+			"@typescript-eslint/no-explicit-any": "warn",
 			"arrow-body-style": "off",
 			"prefer-arrow-callback": "off"
-		}
+		},
+
+		ignores: ["build/", "dist/"]
 	}
 ]);

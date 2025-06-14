@@ -1,19 +1,55 @@
 import dotenv from "dotenv";
-import express, { Request, Response } from "express";
-
 dotenv.config();
 
-const app = express();
-const port = process.env.SERVER_PORT || 3000;
+import { ReservaController } from "./controllers/reservaController.js";
+import { ReservaRepository } from "./models/repositories/reservaRepository.js";
+import { Server } from "./server.js";
+import express from "express";
+import { ReservaService } from "./services/reservaService.js";
+import { MongoDBClient } from "./config/database.js";
+import { NotificacionRepository } from "./models/repositories/notificacionRepository.js";
+import { NotificacionController } from "./controllers/notificacionController.js";
+import { NotificacionService } from "./services/notificacionService.js";
 
-app.get("/healthcheck", (req: Request, res: Response) => {
-	// res.send("Hello world !")
-	res.json({
-		status: "ok",
-		timestamp: new Date().toISOString()
-	});
-});
+import { AlojamientoController } from "./controllers/alojamientoController.js";
+import { AlojamientoRepository } from "./models/repositories/alojamientoRepository.js";
+import { AlojamientoService } from "./services/alojamientoService.js";
 
-app.listen(port, () => {
-	console.log(`Server running on port ${port}`);
+async function main() {
+	await MongoDBClient.connectDB();
+
+	const app = express();
+	const port: number = parseInt(process.env.SERVER_PORT || "3000");
+	const server = new Server(app, port);
+
+	// Configuración de dependencias
+
+	const notificacionRepository = new NotificacionRepository();
+	const notificacionService = new NotificacionService(notificacionRepository);
+	const notificacionController = new NotificacionController(
+		notificacionService
+	);
+	const alojamientoRepo = new AlojamientoRepository();
+	const alojamientoService = new AlojamientoService(alojamientoRepo);
+	const alojamientoController = new AlojamientoController(alojamientoService);
+
+	const reservaRepo = new ReservaRepository();
+	const reservaService = new ReservaService(
+		reservaRepo,
+		alojamientoService,
+		notificacionService
+	);
+	const reservaController = new ReservaController(reservaService);
+
+	// Registro del controlador en el servidor
+	server.setController(ReservaController, reservaController);
+	server.setController(NotificacionController, notificacionController);
+	server.setController(AlojamientoController, alojamientoController);
+
+	// Configuración de rutas y lanzamiento
+	server.configureRoutes();
+	server.launch();
+}
+main().catch((error) => {
+	console.error("Error en la inicialización de la aplicación:", error);
 });

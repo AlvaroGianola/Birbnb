@@ -1,12 +1,19 @@
 import { test, describe, expect } from "@jest/globals";
 
-import { Pais } from "../../src/domain/Pais.js";
-import { Ciudad } from "../../src/domain/Ciudad.js";
-import { Direccion } from "../../src/domain/Direccion.js";
-import { RangoFechas } from "../../src/domain/RangoFechas.js";
-import { TipoUsuario, Usuario } from "../../src/domain/Usuario.js";
-import { Alojamiento, Moneda } from "../../src/domain/Alojamiento.js";
-import { Reserva, EstadoReserva } from "../../src/domain/Reserva.js";
+import { Pais } from "../../../src/models/entities/Pais.js";
+import { Ciudad } from "../../../src/models/entities/Ciudad.js";
+import { Direccion } from "../../../src/models/entities/Direccion.js";
+import { RangoFechas } from "../../../src/models/entities/RangoFechas.js";
+import { TipoUsuario, Usuario } from "../../../src/models/entities/Usuario.js";
+import {
+	Alojamiento,
+	Moneda
+} from "../../../src/models/entities/Alojamiento.js";
+import {
+	Reserva,
+	EstadoReserva
+} from "../../../src/models/entities/Reserva.js";
+import { ObjectId } from "mongodb";
 
 describe("Reserva class", () => {
 	test("should create a Reserva instance with correct properties", () => {
@@ -17,11 +24,17 @@ describe("Reserva class", () => {
 			-34,
 			-58.3816
 		);
-		const gaspi = new Usuario("Gaspar", "gaspi845", TipoUsuario.ANFITRION);
+		const gaspi = new Usuario(
+			"Gaspar",
+			"gaspi845",
+			TipoUsuario.ANFITRION,
+			new ObjectId()
+		);
 		const huesped1 = new Usuario(
 			"Huesped 1",
 			"mailhuesped",
-			TipoUsuario.HUESPED
+			TipoUsuario.HUESPED,
+			new ObjectId()
 		);
 		const aloj1 = new Alojamiento(
 			gaspi,
@@ -32,7 +45,8 @@ describe("Reserva class", () => {
 			"14:00",
 			"12:00",
 			direc1,
-			4
+			4,
+			new ObjectId()
 		);
 		const rangoFechas1 = new RangoFechas(
 			new Date("2025-10-01"),
@@ -44,7 +58,8 @@ describe("Reserva class", () => {
 			aloj1,
 			rangoFechas1,
 			EstadoReserva.PENDIENTE,
-			200
+			200,
+			new ObjectId("000000000000000000000000") // Simulando un ID de MongoDB
 		);
 		expect(reserva1.estado).toBe(EstadoReserva.PENDIENTE);
 		expect(reserva1.huespedReservador.nombre).toBe("Huesped 1");
@@ -58,11 +73,17 @@ describe("Reserva class", () => {
 			-34,
 			-58.3816
 		);
-		const gaspi = new Usuario("Gaspar", "gaspi845", TipoUsuario.ANFITRION);
+		const gaspi = new Usuario(
+			"Gaspar",
+			"gaspi845",
+			TipoUsuario.ANFITRION,
+			new ObjectId()
+		);
 		const huesped1 = new Usuario(
 			"Huesped 1",
 			"mailhuesped",
-			TipoUsuario.HUESPED
+			TipoUsuario.HUESPED,
+			new ObjectId()
 		);
 		const aloj1 = new Alojamiento(
 			gaspi,
@@ -73,7 +94,8 @@ describe("Reserva class", () => {
 			"14:00",
 			"12:00",
 			direc1,
-			4
+			4,
+			new ObjectId()
 		);
 		const rangoFechas1 = new RangoFechas(
 			new Date("2025-10-01"),
@@ -85,7 +107,8 @@ describe("Reserva class", () => {
 			aloj1,
 			rangoFechas1,
 			EstadoReserva.PENDIENTE,
-			200
+			200,
+			new ObjectId("000000000000000000000000") // Simulando un ID de MongoDB
 		);
 		aloj1.agregarReserva(reserva1);
 		expect(aloj1.reservas).toContain(reserva1);
