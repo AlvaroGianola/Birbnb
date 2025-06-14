@@ -1,7 +1,7 @@
 export class AppError extends Error {
 	statusCode;
 	status;
-	isOperational: Boolean;
+	isOperational: boolean;
 	constructor(message, statusCode) {
 		super(message);
 		this.statusCode = statusCode;
@@ -35,5 +35,3 @@ export class ErrorReservaYaConfirmada extends AppError {
 		super(message, 400);
 	}
 }
-
-

@@ -36,9 +36,7 @@
 			},
 			"ModificarReserva": {
 				"type": "object",
-				"required": [
-					"rangoFechas"
-				],
+				"required": ["rangoFechas"],
 				"properties": {
 					"rangoFechas": {
 						"type": "string"
@@ -76,11 +74,7 @@
 					},
 					"estado": {
 						"type": "string",
-						"enum": [
-							"PENDIENTE",
-							"CONFIRMADA",
-							"CANCELADA"
-						],
+						"enum": ["PENDIENTE", "CONFIRMADA", "CANCELADA"],
 						"default": "PENDIENTE"
 					},
 					"precioPorNoche": {
@@ -127,10 +121,7 @@
 			},
 			"Notificacion": {
 				"type": "object",
-				"required": [
-					"usuario",
-					"leida"
-				],
+				"required": ["usuario", "leida"],
 				"properties": {
 					"id": {
 						"type": "string"
@@ -161,9 +152,7 @@
 			},
 			"MarcarNotificacionLeida": {
 				"type": "object",
-				"required": [
-					"leida"
-				],
+				"required": ["leida"],
 				"properties": {
 					"leida": {
 						"type": "boolean"
@@ -187,9 +176,7 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"idUsuario"
-								]
+								"required": ["idUsuario"]
 							}
 						}
 					}
