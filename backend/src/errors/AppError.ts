@@ -35,3 +35,9 @@ export class ErrorReservaYaConfirmada extends AppError {
 		super(message, 400);
 	}
 }
+
+export class InternalServerError extends AppError {
+	constructor(message = "Error interno del servidor") {
+		super(message, 500);
+	}
+}

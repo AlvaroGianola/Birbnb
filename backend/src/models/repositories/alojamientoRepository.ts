@@ -1,9 +1,10 @@
 import { Alojamiento } from "../entities/Alojamiento.js";
 import { AlojamientoFilter } from "../../controllers/alojamientoController.js";
 import { AlojamientoModel } from "../schemas/alojamientoSchema.js";
+import { Model } from "mongoose";
 
 export class AlojamientoRepository {
-	model;
+	model: Model<any>;
 
 	constructor() {
 		this.model = AlojamientoModel;
