@@ -1,0 +1,11 @@
+.search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    background: #fff;
+
+    >button {
+        margin-left: 20px;
+    }
+}
