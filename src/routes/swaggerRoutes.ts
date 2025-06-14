@@ -8,15 +8,14 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 export async function registerSwaggerRoutes(app) {
-
 	const swaggerDocument = JSON.parse(
 		(
-			await readFile(new URL("../../../docs/api-docs.json", import.meta.url))
+			await readFile(
+				new URL("../../../docs/api-docs.json", import.meta.url)
+			)
 		).toString()
 	);
 
-
-		app.use("/api-docs", swaggerUi.serve);
-		app.get("/api-docs", swaggerUi.setup(swaggerDocument));
-	}
-
+	app.use("/api-docs", swaggerUi.serve);
+	app.get("/api-docs", swaggerUi.setup(swaggerDocument));
+}

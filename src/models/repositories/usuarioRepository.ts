@@ -4,35 +4,35 @@ import usuarioModel from "../schemas/usuarioSchema.js";
 import { Usuario } from "../entities/Usuario.js";
 
 export class UsuarioRepository {
-  model: any;
+	model: any;
 
-  constructor() {
-    this.model = usuarioModel;
-  }
+	constructor() {
+		this.model = usuarioModel;
+	}
 
-  async findById(id: string): Promise<Usuario> {
-    return await this.model.findById(id).populate("reservasIDs");
-  }
+	async findById(id: string): Promise<Usuario> {
+		return await this.model.findById(id).populate("reservasIDs");
+	}
 
-  async save(usuario:Partial<Usuario>): Promise<Usuario> {
-    const nuevoUsuario = new this.model(usuario);
-    await nuevoUsuario.save();
-    return nuevoUsuario.toObject();
-  }
+	async save(usuario: Partial<Usuario>): Promise<Usuario> {
+		const nuevoUsuario = new this.model(usuario);
+		await nuevoUsuario.save();
+		return nuevoUsuario.toObject();
+	}
 
-  async borrar(id: string): Promise<Usuario> {
-    const eliminado = await this.model.findByIdAndDelete(id);
-    return eliminado?.toObject();
-  }
+	async borrar(id: string): Promise<Usuario> {
+		const eliminado = await this.model.findByIdAndDelete(id);
+		return eliminado?.toObject();
+	}
 
-  async update(id: string, data: Partial<Usuario>): Promise<Usuario> {
-    const actualizado = await this.model.findByIdAndUpdate(id, data, {
-      new: true,
-    });
-    return actualizado.toObject();
-  }
+	async update(id: string, data: Partial<Usuario>): Promise<Usuario> {
+		const actualizado = await this.model.findByIdAndUpdate(id, data, {
+			new: true
+		});
+		return actualizado.toObject();
+	}
 
-  async findAll(): Promise<Usuario[]> {
-    return await this.model.find().populate("reservasIDs");
-  }
+	async findAll(): Promise<Usuario[]> {
+		return await this.model.find().populate("reservasIDs");
+	}
 }

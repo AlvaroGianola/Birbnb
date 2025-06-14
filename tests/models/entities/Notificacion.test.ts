@@ -65,5 +65,4 @@ describe("FactoryNotificacion", () => {
 		expect(()=> FactoryNotificacion.crearSegunReserva(mockReserva,""))
 		.toThrow("Caso del factory no contemplado");
 	});*/
-
 });

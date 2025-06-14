@@ -7,7 +7,6 @@ export class RangoFechas {
 		this.fechaInicio = fechaInicio;
 	}
 
-
 	seSuperponeCon(otroRangoFechas: RangoFechas): boolean {
 		return (
 			this.fechaFin >= otroRangoFechas.fechaInicio &&

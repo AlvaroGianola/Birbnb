@@ -94,10 +94,10 @@ export class ReservaController {
 		//se le pasa el id de la reserva y se le devuelve la reserva modificada
 		// solo cambia si no esta confirmada \
 		try {
-			
 			const motivo = req.body.motivo;
 			const reserva = req.body.reserva;
-			const reservaModificada=await this.reservaService.modificarReserva(reserva, motivo);
+			const reservaModificada =
+				await this.reservaService.modificarReserva(reserva, motivo);
 
 			res.status(200).json(reservaModificada);
 		} catch (error) {

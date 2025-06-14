@@ -11,12 +11,12 @@ export const reservaSchema = new mongoose.Schema(
     #rangoFechas: RangoFechas;
     #estado;
     #precioPorNoche;
-    */ 	
-		 _id: {
-    	type: mongoose.Schema.Types.ObjectId,
-   		default: () => new mongoose.Types.ObjectId(),
-    	alias: "id" 
-  		},
+    */
+		_id: {
+			type: mongoose.Schema.Types.ObjectId,
+			default: () => new mongoose.Types.ObjectId(),
+			alias: "id"
+		},
 		fechaAlta: {
 			type: Date,
 			default: Date.now

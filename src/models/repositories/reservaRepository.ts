@@ -17,22 +17,20 @@ export class ReservaRepository {
 			.populate("rangoFechas");
 	}
 	async create(reserva) {
-	const doc = new this.model({
-		...reserva,
-		_id: reserva.id ? new ObjectId(reserva.id) : new ObjectId(), // Aseguramos que el ID sea un ObjectId si se proporciona
-		fechaAlta: new Date(),
-		estado: "PENDIENTE",
-	});
+		const doc = new this.model({
+			...reserva,
+			_id: reserva.id ? new ObjectId(reserva.id) : new ObjectId(), // Aseguramos que el ID sea un ObjectId si se proporciona
+			fechaAlta: new Date(),
+			estado: "PENDIENTE"
+		});
 
-	await doc.save();
-	return doc.toDTO(); // Asegurate de que `toDTO()` exista o lo podés remover
-}
+		await doc.save();
+		return doc.toDTO(); // Asegurate de que `toDTO()` exista o lo podés remover
+	}
 
 	async delete(reserva) {
 		// Implementación de la lógica para eliminar una reserva
-		const reservaEliminada = await this.model.findByIdAndDelete(
-			reserva.id
-		);
+		const reservaEliminada = await this.model.findByIdAndDelete(reserva.id);
 		return reservaEliminada.toDTO();
 	}
 	async update(reserva) {
