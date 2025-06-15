@@ -7,7 +7,7 @@ export function SearchBar() {
 
     return (
         <div className="search">
-            <TextField
+            <TextField type="search"
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
                 placeholder="Buscar alojamiento"
