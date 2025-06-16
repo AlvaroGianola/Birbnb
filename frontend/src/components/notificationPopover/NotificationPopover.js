@@ -6,7 +6,6 @@ export function NotificationPopover({ open, handleClose, anchorEl }) {
         <Popover
             open={open}
             onClose={handleClose}
-            id="simple-popover"
             anchorEl={anchorEl}
             anchorOrigin={{
                 vertical: 'bottom',

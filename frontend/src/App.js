@@ -11,6 +11,9 @@ const theme = createTheme({
       main: '#B03A5F',
     }
   },
+  shape: {
+      borderRadius: 16
+    }
 });
 
 function App() {
