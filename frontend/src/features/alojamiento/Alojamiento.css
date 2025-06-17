@@ -3,3 +3,45 @@
   margin: auto;
   padding: 2rem 1rem;
 }
+
+.gallery-section {
+  margin-bottom: 2rem;
+}
+
+.alojamiento-content {
+  display: flex;
+  gap: 5%;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.alojamiento-left {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.alojamiento-right {
+  width: 30%;
+  position: sticky;
+  top: 20px;
+  align-self: flex-start;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .alojamiento-content {
+    flex-direction: column;
+  }
+
+  .alojamiento-left,
+  .alojamiento-right {
+    width: 100%;
+  }
+
+  .alojamiento-right {
+    position: static;
+    margin-top: 2rem;
+  }
+}

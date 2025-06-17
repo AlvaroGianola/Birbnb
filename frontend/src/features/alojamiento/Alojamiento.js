@@ -1,7 +1,8 @@
 import React from 'react';
 import './Alojamiento.css'; 
 import { Gallery } from '../../components/gallery/Gallery';
-import { Description } from '../../components/description/Description'; 
+import { Detail } from '../../components/detail/Detail'; 
+import { Reservation } from '../../components/reservation/Reservation';
 export function Alojamiento() {
     return (
         <div className="alojamiento-container">
@@ -12,7 +13,12 @@ export function Alojamiento() {
             </div>
 
             <div className="alojamiento-content">
-                <Description />
+                <div className="alojamiento-left">
+                    <Detail />
+                </div>
+                <div className="alojamiento-right">
+                    <Reservation />
+                </div>
             </div>
         </div>
     );
