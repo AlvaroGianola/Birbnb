@@ -149,7 +149,7 @@ const reservaRepository: jest.Mocked<ReservaRepository> = {
 	findByUsuario: jest.fn<(id) => Promise<Reserva[]>>((id) => {
 		return Promise.resolve([reserva1]);
 	}),
-	model: {} // si no se usa, lo dejamos como objeto vacío
+	model: null // si no se usa, lo dejamos como objeto vacío
 };
 
 const reservaService = new ReservaService(

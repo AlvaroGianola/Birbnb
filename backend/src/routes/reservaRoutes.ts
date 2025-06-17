@@ -1,5 +1,5 @@
-import { reservaErrorHandler } from "middlewares/reservaErrorHandler.js";
 import { ReservaController } from "../controllers/reservaController.js";
+import { errorHandler } from "middlewares/ErrorHandler.js";
 
 export function registerReservaRoutes(app, getController) {
 	app.get("/reservas", async (req, res, next) => {
@@ -59,5 +59,5 @@ export function registerReservaRoutes(app, getController) {
 		}
 	});
 
-	app.use("/reservas", reservaErrorHandler);
+	app.use("/reservas", errorHandler);
 }

@@ -9,6 +9,7 @@ export class ReservaRepository {
 	constructor() {
 		this.model = ReservaModel;
 	}
+
 	async findById(idBuscado) {
 		// Implementación de la lógica para encontrar una reserva por ID con mognoDb mongoose
 		return await this.model
@@ -17,6 +18,7 @@ export class ReservaRepository {
 			.populate("alojamiento")
 			.populate("rangoFechas");
 	}
+
 	async create(reserva) {
 		const doc = new this.model({
 			...reserva,
@@ -34,6 +36,7 @@ export class ReservaRepository {
 		const reservaEliminada = await this.model.findByIdAndDelete(reserva.id);
 		return reservaEliminada.toDTO();
 	}
+
 	async update(reserva) {
 		// Implementación de la lógica para actualizar una reserva
 		const reservaActualizada = await this.model.findByIdAndUpdate(
@@ -43,6 +46,7 @@ export class ReservaRepository {
 		);
 		return reservaActualizada.toDTO();
 	}
+
 	async findByUsuario(id): Promise<Reserva[]> {
 		// Implementación de la lógica para encontrar todas las reservas
 		const reservas = await this.model.find({ huespedReservador: id });

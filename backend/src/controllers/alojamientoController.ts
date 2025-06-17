@@ -90,6 +90,8 @@ export class AlojamientoController {
 		const resultPagination = paginationSchema.safeParse(req.query);
 		const resultFilter = alojamientoFilterSchema.safeParse(req.body.filter);
 
+		// TODO: poner todos los filtros en query params
+
 		// if (resultPagination.error) {
 		// 	return res.status(400).json(resultPagination.error.issues);
 		// }

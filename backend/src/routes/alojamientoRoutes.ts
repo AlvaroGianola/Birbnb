@@ -1,6 +1,6 @@
 import { Application } from "express";
 import { AlojamientoController } from "../controllers/alojamientoController.js";
-import { alojamientoErrorHandler } from "middlewares/alojamientoErrorHandler.js";
+import { errorHandler } from "middlewares/ErrorHandler.js";
 
 export function registerAlojamientoRoutes(app: Application, getController) {
 	app.get("/alojamientos", async (req, res, next) => {
@@ -14,5 +14,5 @@ export function registerAlojamientoRoutes(app: Application, getController) {
 		}
 	});
 
-	app.use("alojamientos", alojamientoErrorHandler);
+	app.use("alojamientos", errorHandler);
 }

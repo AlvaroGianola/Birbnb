@@ -1,7 +1,8 @@
 import { AppError } from "errors/AppError";
+import { InvalidPageOffsetError } from "errors/InvalidPageOffsetError";
 
-export function notificacionErrorHandler(err: AppError, req, res, next) {
-	const ErrorTypes = [];
+export function errorHandler(err: AppError, req, res, next) {
+	const ErrorTypes = [InvalidPageOffsetError];
 
 	for (const ErrorType of ErrorTypes) {
 		if (err instanceof ErrorType) {
@@ -13,7 +14,6 @@ export function notificacionErrorHandler(err: AppError, req, res, next) {
 	}
 
 	return res.status(500).json({
-		message: "Error interno del servidor",
 		error: err.stack
 	});
 
