@@ -6,7 +6,9 @@ import {
 import { Alojamiento } from "models/entities/Alojamiento.js";
 import { Reserva } from "models/entities/Reserva.js";
 import { RangoFechas } from "models/entities/RangoFechas.js";
-import { ConflictError } from "../errors/AppError.js";
+import { InvalidPageOffsetError } from "errors/InvalidPageOffsetError.js";
+import { AlojamientoNoDisponibleError } from "errors/AlojamientoNoDisponibleError";
+import { NotFoundError } from "errors/PrimitiveErrors";
 
 export class AlojamientoService {
 	alojamientoRepository: AlojamientoRepository;
@@ -31,7 +33,7 @@ export class AlojamientoService {
 
 		// si el indice offset se sale de la lista...
 		if (_offset > total) {
-			throw new Error("There is only one page");
+			throw new InvalidPageOffsetError("There is only one page");
 		}
 
 		// traer desde el indice indicado por offset y desde ahi tomamos los datos hasta el punto que el limite maximo define
@@ -55,7 +57,7 @@ export class AlojamientoService {
 	) {
 		const disponible = alojamiento.estasDisponibleEn(rangoFechas);
 		if (!disponible) {
-			throw new ConflictError(
+			throw new NotFoundError(
 				`El alojamiento ${alojamiento.nombre} no está disponible en las fechas seleccionadas.`
 			);
 		}

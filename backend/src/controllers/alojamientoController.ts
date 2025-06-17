@@ -17,7 +17,6 @@
  * Implementación de paginación para mejorar la eficiencia de las consultas.
  *
  */
-import { Express } from "express";
 import { Request, Response } from "express";
 import { z } from "zod";
 
@@ -25,6 +24,8 @@ import { AlojamientoService } from "services/alojamientoService";
 
 // import { alojamientoFilterSchema } from "schemas/alojamiento.schemas";
 import { Caracteristica } from "../models/entities/Alojamiento.js";
+
+import { NotFoundError } from "errors/PrimitiveErrors.js";
 
 const paginationSchema = z.object({
 	page: z.coerce
@@ -89,12 +90,12 @@ export class AlojamientoController {
 		const resultPagination = paginationSchema.safeParse(req.query);
 		const resultFilter = alojamientoFilterSchema.safeParse(req.body.filter);
 
-		if (resultPagination.error) {
-			return res.status(400).json(resultPagination.error.issues);
-		}
-		if (resultFilter.error) {
-			return res.status(400).json(resultFilter.error.issues);
-		}
+		// if (resultPagination.error) {
+		// 	return res.status(400).json(resultPagination.error.issues);
+		// }
+		// if (resultFilter.error) {
+		// 	return res.status(400).json(resultFilter.error.issues);
+		// }
 
 		const listaPaginadaAlojamientos = await this.alojamientoService.findAll(
 			resultFilter.data,
@@ -102,9 +103,9 @@ export class AlojamientoController {
 		);
 
 		if (!listaPaginadaAlojamientos.data) {
-			return res
-				.status(404)
-				.json({ error: "No hay alojamientos disponibles" });
+			throw new NotFoundError(
+				"No se encontraron alojamientos disponibles con los filtros especificados"
+			);
 		}
 
 		res.json(listaPaginadaAlojamientos);

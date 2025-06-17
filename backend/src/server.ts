@@ -9,7 +9,7 @@ export class Server {
 	#app: Application;
 	port: number;
 
-	constructor(app, port = 3000) {
+	constructor(app: Application, port = 3000) {
 		this.#app = app;
 		this.port = port;
 		this.#app.use(express.json());

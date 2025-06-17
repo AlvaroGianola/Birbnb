@@ -1,9 +1,10 @@
+import { Model } from "mongoose";
 import { Reserva } from "../entities/Reserva.js";
 import { ReservaModel } from "../schemas/reservaSchema.js";
 import { ObjectId } from "mongodb";
 
 export class ReservaRepository {
-	model: any; //capaz podemos modificar unaVariable para que sea el model
+	model: Model<any>; //capaz podemos modificar unaVariable para que sea el model
 
 	constructor() {
 		this.model = ReservaModel;

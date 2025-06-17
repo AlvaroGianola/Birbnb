@@ -19,12 +19,7 @@ server.configureRoutes();
 const pais = new Pais("Argentina");
 const ciudad = new Ciudad("Buenos Aires", pais);
 const direccion = new Direccion("Calle Falsa", 123, ciudad, -34, -58.3816);
-const anfitrion = new Usuario(
-	"Gaspar",
-	"gaspi845",
-	TipoUsuario.ANFITRION,
-	new ObjectId()
-);
+const anfitrion = new Usuario("Gaspar", "gaspi845", TipoUsuario.ANFITRION);
 const alojamiento = new Alojamiento(
 	anfitrion,
 	"Casa de Gaspi",
@@ -34,8 +29,7 @@ const alojamiento = new Alojamiento(
 	"14:00",
 	"12:00",
 	direccion,
-	4,
-	new ObjectId()
+	4
 );
 
 const alojamientoRepository: jest.Mocked<AlojamientoRepository> = {
@@ -57,8 +51,6 @@ const alojamientoService = new AlojamientoService(alojamientoRepository);
 const alojamientoController = new AlojamientoController(alojamientoService);
 
 server.setController(AlojamientoController, alojamientoController);
-//server.app.use(express.json());
-//registerAlojamientoRoutes(server.app, server.getController.bind(server))
 
 describe("AlojamientoController", () => {
 	beforeEach(() => {});

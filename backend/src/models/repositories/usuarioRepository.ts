@@ -4,7 +4,7 @@ import usuarioModel from "../schemas/usuarioSchema.js";
 import { Usuario } from "../entities/Usuario.js";
 
 export class UsuarioRepository {
-	model: any;
+	model: Model<any>;
 
 	constructor() {
 		this.model = usuarioModel;

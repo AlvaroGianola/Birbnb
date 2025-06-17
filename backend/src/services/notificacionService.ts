@@ -6,7 +6,7 @@ import {
 } from "../models/entities/Notificacion.js";
 import { NotificacionOutputDTO } from "../models/dtos/NotificacionOutputDTO.js";
 import { EstadoReserva, Reserva } from "../models/entities/Reserva.js";
-import { NotFoundError } from "../errors/AppError.js";
+import { NotificacionNoEncontradaError } from "errors/NotificacionNoEncontradaError.js";
 
 // TODO manejo de errores
 export class NotificacionService {
@@ -28,7 +28,7 @@ export class NotificacionService {
 			await this.notificationRepository.findById(id);
 
 		if (!notificacion) {
-			throw new NotFoundError(`Notificación con id ${id} no encontrado`);
+			throw new NotificacionNoEncontradaError(id);
 		}
 
 		return this.toDTO(notificacion);
@@ -39,7 +39,7 @@ export class NotificacionService {
 			await this.notificationRepository.findById(id);
 
 		if (!notificacion) {
-			throw new NotFoundError(`Notificación con id ${id} no encontrado`);
+			throw new NotificacionNoEncontradaError(id);
 		}
 
 		if (!notificacion.leida) {

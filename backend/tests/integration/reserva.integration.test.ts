@@ -32,12 +32,7 @@ const server = buildTestServer();
 const pais = new Pais("Argentina");
 const ciudad = new Ciudad("Buenos Aires", pais);
 const direccion = new Direccion("Calle Falsa", 123, ciudad, -34, -58.3816);
-const anfitrion = new Usuario(
-	"Gaspar",
-	"gaspi845",
-	TipoUsuario.ANFITRION,
-	new ObjectId()
-);
+const anfitrion = new Usuario("Gaspar", "gaspi845", TipoUsuario.ANFITRION);
 const alojamiento = new Alojamiento(
 	anfitrion,
 	"Casa de Gaspi",
@@ -47,8 +42,7 @@ const alojamiento = new Alojamiento(
 	"14:00",
 	"12:00",
 	direccion,
-	4,
-	new ObjectId()
+	4
 );
 
 const rangoFechas1 = new RangoFechas(
@@ -56,12 +50,7 @@ const rangoFechas1 = new RangoFechas(
 	new Date("2025-10-05")
 );
 
-const usuario = new Usuario(
-	"Juan",
-	"juan@gmail.com",
-	TipoUsuario.HUESPED,
-	new ObjectId("000000000000000000000002")
-);
+const usuario = new Usuario("Juan", "juan@gmail.com", TipoUsuario.HUESPED);
 
 const rangoFechas = new RangoFechas(
 	new Date("2025-10-01"),
@@ -74,15 +63,9 @@ const reserva1 = new Reserva(
 	alojamiento,
 	rangoFechas,
 	EstadoReserva.PENDIENTE,
-	200,
-	new ObjectId("000000000000000000000003")
+	200
 );
-const usuarioJuan = new Usuario(
-	"Juan",
-	"juan@gmail.com",
-	TipoUsuario.HUESPED,
-	new ObjectId("000000000000000000000002")
-);
+const usuarioJuan = new Usuario("Juan", "juan@gmail.com", TipoUsuario.HUESPED);
 
 const reserva = new Reserva(
 	usuarioJuan,
@@ -90,8 +73,7 @@ const reserva = new Reserva(
 	alojamiento,
 	rangoFechas1,
 	EstadoReserva.PENDIENTE,
-	200,
-	new ObjectId()
+	200
 );
 
 const notificacionDeJuan = FactoryNotificacion.crearSegunReserva(reserva, "");
@@ -104,10 +86,8 @@ const notificacionLeidaDeJuan = FactoryNotificacion.crearSegunReserva(
 notificacionLeidaDeJuan.leida = true;
 
 const notificacionRepository: jest.Mocked<NotificacionRepository> = {
-	findById: jest.fn<(id: any) => Promise<Notificacion>>((id) => {
-		return Promise.resolve(notificacionDeJuan);
-	}),
-	findAll: jest.fn<(filters: any) => Promise<Notificacion[]>>((filter) => {
+	findById: jest.fn().mockResolvedValue(notificacionDeJuan),
+	findAll: jest.fn((filter) => {
 		let notificaciones: Notificacion[] = []; // Default a lista vacía
 
 		if (filter.leida === null || filter.leida === undefined) {
@@ -126,28 +106,25 @@ const notificacionRepository: jest.Mocked<NotificacionRepository> = {
 
 		return Promise.resolve(notificaciones);
 	}),
-	save: jest.fn<(id: any) => Promise<Notificacion>>((id) => {
+	save: jest.fn<(id) => Promise<Notificacion>>((id) => {
 		return Promise.resolve(notificacionDeJuan);
 	}),
-	model: {}
+	model: null
 };
 
 const notificacionService = new NotificacionService(notificacionRepository);
 const notificationController = new NotificacionController(notificacionService);
 
 const alojamientoRepository: jest.Mocked<AlojamientoRepository> = {
-	findAll: jest.fn<(filter: any) => Promise<Alojamiento[]>>((filter) => {
-		return Promise.resolve([alojamiento]);
-	}),
-	save: jest.fn<(alojamiento: any) => Promise<Alojamiento>>((alojamiento) => {
+	findAll: jest.fn().mockResolvedValue([alojamiento]),
+
+	save: jest.fn<(alojamiento) => Promise<Alojamiento>>((alojamiento) => {
 		return Promise.resolve(alojamiento);
 	}),
-	deleteById: jest.fn<(alojamiento: any) => Promise<boolean>>(
-		(alojamiento) => {
-			return Promise.resolve(true);
-		}
-	),
-	model: {} // si no se usa, lo dejamos como objeto vacío
+	deleteById: jest.fn<(alojamiento) => Promise<boolean>>((alojamiento) => {
+		return Promise.resolve(true);
+	}),
+	model: null
 };
 
 const alojamientoService = new AlojamientoService(alojamientoRepository);
@@ -157,19 +134,19 @@ server.setController(ReservaController, alojamientoController);
 
 // Mockeo del repository de reserva
 const reservaRepository: jest.Mocked<ReservaRepository> = {
-	findById: jest.fn<(id: any) => Promise<Reserva>>((id) => {
+	findById: jest.fn<(id) => Promise<Reserva>>((id) => {
 		return Promise.resolve(reserva1);
 	}),
-	create: jest.fn<(reserva: any) => Promise<Reserva>>((reserva) => {
+	create: jest.fn<(reserva) => Promise<Reserva>>((reserva) => {
 		return Promise.resolve(reserva1);
 	}),
-	delete: jest.fn<(reserva: any) => Promise<Reserva>>((reserva) => {
+	delete: jest.fn<(reserva) => Promise<Reserva>>((reserva) => {
 		return Promise.resolve(reserva1);
 	}),
-	update: jest.fn<(reserva: any) => Promise<Reserva>>((reserva) => {
+	update: jest.fn<(reserva) => Promise<Reserva>>((reserva) => {
 		return Promise.resolve(reserva1);
 	}),
-	findByUsuario: jest.fn<(id: any) => Promise<Reserva[]>>((id) => {
+	findByUsuario: jest.fn<(id) => Promise<Reserva[]>>((id) => {
 		return Promise.resolve([reserva1]);
 	}),
 	model: {} // si no se usa, lo dejamos como objeto vacío
