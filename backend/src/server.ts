@@ -3,7 +3,7 @@ import { registerReservaRoutes } from "./routes/reservaRoutes.js";
 import { registerAlojamientoRoutes } from "./routes/alojamientoRoutes.js";
 import { registerNotificacionRoutes } from "./routes/notificacionRoutes.js";
 import { registerSwaggerRoutes } from "./routes/swaggerRoutes.js";
-
+import cors from "cors"
 export class Server {
 	#controllers = {};
 	#app: Application;
@@ -13,6 +13,11 @@ export class Server {
 		this.#app = app;
 		this.port = port;
 		this.#app.use(express.json());
+		this.app.use(cors({
+			origin: "*",
+			methods: "*",
+			allowedHeaders: "*"
+		}))
 	}
 
 	get app() {
