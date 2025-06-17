@@ -1,20 +1,20 @@
 import request from "supertest";
-import { buildTestServer } from "./utils/server.js";
+import { buildTestServer } from "./utils/server";
 import { describe, expect, jest, test } from "@jest/globals";
-import { Usuario, TipoUsuario } from "../../src/models/entities/Usuario.js";
-import { Alojamiento, Moneda } from "../../src/models/entities/Alojamiento.js";
-import { Pais } from "../../src/models/entities/Pais.js";
-import { Ciudad } from "../../src/models/entities/Ciudad.js";
-import { Direccion } from "../../src/models/entities/Direccion.js";
+import { Usuario, TipoUsuario } from "../../src/models/entities/Usuario";
+import { Alojamiento, Moneda } from "../../src/models/entities/Alojamiento";
+import { Pais } from "../../src/models/entities/Pais";
+import { Ciudad } from "../../src/models/entities/Ciudad";
+import { Direccion } from "../../src/models/entities/Direccion";
 import {
 	FactoryNotificacion,
 	Notificacion
-} from "../../src/models/entities/Notificacion.js";
-import { EstadoReserva, Reserva } from "../../src/models/entities/Reserva.js";
-import { RangoFechas } from "../../src/models/entities/RangoFechas.js";
-import { NotificacionService } from "../../src/services/notificacionService.js";
-import { NotificacionRepository } from "../../src/models/repositories/notificacionRepository.js";
-import { NotificacionController } from "../../src/controllers/notificacionController.js";
+} from "../../src/models/entities/Notificacion";
+import { EstadoReserva, Reserva } from "../../src/models/entities/Reserva";
+import { RangoFechas } from "../../src/models/entities/RangoFechas";
+import { NotificacionService } from "../../src/services/notificacionService";
+import { NotificacionRepository } from "../../src/models/repositories/notificacionRepository";
+import { NotificacionController } from "../../src/controllers/notificacionController";
 import { ObjectId } from "mongodb";
 
 import { registerNotificacionRoutes } from "../../src/routes/notificacionRoutes";

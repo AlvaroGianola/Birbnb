@@ -1,6 +1,6 @@
 import dotenv from "dotenv";
 dotenv.config();
-import { MongoDBClient } from "config/database";
+import { MongoDBClient } from "src/config/database";
 
 import { plantarAlojamientoSeeds } from "./seederAlojamiento";
 

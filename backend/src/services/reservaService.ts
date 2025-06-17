@@ -1,11 +1,11 @@
-import { ReservaRepository } from "models/repositories/reservaRepository.js";
+import { ReservaRepository } from "src/models/repositories/reservaRepository.js";
 
 import { AlojamientoService } from "./alojamientoService.js";
 import { NotificacionService } from "./notificacionService.js";
 
 import { Reserva } from "../models/entities/Reserva.js";
-import { ReservaYaConfirmadaError } from "errors/ReservaYaConfirmadaError.js";
-import { ReservaNoEncontradaError } from "errors/ReservaNoEncontradaError.js";
+import { ReservaYaConfirmadaError } from "src/errors/ReservaYaConfirmadaError.js";
+import { ReservaNoEncontradaError } from "src/errors/ReservaNoEncontradaError.js";
 
 export class ReservaService {
 	reservaRepository: ReservaRepository;

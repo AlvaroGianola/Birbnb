@@ -20,12 +20,12 @@
 import { Request, Response } from "express";
 import { z } from "zod";
 
-import { AlojamientoService } from "services/alojamientoService";
+import { AlojamientoService } from "src/services/alojamientoService";
 
 // import { alojamientoFilterSchema } from "schemas/alojamiento.schemas";
-import { Caracteristica } from "../models/entities/Alojamiento.js";
+import { Caracteristica } from "src/models/entities/Alojamiento.js";
 
-import { NotFoundError } from "errors/PrimitiveErrors.js";
+import { NotFoundError } from "src/errors/PrimitiveErrors.js";
 
 const paginationSchema = z.object({
 	page: z.coerce

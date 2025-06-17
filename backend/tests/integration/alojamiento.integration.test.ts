@@ -1,14 +1,14 @@
 import request from "supertest";
-import { buildTestServer } from "./utils/server.js";
+import { buildTestServer } from "./utils/server";
 import { describe, expect, jest, test, beforeEach } from "@jest/globals";
-import { Alojamiento, Moneda } from "../../src/models/entities/Alojamiento.js";
-import { AlojamientoController } from "../../src/controllers/alojamientoController.js";
-import { AlojamientoService } from "../../src/services/alojamientoService.js";
-import { AlojamientoRepository } from "../../src/models/repositories/alojamientoRepository.js";
-import { Usuario, TipoUsuario } from "../../src/models/entities/Usuario.js";
-import { Pais } from "../../src/models/entities/Pais.js";
-import { Ciudad } from "../../src/models/entities/Ciudad.js";
-import { Direccion } from "../../src/models/entities/Direccion.js";
+import { Alojamiento, Moneda } from "../../src/models/entities/Alojamiento";
+import { AlojamientoController } from "../../src/controllers/alojamientoController";
+import { AlojamientoService } from "../../src/services/alojamientoService";
+import { AlojamientoRepository } from "../../src/models/repositories/alojamientoRepository";
+import { Usuario, TipoUsuario } from "../../src/models/entities/Usuario";
+import { Pais } from "../../src/models/entities/Pais";
+import { Ciudad } from "../../src/models/entities/Ciudad";
+import { Direccion } from "../../src/models/entities/Direccion";
 
 import { ObjectId } from "mongodb";
 

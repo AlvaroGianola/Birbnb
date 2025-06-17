@@ -1,14 +1,14 @@
-import { AlojamientoRepository } from "models/repositories/alojamientoRepository.js";
+import { AlojamientoRepository } from "src/models/repositories/alojamientoRepository.js";
 import {
 	AlojamientoFilter,
 	Pagination
-} from "controllers/alojamientoController.js";
-import { Alojamiento } from "models/entities/Alojamiento.js";
-import { Reserva } from "models/entities/Reserva.js";
-import { RangoFechas } from "models/entities/RangoFechas.js";
-import { InvalidPageOffsetError } from "errors/InvalidPageOffsetError.js";
+} from "src/controllers/alojamientoController.js";
+import { Alojamiento } from "src/models/entities/Alojamiento.js";
+import { Reserva } from "src/models/entities/Reserva.js";
+import { RangoFechas } from "src/models/entities/RangoFechas.js";
+import { InvalidPageOffsetError } from "src/errors/InvalidPageOffsetError.js";
 
-import { NotFoundError } from "errors/PrimitiveErrors";
+import { NotFoundError } from "src/errors/PrimitiveErrors";
 
 export class AlojamientoService {
 	alojamientoRepository: AlojamientoRepository;

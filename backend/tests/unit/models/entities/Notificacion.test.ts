@@ -1,6 +1,6 @@
 import { expect, test, describe, beforeEach } from "@jest/globals";
-import { FactoryNotificacion } from "models/entities/Notificacion";
-import { EstadoReserva } from "models/entities/Reserva";
+import { FactoryNotificacion } from "../../../../src/models/entities/Notificacion";
+import { EstadoReserva } from "../../../../src/models/entities/Reserva";
 
 // domain/Notificacion.test.js
 

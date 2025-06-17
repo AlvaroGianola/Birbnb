@@ -1,6 +1,5 @@
-import { error } from "console";
-import { NotificacionController } from "../controllers/notificacionController.js";
-import { errorHandler } from "middlewares/ErrorHandler.js";
+import { NotificacionController } from "src/controllers/notificacionController.js";
+import { errorHandler } from "src/middlewares/ErrorHandler.js";
 
 export function registerNotificacionRoutes(app, getController) {
 	app.get("/usuarios/:id/notificaciones", async (req, res, next) => {

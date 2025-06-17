@@ -4,9 +4,9 @@ import {
 	FactoryNotificacion,
 	Notificacion
 } from "../models/entities/Notificacion.js";
-import { NotificacionOutputDTO } from "../models/dtos/NotificacionOutputDTO.js";
-import { EstadoReserva, Reserva } from "../models/entities/Reserva.js";
-import { NotificacionNoEncontradaError } from "errors/NotificacionNoEncontradaError.js";
+import { NotificacionOutputDTO } from "src/models/dtos/NotificacionOutputDTO.js";
+import { EstadoReserva, Reserva } from "src/models/entities/Reserva.js";
+import { NotificacionNoEncontradaError } from "src/errors/NotificacionNoEncontradaError.js";
 
 // TODO manejo de errores
 export class NotificacionService {

@@ -1,11 +1,17 @@
 import { test, describe, expect } from "@jest/globals";
-import { Alojamiento, Moneda } from "models/entities/Alojamiento";
-import { Ciudad } from "models/entities/Ciudad";
-import { Direccion } from "models/entities/Direccion";
-import { Pais } from "models/entities/Pais";
-import { RangoFechas } from "models/entities/RangoFechas";
-import { EstadoReserva, Reserva } from "models/entities/Reserva";
-import { TipoUsuario, Usuario } from "models/entities/Usuario";
+import {
+	Alojamiento,
+	Moneda
+} from "../../../../src/models/entities/Alojamiento";
+import { Ciudad } from "../../../../src/models/entities/Ciudad";
+import { Direccion } from "../../../../src/models/entities/Direccion";
+import { Pais } from "../../../../src/models/entities/Pais";
+import { RangoFechas } from "../../../../src/models/entities/RangoFechas";
+import {
+	EstadoReserva,
+	Reserva
+} from "../../../../src/models/entities/Reserva";
+import { TipoUsuario, Usuario } from "../../../../src/models/entities/Usuario";
 
 describe("Reserva class", () => {
 	const direc1 = new Direccion(

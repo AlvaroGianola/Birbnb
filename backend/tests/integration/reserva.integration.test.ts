@@ -1,31 +1,31 @@
 import request from "supertest";
-import { buildTestServer } from "./utils/server.js";
+import { buildTestServer } from "./utils/server";
 import { describe, expect, jest, test, beforeEach } from "@jest/globals";
-import { Usuario, TipoUsuario } from "../../src/models/entities/Usuario.js";
-import { Alojamiento, Moneda } from "../../src/models/entities/Alojamiento.js";
-import { Pais } from "../../src/models/entities/Pais.js";
-import { Ciudad } from "../../src/models/entities/Ciudad.js";
-import { Direccion } from "../../src/models/entities/Direccion.js";
-import { EstadoReserva, Reserva } from "../../src/models/entities/Reserva.js";
-import { RangoFechas } from "../../src/models/entities/RangoFechas.js";
-import { ReservaService } from "../../src/services/reservaService.js";
-import { ReservaRepository } from "../../src/models/repositories/reservaRepository.js";
-import { ReservaController } from "../../src/controllers/reservaController.js";
+import { Usuario, TipoUsuario } from "../../src/models/entities/Usuario";
+import { Alojamiento, Moneda } from "../../src/models/entities/Alojamiento";
+import { Pais } from "../../src/models/entities/Pais";
+import { Ciudad } from "../../src/models/entities/Ciudad";
+import { Direccion } from "../../src/models/entities/Direccion";
+import { EstadoReserva, Reserva } from "../../src/models/entities/Reserva";
+import { RangoFechas } from "../../src/models/entities/RangoFechas";
+import { ReservaService } from "../../src/services/reservaService";
+import { ReservaRepository } from "../../src/models/repositories/reservaRepository";
+import { ReservaController } from "../../src/controllers/reservaController";
 import {
 	FactoryNotificacion,
 	Notificacion
-} from "../../src/models/entities/Notificacion.js";
-import { NotificacionService } from "../../src/services/notificacionService.js";
-import { NotificacionRepository } from "../../src/models/repositories/notificacionRepository.js";
-import { NotificacionController } from "../../src/controllers/notificacionController.js";
+} from "../../src/models/entities/Notificacion";
+import { NotificacionService } from "../../src/services/notificacionService";
+import { NotificacionRepository } from "../../src/models/repositories/notificacionRepository";
+import { NotificacionController } from "../../src/controllers/notificacionController";
 import { ObjectId } from "mongodb";
-import { AlojamientoService } from "../../src/services/alojamientoService.js";
-import { AlojamientoRepository } from "../../src/models/repositories/alojamientoRepository.js";
-import { AlojamientoController } from "../../src/controllers/alojamientoController.js";
-import { registerAlojamientoRoutes } from "../../src/routes/alojamientoRoutes.js";
-import { registerNotificacionRoutes } from "../../src/routes/notificacionRoutes.js";
+import { AlojamientoService } from "../../src/services/alojamientoService";
+import { AlojamientoRepository } from "../../src/models/repositories/alojamientoRepository";
+import { AlojamientoController } from "../../src/controllers/alojamientoController";
+import { registerAlojamientoRoutes } from "../../src/routes/alojamientoRoutes";
+import { registerNotificacionRoutes } from "../../src/routes/notificacionRoutes";
 import express from "express";
-import { registerReservaRoutes } from "../../src/routes/reservaRoutes.js";
+import { registerReservaRoutes } from "../../src/routes/reservaRoutes";
 
 const server = buildTestServer();
 
