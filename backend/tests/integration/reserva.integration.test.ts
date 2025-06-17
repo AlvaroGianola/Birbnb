@@ -29,9 +29,6 @@ import { registerReservaRoutes } from "../../src/routes/reservaRoutes.js";
 
 const server = buildTestServer();
 
-const pais = new Pais("Argentina");
-const ciudad = new Ciudad("Buenos Aires", pais);
-const direccion = new Direccion("Calle Falsa", 123, ciudad, -34, -58.3816);
 const anfitrion = new Usuario("Gaspar", "gaspi845", TipoUsuario.ANFITRION);
 const alojamiento = new Alojamiento(
 	anfitrion,
@@ -41,42 +38,39 @@ const alojamiento = new Alojamiento(
 	Moneda.DOLAR_USA,
 	"14:00",
 	"12:00",
-	direccion,
+	new Direccion(
+		"Calle Falsa",
+		123,
+		new Ciudad("Buenos Aires", new Pais("Argentina")),
+		-34,
+		-58.3816
+	),
 	4
 );
 
-const rangoFechas1 = new RangoFechas(
-	new Date("2025-10-01"),
-	new Date("2025-10-05")
-);
-
-const usuario = new Usuario("Juan", "juan@gmail.com", TipoUsuario.HUESPED);
-
-const rangoFechas = new RangoFechas(
-	new Date("2025-10-01"),
-	new Date("2025-10-05")
-);
-
 const reserva1 = new Reserva(
-	usuario,
+	new Usuario("Juan", "juan@gmail.com", TipoUsuario.HUESPED),
 	2,
 	alojamiento,
-	rangoFechas,
+	new RangoFechas(new Date("2025-10-01"), new Date("2025-10-05")),
 	EstadoReserva.PENDIENTE,
-	200
+	200,
+	new ObjectId("000000000000000000000003")
 );
-const usuarioJuan = new Usuario("Juan", "juan@gmail.com", TipoUsuario.HUESPED);
 
 const reserva = new Reserva(
-	usuarioJuan,
+	new Usuario("Juan", "juan@gmail.com", TipoUsuario.HUESPED),
 	2,
 	alojamiento,
-	rangoFechas1,
+	new RangoFechas(new Date("2025-10-01"), new Date("2025-10-05")),
 	EstadoReserva.PENDIENTE,
 	200
 );
 
-const notificacionDeJuan = FactoryNotificacion.crearSegunReserva(reserva, "");
+const notificacionDeJuan = FactoryNotificacion.crearSegunReserva(
+	reserva,
+	"me pintooo"
+);
 notificacionDeJuan.id = new ObjectId("000000000000000000000001");
 
 const notificacionLeidaDeJuan = FactoryNotificacion.crearSegunReserva(
@@ -86,29 +80,33 @@ const notificacionLeidaDeJuan = FactoryNotificacion.crearSegunReserva(
 notificacionLeidaDeJuan.leida = true;
 
 const notificacionRepository: jest.Mocked<NotificacionRepository> = {
-	findById: jest.fn().mockResolvedValue(notificacionDeJuan),
-	findAll: jest.fn((filter) => {
-		let notificaciones: Notificacion[] = []; // Default a lista vacía
+	findById: jest
+		.fn<(id) => Promise<Notificacion>>()
+		.mockResolvedValue(notificacionDeJuan),
+	findAll: jest
+		.fn<(filter) => Promise<Notificacion[]>>()
+		.mockImplementation((filter) => {
+			let notificaciones: Notificacion[] = [];
 
-		if (filter.leida === null || filter.leida === undefined) {
-			notificaciones = [notificacionDeJuan, notificacionLeidaDeJuan];
-		}
+			if (filter.leida === null || filter.leida === undefined) {
+				notificaciones = [notificacionDeJuan, notificacionLeidaDeJuan];
+			}
 
-		const leidaStr = String(filter.leida).toLowerCase();
+			const leidaStr = String(filter.leida).toLowerCase();
 
-		if (filter.leida === true || leidaStr === "true") {
-			notificaciones = [notificacionLeidaDeJuan];
-		}
+			if (filter.leida === true || leidaStr === "true") {
+				notificaciones = [notificacionLeidaDeJuan];
+			}
 
-		if (filter.leida === false || leidaStr === "false") {
-			notificaciones = [notificacionDeJuan];
-		}
+			if (filter.leida === false || leidaStr === "false") {
+				notificaciones = [notificacionDeJuan];
+			}
 
-		return Promise.resolve(notificaciones);
-	}),
-	save: jest.fn<(id) => Promise<Notificacion>>((id) => {
-		return Promise.resolve(notificacionDeJuan);
-	}),
+			return Promise.resolve(notificaciones);
+		}),
+	save: jest
+		.fn<(id) => Promise<Notificacion>>()
+		.mockResolvedValue(notificacionDeJuan),
 	model: null
 };
 
@@ -116,14 +114,16 @@ const notificacionService = new NotificacionService(notificacionRepository);
 const notificationController = new NotificacionController(notificacionService);
 
 const alojamientoRepository: jest.Mocked<AlojamientoRepository> = {
-	findAll: jest.fn().mockResolvedValue([alojamiento]),
+	findAll: jest
+		.fn<(filter) => Promise<Alojamiento[]>>()
+		.mockResolvedValue([alojamiento]),
 
 	save: jest.fn<(alojamiento) => Promise<Alojamiento>>((alojamiento) => {
 		return Promise.resolve(alojamiento);
 	}),
-	deleteById: jest.fn<(alojamiento) => Promise<boolean>>((alojamiento) => {
-		return Promise.resolve(true);
-	}),
+	deleteById: jest
+		.fn<(alojamiento) => Promise<boolean>>()
+		.mockResolvedValue(true),
 	model: null
 };
 
@@ -134,22 +134,20 @@ server.setController(ReservaController, alojamientoController);
 
 // Mockeo del repository de reserva
 const reservaRepository: jest.Mocked<ReservaRepository> = {
-	findById: jest.fn<(id) => Promise<Reserva>>((id) => {
-		return Promise.resolve(reserva1);
-	}),
-	create: jest.fn<(reserva) => Promise<Reserva>>((reserva) => {
-		return Promise.resolve(reserva1);
-	}),
-	delete: jest.fn<(reserva) => Promise<Reserva>>((reserva) => {
-		return Promise.resolve(reserva1);
-	}),
-	update: jest.fn<(reserva) => Promise<Reserva>>((reserva) => {
-		return Promise.resolve(reserva1);
-	}),
-	findByUsuario: jest.fn<(id) => Promise<Reserva[]>>((id) => {
-		return Promise.resolve([reserva1]);
-	}),
-	model: null // si no se usa, lo dejamos como objeto vacío
+	findById: jest.fn<(id) => Promise<Reserva>>().mockResolvedValue(reserva1),
+	create: jest
+		.fn<(reserva: Reserva) => Promise<Reserva>>()
+		.mockResolvedValue(reserva1),
+	delete: jest
+		.fn<(reserva: Reserva) => Promise<Reserva>>()
+		.mockResolvedValue(reserva1),
+	update: jest
+		.fn<(reserva: Reserva) => Promise<Reserva>>()
+		.mockResolvedValue(reserva1),
+	findByUsuario: jest
+		.fn<(id) => Promise<Reserva[]>>()
+		.mockResolvedValue([reserva1]),
+	model: null
 };
 
 const reservaService = new ReservaService(
@@ -162,10 +160,10 @@ const reservaController = new ReservaController(reservaService);
 server.setController(ReservaController, reservaController);
 server.setController(AlojamientoController, alojamientoController);
 
-server.app.use(express.json()); // Aseguramos que el body-parser esté configurado
-registerAlojamientoRoutes(server.app, server.getController.bind(server));
-registerNotificacionRoutes(server.app, server.getController.bind(server));
-registerReservaRoutes(server.app, server.getController.bind(server));
+// server.app.use(express.json()); // Aseguramos que el body-parser esté configurado
+// registerAlojamientoRoutes(server.app, server.getController.bind(server));
+// registerNotificacionRoutes(server.app, server.getController.bind(server));
+// registerReservaRoutes(server.app, server.getController.bind(server));
 
 describe("Tests de integración para /reservas", () => {
 	test("GET /reservas/:id devuelve una reserva por ID", async () => {

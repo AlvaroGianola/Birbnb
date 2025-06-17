@@ -44,7 +44,7 @@ const alojamientoRepository: jest.Mocked<AlojamientoRepository> = {
 			return Promise.resolve(true);
 		}
 	),
-	model: {} // si no se usa, lo dejamos como objeto vacío
+	model: null // si no se usa, lo dejamos como objeto vacío
 };
 
 const alojamientoService = new AlojamientoService(alojamientoRepository);

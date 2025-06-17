@@ -30,9 +30,10 @@ export class Alojamiento {
 		horarioCheckIn: string,
 		horarioCheckOut: string,
 		direccion: Direccion,
-		cantHuespedesMax: number
+		cantHuespedesMax: number,
+		id?: ObjectId
 	) {
-		this.id = new ObjectId();
+		this.id = id ? id : new ObjectId();
 		this.anfitrion = anfitrion;
 		this.nombre = nombre;
 		this.descripcion = descripcion;

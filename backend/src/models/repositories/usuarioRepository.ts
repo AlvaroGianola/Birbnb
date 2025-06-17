@@ -1,7 +1,8 @@
 // src/repositories/UsuarioRepository.ts
-import usuarioModel from "../schemas/usuarioSchema.js";
 
+import { usuarioModel } from "models/schemas/usuarioSchema.js";
 import { Usuario } from "../entities/Usuario.js";
+import { Model } from "mongoose";
 
 export class UsuarioRepository {
 	model: Model<any>;

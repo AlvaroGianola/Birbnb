@@ -7,7 +7,7 @@ import { Alojamiento } from "models/entities/Alojamiento.js";
 import { Reserva } from "models/entities/Reserva.js";
 import { RangoFechas } from "models/entities/RangoFechas.js";
 import { InvalidPageOffsetError } from "errors/InvalidPageOffsetError.js";
-import { AlojamientoNoDisponibleError } from "errors/AlojamientoNoDisponibleError";
+
 import { NotFoundError } from "errors/PrimitiveErrors";
 
 export class AlojamientoService {
