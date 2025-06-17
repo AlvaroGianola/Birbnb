@@ -1,7 +1,38 @@
+import { useSearchParams } from "react-router"
 import { SearchBar } from "../../components/searchbar/SearchBar"
+import { useEffect, useState } from "react"
+import { getAlojamientos } from "../../api/api"
 export function HomePage() {
+    const [searchParams] = useSearchParams()
+    const [resultadoBusqueda, setResultadoBusqueda] = useState(null)
+
+
+
+    useEffect(() => {
+        async function cargarAlojamientos() {
+            const cant = searchParams.get("cantidadHuespedes")
+            const query = {
+                filters: {
+                    cantHuespedesMax: cant
+                }
+
+            }
+            const alojamientos = await getAlojamientos(query)
+            setResultadoBusqueda(alojamientos)
+
+        }
+        if (searchParams.toString()) {
+            console.log("entró con el valor: " + searchParams.toString());
+
+            cargarAlojamientos()
+        }
+    }, [searchParams])
 
     return <>
         <SearchBar />
-    </>
+        {resultadoBusqueda ? resultadoBusqueda.data.map((alojamiento, index) => {
+            return <p key={index}>{alojamiento.nombre}</p>
+        }) : "" }
+
+    </> 
 }

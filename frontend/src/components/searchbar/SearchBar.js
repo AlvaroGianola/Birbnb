@@ -2,79 +2,145 @@ import { useState } from "react"
 import { Button, IconButton, Paper, TextField } from "@mui/material"
 import { Search } from "@mui/icons-material"
 import { CaracteristicasPopover } from "../caracteristicasPopover/CaracteristicasPopover"
+import { useNavigate, useSearchParams } from "react-router-dom"
 
 export function SearchBar() {
-    const [ubicacionText, setUbicacionText] = useState("")
-    const [PrecioMinText, setPrecioMinText] = useState("")
-    const [PrecioMaxText, setPrecioMaxText] = useState("")
-    const [anchorEl, setAnchorEl] = useState(null)
+    const navigate = useNavigate()
+    // Para que los filtros tengan puestos incialmente los que están en la url
+    const [searchParams] = useSearchParams()
 
-    const openCaracteristicaPopover = Boolean(anchorEl)
+    const [ubicacionText, setUbicacionText] = useState(searchParams.get("ubicacion") ?? "")
+    const [PrecioMinText, setPrecioMinText] = useState(searchParams.get("precioMin") ?? "")
+    const [PrecioMaxText, setPrecioMaxText] = useState(searchParams.get("precioMax") ?? "")
+    const [cantidadHuespedesText, setCantidadHuespedesText] = useState(searchParams.get("cantidadHuespedes") ?? "")
+    
+    const caracteristicas = searchParams.getAll("caracteristicas").map(Number)
+    const [checkedCaracteristicas, setCheckedCaracteristica] = useState(caracteristicas)
+    const [anchorElCaracteristicas, setAnchorElCaracteristica] = useState(null)
 
     function handleClick(event) {
-        setAnchorEl(event.currentTarget)
+        setAnchorElCaracteristica(event.currentTarget)
+    }
+
+    const handleToggleCaracteristicas = (value) => () => {
+        const currentIndex = checkedCaracteristicas.indexOf(value);
+        const newChecked = [...checkedCaracteristicas];
+
+        if (currentIndex === -1) {
+            newChecked.push(value);
+        } else {
+            newChecked.splice(currentIndex, 1);
+        }
+
+        setCheckedCaracteristica(newChecked);
+    };
+
+    const openCaracteristicasPopover = Boolean(anchorElCaracteristicas)
+
+    function handleSearchClick() {
+        const paramsBusqueda = generarParamsBusqueda()
+
+        navigate(`/busqueda${paramsBusqueda ? "?" + paramsBusqueda : ""}`)
+    }
+
+    function generarParamsBusqueda() {
+
+        const parametros = new URLSearchParams()
+        // Esto se podría hacer mejor con un Object.entries pero no sé si vale la pena
+        if (ubicacionText) {
+            parametros.append("ubicacion", ubicacionText)
+        }
+        if (PrecioMinText) {
+            parametros.append("precioMin", PrecioMinText)
+        }
+        if (PrecioMaxText) {
+            parametros.append("precioMax", PrecioMaxText)
+        }
+        if (cantidadHuespedesText) {
+            parametros.append("cantidadHuespedes", cantidadHuespedesText)
+        }
+
+        for (let value of checkedCaracteristicas) {
+            parametros.append("caracteristicas", value.toString())
+        }
+
+        return new URLSearchParams(parametros).toString()
     }
 
     function handleClose() {
-        setAnchorEl(null)
+        setAnchorElCaracteristica(null)
     }
 
     return (
         <>
-            <Paper 
-            sx={{
-                    // No es que esté "completo esto, se puede seguir ajustando
-                    p: '8px', 
+            <Paper
+                sx={{
+                    // No es que esté completo esto, se puede seguir ajustando
+                    p: '8px',
                     display: 'flex',
-                    flexDirection: {xs:"column", md: "row"},
+                    flexDirection: { xs: "column", md: "row" },
                     alignItems: 'center',
-                    borderRadius: '28px', 
-                    gap: '8px',  
-                    width: 'fit-content', 
+                    borderRadius: '28px',
+                    gap: '8px',
+                    width: 'fit-content',
                     margin: 'auto',
                     marginY: 50,
-            }} 
-            elevation={2}>
+                }}
+                elevation={2}>
                 <TextField
                     type="search"
                     value={ubicacionText}
                     onChange={(e) => setUbicacionText(e.target.value)}
-                    placeholder="Ubicación"
+                    label="Ubicación"
                     size="small"
                 />
                 <TextField
-                    type="search"
+                    type="number"
                     value={PrecioMinText}
                     onChange={(e) => setPrecioMinText(e.target.value)}
-                    placeholder="Precio mínimo"
+                    label="Precio mínimo"
                     size="small"
                 />
                 <TextField
-                    type="search"
+                    type="number"
                     value={PrecioMaxText}
                     onChange={(e) => setPrecioMaxText(e.target.value)}
-                    placeholder="Precio máximo"
+                    label="Precio máximo"
+                    size="small"
+                />
+                <TextField
+                    type="number"
+                    value={cantidadHuespedesText}
+                    onChange={(e) => setCantidadHuespedesText(e.target.value)}
+                    label="Cantidad huéspedes"
                     size="small"
                 />
                 <Button
-                sx={{height:"40px"}}
+                    sx={{ height: "40px" }}
                     variant="outlined"
                     onClick={handleClick}
-                >Filtros</Button>
-                <IconButton 
+                >Otros Filtros</Button>
+                <IconButton
                     aria-label="Botón de buscar"
                     sx={{
-                        height:"40px",
-                        backgroundColor: "primary.main", 
-                        color: "primary.contrastText", 
+                        height: "40px",
+                        backgroundColor: "primary.main",
+                        color: "primary.contrastText",
                         '&:hover': {
                             backgroundColor: "primary.dark",
                         },
                     }}
+                    onClick={handleSearchClick}
                 >
                     <Search />
                 </IconButton>
-                <CaracteristicasPopover anchorEl={anchorEl} open={openCaracteristicaPopover} handleClose={handleClose} />
+                <CaracteristicasPopover
+                    anchorEl={anchorElCaracteristicas}
+                    open={openCaracteristicasPopover}
+                    handleClose={handleClose}
+                    handleToggle={handleToggleCaracteristicas}
+                    checked={checkedCaracteristicas}
+                />
             </Paper>
         </>
     )
