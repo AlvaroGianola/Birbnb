@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router-dom"
 import { Routes, Route } from "react-router-dom";
 import { Layout } from './features/layout/Layout';
 import { HomePage } from './features/homepage/HomePage';
+import { SearchPage } from './features/homepage/SearchPage';
 
 const theme = createTheme({
   palette: {
@@ -24,7 +25,7 @@ function App() {
           <Route path="/" element={<Layout />}>
             <Route index element={<HomePage />} />
             {/* Agregar más rutas que tengan el layout*/}
-            <Route path="/busqueda" element={<HomePage/>} />
+            <Route path="/busqueda" element={<SearchPage/>} />
           </Route>
           {/* Acá se pueden agregar rutas que no tengan el layout predeterminado*/}
         </Routes>

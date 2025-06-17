@@ -4,7 +4,7 @@ import { Search } from "@mui/icons-material"
 import { CaracteristicasPopover } from "../caracteristicasPopover/CaracteristicasPopover"
 import { useNavigate, useSearchParams } from "react-router-dom"
 
-export function SearchBar() {
+export function SearchBar({page, limit}) {
     const navigate = useNavigate()
     // Para que los filtros tengan puestos incialmente los que están en la url
     const [searchParams] = useSearchParams()
@@ -40,7 +40,10 @@ export function SearchBar() {
     function handleSearchClick() {
         const paramsBusqueda = generarParamsBusqueda()
 
-        navigate(`/busqueda${paramsBusqueda ? "?" + paramsBusqueda : ""}`)
+        // Si no hay parámetros para hacer una búsqueda, no hacer nada
+        if(paramsBusqueda) {
+            navigate(`/busqueda?${paramsBusqueda}`)
+        }
     }
 
     function generarParamsBusqueda() {
@@ -59,6 +62,8 @@ export function SearchBar() {
         if (cantidadHuespedesText) {
             parametros.append("cantidadHuespedes", cantidadHuespedesText)
         }
+        parametros.append("page", page)
+        parametros.append("limit", limit)
 
         for (let value of checkedCaracteristicas) {
             parametros.append("caracteristicas", value.toString())
@@ -82,9 +87,9 @@ export function SearchBar() {
                     alignItems: 'center',
                     borderRadius: '28px',
                     gap: '8px',
-                    width: 'fit-content',
+                    width: {xs: 200, md: 1000},
                     margin: 'auto',
-                    marginY: 50,
+                    marginY: {xs: 10, md: 50},
                 }}
                 elevation={2}>
                 <TextField
@@ -92,13 +97,16 @@ export function SearchBar() {
                     value={ubicacionText}
                     onChange={(e) => setUbicacionText(e.target.value)}
                     label="Ubicación"
+                    fullWidth
                     size="small"
+                    sx={{outlineWidth:0}}
                 />
                 <TextField
                     type="number"
                     value={PrecioMinText}
                     onChange={(e) => setPrecioMinText(e.target.value)}
                     label="Precio mínimo"
+                    fullWidth
                     size="small"
                 />
                 <TextField
@@ -106,6 +114,7 @@ export function SearchBar() {
                     value={PrecioMaxText}
                     onChange={(e) => setPrecioMaxText(e.target.value)}
                     label="Precio máximo"
+                    fullWidth
                     size="small"
                 />
                 <TextField
@@ -113,12 +122,14 @@ export function SearchBar() {
                     value={cantidadHuespedesText}
                     onChange={(e) => setCantidadHuespedesText(e.target.value)}
                     label="Cantidad huéspedes"
+                    fullWidth
                     size="small"
                 />
                 <Button
                     sx={{ height: "40px" }}
                     variant="outlined"
                     onClick={handleClick}
+                    fullWidth
                 >Otros Filtros</Button>
                 <IconButton
                     aria-label="Botón de buscar"
