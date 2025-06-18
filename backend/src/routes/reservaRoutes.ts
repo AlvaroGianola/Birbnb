@@ -1,27 +1,63 @@
 import { ReservaController } from "../controllers/reservaController.js";
+import { errorHandler } from "../middlewares/ErrorHandler.js";
 
 export function registerReservaRoutes(app, getController) {
-	app.get("/reservas", (req, res) =>
-		getController(ReservaController).consultarHistorialUsuario(req, res)
-	);
+	app.get("/reservas", async (req, res, next) => {
+		try {
+			await getController(ReservaController).consultarHistorialUsuario(
+				req,
+				res
+			);
+		} catch (err) {
+			next(err);
+		}
+	});
 
-	app.get("/reservas/:id", (req, res) =>
-		getController(ReservaController).findById(req, res)
-	);
+	app.get("/reservas/:id", async (req, res, next) => {
+		try {
+			await getController(ReservaController).findById(req, res);
+		} catch (err) {
+			next(err);
+		}
+	});
 
-	app.get("/reservas/usuario/:id", (req, res) =>
-		getController(ReservaController).consultarHistorialUsuario(req, res)
-	);
+	app.get("/reservas/usuario/:id", async (req, res, next) => {
+		try {
+			await getController(ReservaController).consultarHistorialUsuario(
+				req,
+				res
+			);
+		} catch (err) {
+			next(err);
+		}
+	});
 
-	app.post("/reservas", (req, res) =>
-		getController(ReservaController).crearSegunDisponibilidad(req, res)
-	);
+	app.post("/reservas", async (req, res, next) => {
+		try {
+			await getController(ReservaController).crearSegunDisponibilidad(
+				req,
+				res
+			);
+		} catch (err) {
+			next(err);
+		}
+	});
 
-	app.delete("/reservas/:id", (req, res) =>
-		getController(ReservaController).cancelarReserva(req, res)
-	);
+	app.delete("/reservas/:id", async (req, res, next) => {
+		try {
+			await getController(ReservaController).cancelarReserva(req, res);
+		} catch (err) {
+			next(err);
+		}
+	});
 
-	app.put("/reservas/:id", (req, res) =>
-		getController(ReservaController).modificarReserva(req, res)
-	);
+	app.put("/reservas/:id", async (req, res, next) => {
+		try {
+			await getController(ReservaController).modificarReserva(req, res);
+		} catch (err) {
+			next(err);
+		}
+	});
+
+	app.use("/reservas", errorHandler);
 }

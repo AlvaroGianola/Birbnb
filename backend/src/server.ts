@@ -1,18 +1,26 @@
 import express, { Application } from "express";
-import { registerReservaRoutes } from "./routes/reservaRoutes.js";
-import { registerAlojamientoRoutes } from "./routes/alojamientoRoutes.js";
-import { registerNotificacionRoutes } from "./routes/notificacionRoutes.js";
-import { registerSwaggerRoutes } from "./routes/swaggerRoutes.js";
+
+import { registerReservaRoutes } from "./routes/reservaRoutes";
+import { registerAlojamientoRoutes } from "./routes/alojamientoRoutes";
+import { registerNotificacionRoutes } from "./routes/notificacionRoutes";
+import { registerSwaggerRoutes } from "./routes/swaggerRoutes";
+
+import cors from "cors"
 
 export class Server {
 	#controllers = {};
 	#app: Application;
 	port: number;
 
-	constructor(app, port = 3000) {
+	constructor(app: Application, port = 3000) {
 		this.#app = app;
 		this.port = port;
 		this.#app.use(express.json());
+		this.app.use(cors({
+			origin: "*",
+			methods: "*",
+			allowedHeaders: "*"
+		}))
 	}
 
 	get app() {

@@ -17,14 +17,15 @@
  * Implementación de paginación para mejorar la eficiencia de las consultas.
  *
  */
-import { Express } from "express";
 import { Request, Response } from "express";
 import { z } from "zod";
 
-import { AlojamientoService } from "services/alojamientoService";
+import { AlojamientoService } from "../services/alojamientoService";
 
-// import { alojamientoFilterSchema } from "schemas/alojamiento.schemas";
+// import { alojamientoFilterSchema } from "../schemas/alojamiento.schemas";
 import { Caracteristica } from "../models/entities/Alojamiento.js";
+
+import { NotFoundError } from "../errors/PrimitiveErrors.js";
 
 const paginationSchema = z.object({
 	page: z.coerce
@@ -32,7 +33,7 @@ const paginationSchema = z.object({
 		.min(1)
 		.nonnegative()
 		.refine((val) => !isNaN(val), {
-			message: "page muste be a number"
+			message: "page must be a number"
 		}),
 	limit: z.coerce
 		.number()
@@ -89,6 +90,8 @@ export class AlojamientoController {
 		const resultPagination = paginationSchema.safeParse(req.query);
 		const resultFilter = alojamientoFilterSchema.safeParse(req.body.filter);
 
+		// TODO: poner todos los filtros en query params
+
 		if (resultPagination.error) {
 			return res.status(400).json(resultPagination.error.issues);
 		}
@@ -102,9 +105,9 @@ export class AlojamientoController {
 		);
 
 		if (!listaPaginadaAlojamientos.data) {
-			return res
-				.status(404)
-				.json({ error: "No hay alojamientos disponibles" });
+			throw new NotFoundError(
+				"No se encontraron alojamientos disponibles con los filtros especificados"
+			);
 		}
 
 		res.json(listaPaginadaAlojamientos);

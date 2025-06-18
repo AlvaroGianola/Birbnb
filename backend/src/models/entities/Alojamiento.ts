@@ -33,7 +33,7 @@ export class Alojamiento {
 		cantHuespedesMax: number,
 		id?: ObjectId
 	) {
-		this.id = this.id = id ? id : new ObjectId();
+		this.id = id ? id : new ObjectId();
 		this.anfitrion = anfitrion;
 		this.nombre = nombre;
 		this.descripcion = descripcion;

@@ -1,20 +1,20 @@
 import request from "supertest";
-import { buildTestServer } from "./utils/server.js";
+import { buildTestServer } from "./utils/server";
 import { describe, expect, jest, test } from "@jest/globals";
-import { Usuario, TipoUsuario } from "../../src/models/entities/Usuario.js";
-import { Alojamiento, Moneda } from "../../src/models/entities/Alojamiento.js";
-import { Pais } from "../../src/models/entities/Pais.js";
-import { Ciudad } from "../../src/models/entities/Ciudad.js";
-import { Direccion } from "../../src/models/entities/Direccion.js";
+import { Usuario, TipoUsuario } from "../../src/models/entities/Usuario";
+import { Alojamiento, Moneda } from "../../src/models/entities/Alojamiento";
+import { Pais } from "../../src/models/entities/Pais";
+import { Ciudad } from "../../src/models/entities/Ciudad";
+import { Direccion } from "../../src/models/entities/Direccion";
 import {
 	FactoryNotificacion,
 	Notificacion
-} from "../../src/models/entities/Notificacion.js";
-import { EstadoReserva, Reserva } from "../../src/models/entities/Reserva.js";
-import { RangoFechas } from "../../src/models/entities/RangoFechas.js";
-import { NotificacionService } from "../../src/services/notificacionService.js";
-import { NotificacionRepository } from "../../src/models/repositories/notificacionRepository.js";
-import { NotificacionController } from "../../src/controllers/notificacionController.js";
+} from "../../src/models/entities/Notificacion";
+import { EstadoReserva, Reserva } from "../../src/models/entities/Reserva";
+import { RangoFechas } from "../../src/models/entities/RangoFechas";
+import { NotificacionService } from "../../src/services/notificacionService";
+import { NotificacionRepository } from "../../src/models/repositories/notificacionRepository";
+import { NotificacionController } from "../../src/controllers/notificacionController";
 import { ObjectId } from "mongodb";
 
 import { registerNotificacionRoutes } from "../../src/routes/notificacionRoutes";
@@ -30,26 +30,22 @@ const usuarioJuan = new Usuario(
 	new ObjectId("000000000000000000000002")
 );
 
-const pais = new Pais("Argentina");
-const ciudad = new Ciudad("Buenos Aires", pais);
-const direccion = new Direccion("Calle Falsa", 123, ciudad, -34, -58.3816);
-const anfitrion = new Usuario(
-	"Gaspar",
-	"gaspi845",
-	TipoUsuario.ANFITRION,
-	new ObjectId()
-);
 const alojamiento = new Alojamiento(
-	anfitrion,
+	new Usuario("Gaspar", "gaspi845", TipoUsuario.ANFITRION),
 	"Casa de Gaspi",
 	"Casa de Gaspar",
 	200,
 	Moneda.DOLAR_USA,
 	"14:00",
 	"12:00",
-	direccion,
-	4,
-	new ObjectId()
+	new Direccion(
+		"Calle Falsa",
+		123,
+		new Ciudad("Buenos Aires", new Pais("Argentina")),
+		-34,
+		-58.3816
+	),
+	4
 );
 
 const rangoFechas1 = new RangoFechas(
@@ -78,32 +74,34 @@ notificacionLeidaDeJuan.leida = true;
 
 // Mockeo del repository de notificacion
 const notificacionRepository: jest.Mocked<NotificacionRepository> = {
-	findById: jest.fn<(id: any) => Promise<Notificacion>>((id) => {
-		return Promise.resolve(notificacionDeJuan);
-	}),
-	findAll: jest.fn<(filters: any) => Promise<Notificacion[]>>((filter) => {
-		let notificaciones: Notificacion[] = []; // Default a lista vacía
+	findById: jest
+		.fn<(id) => Promise<Notificacion>>()
+		.mockResolvedValue(notificacionDeJuan),
+	findAll: jest
+		.fn<(filter) => Promise<Notificacion[]>>()
+		.mockImplementation((filter) => {
+			let notificaciones: Notificacion[] = [];
 
-		if (filter.leida === null || filter.leida === undefined) {
-			notificaciones = [notificacionDeJuan, notificacionLeidaDeJuan];
-		}
+			if (filter.leida === null || filter.leida === undefined) {
+				notificaciones = [notificacionDeJuan, notificacionLeidaDeJuan];
+			}
 
-		const leidaStr = String(filter.leida).toLowerCase();
+			const leidaStr = String(filter.leida).toLowerCase();
 
-		if (filter.leida === true || leidaStr === "true") {
-			notificaciones = [notificacionLeidaDeJuan];
-		}
+			if (filter.leida === true || leidaStr === "true") {
+				notificaciones = [notificacionLeidaDeJuan];
+			}
 
-		if (filter.leida === false || leidaStr === "false") {
-			notificaciones = [notificacionDeJuan];
-		}
+			if (filter.leida === false || leidaStr === "false") {
+				notificaciones = [notificacionDeJuan];
+			}
 
-		return Promise.resolve(notificaciones);
-	}),
-	save: jest.fn<(id: any) => Promise<Notificacion>>((id) => {
-		return Promise.resolve(notificacionDeJuan);
-	}),
-	model: {}
+			return Promise.resolve(notificaciones);
+		}),
+	save: jest
+		.fn<(id) => Promise<Notificacion>>()
+		.mockResolvedValue(notificacionDeJuan),
+	model: null
 };
 
 const notificacionService = new NotificacionService(notificacionRepository);

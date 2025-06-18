@@ -36,6 +36,7 @@ export function buildTestApp() {
 
 // Se usa en notificacion.itegration.test.ts ya que quiero mockear el repositorio de notificacion
 export function buildTestServer() {
-	const server = new Server(express());
+	const app = express();
+	const server = new Server(app);
 	return server;
 }

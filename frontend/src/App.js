@@ -1,10 +1,13 @@
-import './App.css';
 import { createTheme, ThemeProvider } from "@mui/material";
 import { BrowserRouter } from "react-router-dom"
 import { Routes, Route } from "react-router-dom";
 import { Layout } from './features/layout/Layout';
 import { HomePage } from './features/homepage/HomePage';
+
 import { Alojamiento } from './features/alojamiento/Alojamiento';
+
+import { SearchPage } from './features/homepage/SearchPage';
+
 
 const theme = createTheme({
   palette: {
@@ -12,6 +15,9 @@ const theme = createTheme({
       main: '#B03A5F',
     }
   },
+  shape: {
+    borderRadius: 16
+  }
 });
 
 function App() {
@@ -23,6 +29,7 @@ function App() {
             <Route index element={<HomePage />} />
             <Route path="/alojamiento/:id" element={<Alojamiento />} />
             {/* Agregar más rutas que tengan el layout*/}
+            <Route path="/busqueda" element={<SearchPage />} />
           </Route>
           {/* Acá se pueden agregar rutas que no tengan el layout predeterminado*/}
         </Routes>
