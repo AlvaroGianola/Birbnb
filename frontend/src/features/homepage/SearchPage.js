@@ -8,28 +8,18 @@ export function SearchPage() {
     const [resultadoBusqueda, setResultadoBusqueda] = useState(null)
 
     useEffect(() => {
-        async function cargarAlojamientos() {
-            const cant = searchParams.get("cantidadHuespedes")
-            const query = {
-                filters: {
-                    cantHuespedesMax: cant
-                }
-            }
-            const alojamientos = await getAlojamientos(query)
-            setResultadoBusqueda(alojamientos)
-        }
         if (searchParams.toString()) {
             console.log("entró con el valor: " + searchParams.toString());
 
-            cargarAlojamientos()
+            getAlojamientos(searchParams).then(setResultadoBusqueda)
+
         }
     }, [searchParams])
 
     return (
         <>
             <SearchBar
-                page={searchParams.page ? searchParams.page : "1"}
-                limit={searchParams.limit ? searchParams.page : "10"}
+                page={searchParams.get("page")}
             ></SearchBar>
             {resultadoBusqueda ? resultadoBusqueda.data.map((alojamiento, index) => {
                 return <p key={index}>{alojamiento.nombre}</p>

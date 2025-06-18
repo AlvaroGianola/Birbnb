@@ -1,11 +1,18 @@
 import axios from "axios"
 
-export async function getAlojamientos(query) {
-    const cantHuespedesMax = query.filters.cantHuespedesMax
-    console.log(`buscando: cantidadHuespedes ${cantHuespedesMax}`);
+const API_BASE_URL = process.env.REACT_APP_API_BASE_URL
+
+export async function getAlojamientos(params) {
     
-    const response = await axios.get("https://6c11b56e-cf74-46d3-a8a3-661e778d68ce.mock.pstmn.io/alojamientos")
-    console.log("lo que llegó es: "+ JSON.stringify(response.data));
+    const response = await axios.get(`${API_BASE_URL}/alojamientos?${params.toString()}`)
     
+    return response.data
+}
+
+
+export async function getNotificacionesLeidas(idUsuario, leidas) {
+
+    const response = await axios.get(`${API_BASE_URL}/usuarios/${idUsuario}/notificaciones?leida=${leidas}`)
+
     return response.data
 }

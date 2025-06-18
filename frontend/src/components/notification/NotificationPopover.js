@@ -1,6 +1,6 @@
 import { ListItemButton, ListItemText, Popover, List, ListSubheader, Divider } from "@mui/material";
 
-export function NotificationPopover({ open, handleClose, anchorEl }) {
+export function NotificationPopover({ open, handleClose, anchorEl, notificaciones }) {
 
     return (
         <Popover
@@ -15,13 +15,20 @@ export function NotificationPopover({ open, handleClose, anchorEl }) {
 
             <List>
                 <ListSubheader>Notificaciones</ListSubheader>
+                
+                <Divider/>
+                { notificaciones ? notificaciones.map((noti) => {
+                    if(!notificaciones.length) return <p>¡Estás al día!</p>
+                    
+                    return (
+                        <ListItemButton>{noti.mensaje}</ListItemButton>
+                    )
+                }): <p>Cargando...</p>}
                 <Divider/>
                 <ListItemButton>
-                    <ListItemText>hola</ListItemText>
+                    <ListItemText>Marcar como leídas</ListItemText>
                 </ListItemButton>
-                <ListItemButton>
-                    <ListItemText>chau</ListItemText>
-                </ListItemButton>
+
             </List>
         </Popover>
     )

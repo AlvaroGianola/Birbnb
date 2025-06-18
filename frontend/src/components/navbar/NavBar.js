@@ -1,5 +1,5 @@
 import { AppBar, Button, Toolbar, Typography } from "@mui/material";
-import { NotificationBell } from "../notificationBell/NotificationBell";
+import { NotificationBell } from "../notification/NotificationBell";
 import { useNavigate } from "react-router";
 
 export function NavBar() {
@@ -23,7 +23,7 @@ export function NavBar() {
                         onClick={() => navigate("/")}
                     >Birbnb</Button>
                     <Typography sx={{ flexGrow: 1 }}></Typography>
-                    <NotificationBell cantidadNotificaciones={6} />
+                    <NotificationBell />
                     <Button variant="contained">iniciar sesión</Button>
                 </Toolbar>
             </AppBar>

@@ -1,10 +1,10 @@
 import { useState } from "react"
 import { Button, IconButton, Paper, TextField } from "@mui/material"
 import { Search } from "@mui/icons-material"
-import { CaracteristicasPopover } from "../caracteristicasPopover/CaracteristicasPopover"
+import { CaracteristicasPopover } from "./CaracteristicasPopover"
 import { useNavigate, useSearchParams } from "react-router-dom"
 
-export function SearchBar({page, limit}) {
+export function SearchBar({page}) {
     const navigate = useNavigate()
     // Para que los filtros tengan puestos incialmente los que están en la url
     const [searchParams] = useSearchParams()
@@ -62,8 +62,8 @@ export function SearchBar({page, limit}) {
         if (cantidadHuespedesText) {
             parametros.append("cantidadHuespedes", cantidadHuespedesText)
         }
-        parametros.append("page", page)
-        parametros.append("limit", limit)
+        parametros.append("page", page ?? "1")
+        parametros.append("limit", process.env.REACT_APP_ALOJAMIENTO_PAGINACION_LIMIT)
 
         for (let value of checkedCaracteristicas) {
             parametros.append("caracteristicas", value.toString())
