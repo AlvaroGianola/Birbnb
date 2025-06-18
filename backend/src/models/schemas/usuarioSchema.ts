@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const usuarioSchema = new mongoose.Schema({
+export const usuarioSchema = new mongoose.Schema({
 	nombre: {
 		type: String,
 		required: [true, "Debe ingresar un nombre"],
@@ -35,4 +35,4 @@ const usuarioSchema = new mongoose.Schema({
 
 usuarioSchema.loadClass(Usuario);
 
-export default usuarioSchema;
+export const usuarioModel = mongoose.model("Usuario", usuarioSchema);

@@ -17,8 +17,10 @@ export class Notificacion {
 		usuario: Usuario,
 		fechaAlta: Date,
 		leida: boolean,
-		fechaLeida?: Date
+		fechaLeida?: Date,
+		id?: ObjectId
 	) {
+		this.id = id ? id : new ObjectId();
 		this.mensaje = mensaje;
 		this.usuario = usuario;
 		this.fechaAlta = fechaAlta;
@@ -43,28 +45,25 @@ export class FactoryNotificacion {
 	static crearRecordatorioCheckIn(reserva: Reserva): Notificacion {
 		const anfitrion = reserva.alojamiento.anfitrion;
 		const huesped = reserva.huespedReservador;
-		let mensaje;
-
 		const diaCheckIn: Date = reserva.rangoFechas.fechaInicio;
-
-		mensaje = JSON.stringify({
+		const mensaje = JSON.stringify({
 			anfitrion: anfitrion,
 			huesped: huesped,
 			alojamiento: reserva.alojamiento,
 			diaCheckIn: diaCheckIn,
 			saludo: `Hola ${anfitrion.nombre}, recordatorio: el horario de check-in es "${diaCheckIn}".`
 		});
+
 		return this._crearNotificacion(mensaje, huesped);
 	}
 
 	static crearRecordatorioCheckOut(reserva: Reserva): Notificacion {
 		const anfitrion = reserva.alojamiento.anfitrion;
 		const huesped = reserva.huespedReservador;
-		let mensaje;
 
 		const diaCheckOut: Date = reserva.rangoFechas.fechaFin;
 
-		mensaje = JSON.stringify({
+		const mensaje = JSON.stringify({
 			anfitrion: anfitrion,
 			huesped: huesped,
 			alojamiento: reserva.alojamiento,

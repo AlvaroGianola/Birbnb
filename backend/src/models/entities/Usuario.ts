@@ -12,7 +12,7 @@ export class Usuario {
 		tipo: TipoUsuario,
 		id?: ObjectId
 	) {
-		this.id = this.nuevoId(id);
+		this.id = id ? id : new ObjectId();
 		this.nombre = nombre;
 		this.email = email;
 		this.tipo = tipo;
@@ -24,13 +24,6 @@ export class Usuario {
 	}
 	eliminarReserva(reservaid) {
 		this.reservasIDs = this.reservasIDs.deleteOne({ _id: reservaid });
-	}
-	nuevoId(id: ObjectId): ObjectId {
-		if (id) {
-			return id;
-		} else {
-			return new ObjectId();
-		}
 	}
 }
 

@@ -1,14 +1,11 @@
-import { ReservaRepository } from "models/repositories/reservaRepository.js";
+import { ReservaRepository } from "../models/repositories/reservaRepository.js";
 
 import { AlojamientoService } from "./alojamientoService.js";
 import { NotificacionService } from "./notificacionService.js";
 
 import { Reserva } from "../models/entities/Reserva.js";
-
-import {
-	NotFoundError,
-	ErrorReservaYaConfirmada
-} from "../../src/errors/AppError.js";
+import { ReservaYaConfirmadaError } from "../errors/ReservaYaConfirmadaError.js";
+import { ReservaNoEncontradaError } from "../errors/ReservaNoEncontradaError.js";
 
 export class ReservaService {
 	reservaRepository: ReservaRepository;
@@ -42,6 +39,7 @@ export class ReservaService {
 		await this.notificacionService.crear(reserva, motivo);
 		return this.toDTO(nuevaReserva);
 	}
+
 	async cancelarReserva(reserva, motivo) {
 		//teniendo en cuenta que debe ser antes de la fecha de inicio
 		if (reserva.fechaInicio > new Date()) {
@@ -49,7 +47,7 @@ export class ReservaService {
 				reserva.id
 			);
 			if (!reservaExistente) {
-				throw new NotFoundError();
+				throw new ReservaNoEncontradaError();
 			}
 			const reservaCancelada =
 				await this.reservaRepository.delete(reserva);
@@ -57,18 +55,16 @@ export class ReservaService {
 			await this.notificacionService.crear(reservaCancelada, motivo);
 			return reservaCancelada.toDTO();
 		} else {
-			throw new ErrorReservaYaConfirmada();
+			throw new ReservaYaConfirmadaError();
 		}
 	}
+
 	async consultarHistorialUsuario(idUsuario) {
 		//se le pasa el id del usuario y se le devuelve el historial de reservas
-		try {
-			const reservas: Reserva[] =
-				await this.reservaRepository.findByUsuario(idUsuario);
-			return reservas.map((reserva) => this.toDTO(reserva));
-		} catch (error) {
-			throw new NotFoundError(error);
-		}
+
+		const reservas: Reserva[] =
+			await this.reservaRepository.findByUsuario(idUsuario);
+		return reservas.map((reserva) => this.toDTO(reserva));
 	}
 
 	async modificarReserva(reserva, motivo) {
@@ -76,7 +72,7 @@ export class ReservaService {
 		// por ahora solo cambiar si no esta confirmada
 		const reservaVieja = await this.reservaRepository.findById(reserva.id);
 		if (!reservaVieja) {
-			throw new NotFoundError();
+			throw new ReservaNoEncontradaError();
 		}
 		if (reserva.estado === "PENDIENTE") {
 			const reservaModificada =
@@ -84,7 +80,7 @@ export class ReservaService {
 			await this.notificacionService.crear(reservaModificada, motivo);
 			return this.toDTO(reservaModificada);
 		} else {
-			throw new ErrorReservaYaConfirmada();
+			throw new ReservaYaConfirmadaError();
 		}
 		// de alguna forma tenes que cancelar la reserva ver si esta disponible y si no lo esta volver a crear exactamente igual que antes
 	}
