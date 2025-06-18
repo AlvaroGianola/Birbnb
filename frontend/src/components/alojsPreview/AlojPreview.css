@@ -12,6 +12,7 @@
   object-fit: contain;
   border-radius: 16px; 
   overflow: hidden;
+  background-color: white;
 }
 
 .alojamiento-img-container {

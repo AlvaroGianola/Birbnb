@@ -9,6 +9,7 @@ import { Alojamiento } from './features/alojamiento/Alojamiento';
 import { SearchPage } from './features/homepage/SearchPage';
 import { ErrorPage } from './features/errorPage/ErrorPage';
 
+import BusquedaPage from "./components/alojsPreview/ListAlojs";
 
 const theme = createTheme({
   palette: {
@@ -30,7 +31,7 @@ function App() {
             <Route index element={<HomePage />} />
             <Route path="/alojamiento/:id" element={<Alojamiento />} />
             {/* Agregar más rutas que tengan el layout*/}
-            <Route path="/busqueda" element={<SearchPage />} />
+            <Route path="/busqueda" element={<BusquedaPage />} />
           </Route>
           <Route path="*" element={<ErrorPage />} />
           {/* Acá se pueden agregar rutas que no tengan el layout predeterminado*/}

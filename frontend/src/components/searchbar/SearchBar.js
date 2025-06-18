@@ -89,7 +89,6 @@ export function SearchBar({page}) {
                     gap: '8px',
                     width: {xs: 200, md: 1000},
                     margin: 'auto',
-                    marginY: {xs: 10, md: 50},
                 }}
                 elevation={2}>
                 <TextField
