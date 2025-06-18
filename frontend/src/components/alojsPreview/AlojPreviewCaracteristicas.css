@@ -1,0 +1,18 @@
+.list-caracteristicas {
+  display: flex;
+  max-height: 80px;
+  flex-wrap: wrap;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.caracteristica-item {
+  width: fit-content;
+  padding: 8px 12px;
+  display: flex;
+  background-color: #B03A5F;
+  color: white;
+  text-align: center;
+  border-radius: 8px;
+
+}
