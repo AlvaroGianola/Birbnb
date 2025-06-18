@@ -1,5 +1,5 @@
-import { AppError } from "src/errors/AppError";
-import { InvalidPageOffsetError } from "src/errors/InvalidPageOffsetError";
+import { AppError } from "../errors/AppError";
+import { InvalidPageOffsetError } from "../errors/InvalidPageOffsetError";
 
 export function errorHandler(err: AppError, req, res, next) {
 	const ErrorTypes = [InvalidPageOffsetError];

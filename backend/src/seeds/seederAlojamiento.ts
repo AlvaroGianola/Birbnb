@@ -1,9 +1,9 @@
-import { Alojamiento, Moneda } from "src/models/entities/Alojamiento";
-import { Ciudad } from "src/models/entities/Ciudad";
-import { Direccion } from "src/models/entities/Direccion";
-import { Pais } from "src/models/entities/Pais";
-import { TipoUsuario, Usuario } from "src/models/entities/Usuario";
-import { AlojamientoRepository } from "src/models/repositories/alojamientoRepository";
+import { Alojamiento, Moneda } from "../models/entities/Alojamiento";
+import { Ciudad } from "../models/entities/Ciudad";
+import { Direccion } from "../models/entities/Direccion";
+import { Pais } from "../models/entities/Pais";
+import { TipoUsuario, Usuario } from "../models/entities/Usuario";
+import { AlojamientoRepository } from "../models/repositories/alojamientoRepository";
 
 export async function plantarAlojamientoSeeds() {
 	const anfitrion = new Usuario(

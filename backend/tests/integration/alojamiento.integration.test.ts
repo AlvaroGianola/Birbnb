@@ -33,17 +33,15 @@ const alojamiento = new Alojamiento(
 );
 
 const alojamientoRepository: jest.Mocked<AlojamientoRepository> = {
-	findAll: jest.fn<(filter: any) => Promise<Alojamiento[]>>((filter) => {
-		return Promise.resolve([alojamiento]);
-	}),
-	save: jest.fn<(alojamiento: any) => Promise<Alojamiento>>((alojamiento) => {
-		return Promise.resolve(alojamiento);
-	}),
-	deleteById: jest.fn<(alojamiento: any) => Promise<boolean>>(
-		(alojamiento) => {
-			return Promise.resolve(true);
-		}
-	),
+	findAll: jest
+		.fn<(filter) => Promise<Alojamiento[]>>()
+		.mockResolvedValue([alojamiento]),
+	save: jest
+		.fn<(alojamiento) => Promise<Alojamiento>>()
+		.mockResolvedValue(alojamiento),
+	deleteById: jest
+		.fn<(alojamiento) => Promise<boolean>>()
+		.mockResolvedValue(true),
 	model: null // si no se usa, lo dejamos como objeto vacío
 };
 

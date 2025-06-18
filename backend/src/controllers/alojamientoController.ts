@@ -20,12 +20,12 @@
 import { Request, Response } from "express";
 import { z } from "zod";
 
-import { AlojamientoService } from "src/services/alojamientoService";
+import { AlojamientoService } from "../services/alojamientoService";
 
-// import { alojamientoFilterSchema } from "schemas/alojamiento.schemas";
-import { Caracteristica } from "src/models/entities/Alojamiento.js";
+// import { alojamientoFilterSchema } from "../schemas/alojamiento.schemas";
+import { Caracteristica } from "../models/entities/Alojamiento.js";
 
-import { NotFoundError } from "src/errors/PrimitiveErrors.js";
+import { NotFoundError } from "../errors/PrimitiveErrors.js";
 
 const paginationSchema = z.object({
 	page: z.coerce
@@ -33,7 +33,7 @@ const paginationSchema = z.object({
 		.min(1)
 		.nonnegative()
 		.refine((val) => !isNaN(val), {
-			message: "page muste be a number"
+			message: "page must be a number"
 		}),
 	limit: z.coerce
 		.number()
@@ -92,12 +92,12 @@ export class AlojamientoController {
 
 		// TODO: poner todos los filtros en query params
 
-		// if (resultPagination.error) {
-		// 	return res.status(400).json(resultPagination.error.issues);
-		// }
-		// if (resultFilter.error) {
-		// 	return res.status(400).json(resultFilter.error.issues);
-		// }
+		if (resultPagination.error) {
+			return res.status(400).json(resultPagination.error.issues);
+		}
+		if (resultFilter.error) {
+			return res.status(400).json(resultFilter.error.issues);
+		}
 
 		const listaPaginadaAlojamientos = await this.alojamientoService.findAll(
 			resultFilter.data,

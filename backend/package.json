@@ -9,7 +9,6 @@
 		"lint": "eslint --fix .",
 		"testDist": "NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" npx jest dist",
 		"testDist:windows": "cross-env NODE_OPTIONS=\"--experimental-vm-modules\" npx jest dist",
-		"ts-test": "NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" npx jest ./tests/",
 		"clean": "tsc --build --clean",
 		"clean:full": "rm -rf ./dist",
 		"build": "tsc --build",
