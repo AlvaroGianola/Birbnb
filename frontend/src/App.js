@@ -4,6 +4,7 @@ import { Routes, Route } from "react-router-dom";
 import { Layout } from './features/layout/Layout';
 import { HomePage } from './features/homepage/HomePage';
 import { SearchPage } from './features/homepage/SearchPage';
+import { ErrorPage } from './features/errorPage/ErrorPage';
 
 const theme = createTheme({
   palette: {
@@ -26,6 +27,7 @@ function App() {
             {/* Agregar más rutas que tengan el layout*/}
             <Route path="/busqueda" element={<SearchPage />} />
           </Route>
+          <Route path="*" element={<ErrorPage />} />
           {/* Acá se pueden agregar rutas que no tengan el layout predeterminado*/}
         </Routes>
       </BrowserRouter>
