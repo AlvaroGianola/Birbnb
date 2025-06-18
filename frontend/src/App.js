@@ -21,7 +21,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Layout />}>
             <Route index element={<HomePage />} />
-            <Route path="/alojamiento" element={<Alojamiento />} />
+            <Route path="/alojamiento/:id" element={<Alojamiento />} />
             {/* Agregar más rutas que tengan el layout*/}
           </Route>
           {/* Acá se pueden agregar rutas que no tengan el layout predeterminado*/}

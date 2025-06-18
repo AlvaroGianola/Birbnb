@@ -1,24 +1,33 @@
+import { useState } from 'react';
 import './Gallery.css';
-export function Gallery() {
-   
+export function Gallery({ fotos }) {
+    const [currentIndex, setCurrentIndex] = useState(0);
+
+    if (!fotos || fotos.length === 0) return null;
+
+    const prevImage = () => {
+        setCurrentIndex((currentIndex - 1 + fotos.length) % fotos.length);
+    };
+
+    const nextImage = () => {
+        setCurrentIndex((currentIndex + 1) % fotos.length);
+    };
+
     return (
         <div className="gallery">
-            <div className="main-image">
-                <img
-                    src="/images/alojamiento1.jpg"
-                    alt="Imagen principal"
-                />
-            </div>
-            <div className="side-images">
-                <img
-                    src="/images/alojamiento2.jpg"
-                    alt="Imagen secundaria 1"
-                />
-                <img
-                    src="/images/alojamiento3.jpg"
-                    alt="Imagen secundaria 2"
-                /> 
-            </div>
+            <button className="carousel-arrow" onClick= {prevImage} aria-label="Anterior">
+                &#8592;
+            </button>
+
+            <img 
+                src={fotos[currentIndex]} 
+                alt={`Imagen ${currentIndex + 1}`} 
+                className="gallery-image"
+            />
+
+            <button className="carousel-arrow" onClick={nextImage} aria-label="Siguiente">
+                &#8594;
+            </button>
         </div>
     );
 }

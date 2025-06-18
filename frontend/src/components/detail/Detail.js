@@ -3,14 +3,20 @@ import { Description } from "../../components/description/Description";
 import { Features } from "../../components/features/Features";
 import { BookingInfo } from '../bookingInfo/BookingInfo';
 
-export function Detail() {
+export function Detail({ alojamiento }) {
     return (
         <Box>
-            <Description />
+            <Description descripcion={alojamiento.descripcion} />
             <Divider sx={{ mb: 3 }} />
-            <Features />
+            <Features caracteristicas={alojamiento.caracteristicas} />
             <Divider sx={{ mb: 3 }} />
-            <BookingInfo />
+            <BookingInfo 
+                horarioCheckIn={alojamiento.horarioCheckIn}
+                horarioCheckOut={alojamiento.horarioCheckOut}
+                cantHuespedesMax={alojamiento.cantHuespedesMax} 
+                precioPorNoche={alojamiento.precioPorNoche} 
+                moneda={alojamiento.moneda} 
+            />
         </Box>
     );
 }

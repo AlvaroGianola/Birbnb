@@ -1,21 +1,31 @@
 import { Paper, TextField, Button, Typography, Box } from "@mui/material";
 import { useState } from "react";
 
-export function Reservation() {
+const enumMoneda = {
+    0: "USD",
+	1: "ARS",
+	2: "BRL"
+}
+export function Reservation( {cantHuespedesMax, precioPorNoche, moneda} ) {
     const [guests, setGuests] = useState(1);
 
     const increase = () => {
-        if (guests < 10) setGuests(guests + 1);
+        if (guests < cantHuespedesMax) setGuests(guests + 1);
     };
 
     const decrease = () => {
         if (guests > 1) setGuests(guests - 1);
     };
 
+    const precioTotal = Number(precioPorNoche) * guests;
+
+    console.log("precioPorNoche:", precioPorNoche);
+    console.log("moneda:", moneda);
+    
     return (
         <Paper elevation={4} sx={{ padding: 3, position: 'sticky', top: 80 }}>
             <Typography variant="h6" color="primary">
-                $23.000 ARS por noche.
+                ${precioTotal.toLocaleString()} {enumMoneda[moneda]} por noche.
             </Typography>
             
             <form>
