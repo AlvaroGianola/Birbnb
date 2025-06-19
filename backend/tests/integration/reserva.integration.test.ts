@@ -117,6 +117,9 @@ const alojamientoRepository: jest.Mocked<AlojamientoRepository> = {
 	findAll: jest
 		.fn<(filter) => Promise<Alojamiento[]>>()
 		.mockResolvedValue([alojamiento]),
+	findById: jest
+		.fn<(id) => Promise<Alojamiento>>()
+		.mockResolvedValue(alojamiento),
 	save: jest
 		.fn<(alojamiento) => Promise<Alojamiento>>()
 		.mockResolvedValue(alojamiento),

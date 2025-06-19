@@ -153,7 +153,7 @@ describe("GET /usuarios/2/notificaciones", () => {
 	});
 	test("Obtener todas las notificaciones de Juan", async () => {
 		const response = await request(server.app).get(
-			"/usuarios/000000000000000000000002/notificaciones"
+			"/notificaciones/usuario/000000000000000000000002"
 		);
 
 		expect(response.status).toBe(200);
@@ -162,7 +162,7 @@ describe("GET /usuarios/2/notificaciones", () => {
 
 	test("Obtener notificaciones leidas de Juan", async () => {
 		const response = await request(server.app).get(
-			"/usuarios/000000000000000000000002/notificaciones?leida=true"
+			"/notificaciones/usuario/000000000000000000000002?leida=true"
 		);
 
 		expect(response.status).toBe(200);
@@ -172,7 +172,7 @@ describe("GET /usuarios/2/notificaciones", () => {
 
 	test("Obtener notificaciones NO leidas de Juan", async () => {
 		const response = await request(server.app).get(
-			"/usuarios/000000000000000000000002/notificaciones?leida=false"
+			"notificaciones/usuario/000000000000000000000002?leida=false"
 		);
 
 		expect(response.status).toBe(200);

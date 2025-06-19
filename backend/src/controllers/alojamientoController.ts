@@ -23,7 +23,7 @@ import { z } from "zod";
 import { AlojamientoService } from "../services/alojamientoService";
 
 import { NotFoundError } from "../errors/PrimitiveErrors.js";
-import { ZodValidationError } from "src/errors/ZodValidationError.js";
+import { ZodValidationError } from "../errors/ZodValidationError.js";
 
 import {
 	alojamientoFilterSchema,

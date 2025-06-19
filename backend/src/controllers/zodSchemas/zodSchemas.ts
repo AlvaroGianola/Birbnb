@@ -1,4 +1,4 @@
-import { Caracteristica } from "src/models/entities/Alojamiento";
+import { Caracteristica } from "../../models/entities/Alojamiento";
 import { z } from "zod";
 
 export const paginationSchema = z.object({
