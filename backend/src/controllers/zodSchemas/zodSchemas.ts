@@ -53,7 +53,8 @@ export const rangoPreciosSchema = z // si existe solo "min", entonces es desde "
 export const alojamientoFilterSchema = z
 	.object({
 		direccion: direccionSchema,
-		rangoPrecios: rangoPreciosSchema,
+		precioMin: z.coerce.number().nonnegative(),
+		precioMax: z.coerce.number().nonnegative(),
 		cantHuespedesMax: z.number().min(1),
 		caracteristicas: z.array(z.nativeEnum(Caracteristica))
 	})

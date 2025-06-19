@@ -1,6 +1,6 @@
 import { ObjectId } from "mongodb";
 export class Usuario {
-	id: ObjectId;
+	id: any;
 	nombre: string;
 	email: string;
 	tipo: TipoUsuario;
@@ -10,9 +10,7 @@ export class Usuario {
 		nombre: string,
 		email: string,
 		tipo: TipoUsuario,
-		id?: ObjectId
 	) {
-		this.id = id ? id : new ObjectId();
 		this.nombre = nombre;
 		this.email = email;
 		this.tipo = tipo;

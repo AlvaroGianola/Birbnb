@@ -5,10 +5,9 @@ const API_BASE_URL = process.env.REACT_APP_API_BASE_URL
 export async function getAlojamientos(params) {
     
     const response = await axios.get(`${API_BASE_URL}/alojamientos?${params.toString()}`)
-    
+
     return response.data
 }
-
 
 export async function getNotificacionesLeidas(idUsuario, leidas) {
 

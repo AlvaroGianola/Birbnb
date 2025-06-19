@@ -6,7 +6,7 @@ import { Usuario } from "./Usuario.js";
 import { ObjectId } from "mongodb";
 
 export class Alojamiento {
-	id: ObjectId;
+	id: any;
 	anfitrion: Usuario;
 	nombre: string;
 	descripcion: string;
@@ -31,9 +31,8 @@ export class Alojamiento {
 		horarioCheckOut: string,
 		direccion: Direccion,
 		cantHuespedesMax: number,
-		id?: ObjectId
+		
 	) {
-		this.id = id ? id : new ObjectId();
 		this.anfitrion = anfitrion;
 		this.nombre = nombre;
 		this.descripcion = descripcion;
