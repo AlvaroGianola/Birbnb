@@ -6,14 +6,14 @@ import { Usuario } from "./Usuario.js";
 import { ObjectId } from "mongodb";
 
 export class Alojamiento {
-	id: ObjectId;
+	id: string;
 	anfitrion: Usuario;
 	nombre: string;
 	descripcion: string;
 	precioPorNoche: number;
 	moneda: Moneda;
-	horarioCheckIn: string;
-	horarioCheckOut: string;
+	horarioCheckIn: number;
+	horarioCheckOut: number;
 	direccion: Direccion;
 	cantHuespedesMax: number;
 	caracteristicas: Caracteristica[] = [];
@@ -27,13 +27,13 @@ export class Alojamiento {
 		descripcion: string,
 		precioPorNoche: number,
 		moneda: Moneda,
-		horarioCheckIn: string,
-		horarioCheckOut: string,
+		horarioCheckIn: number,
+		horarioCheckOut: number,
 		direccion: Direccion,
-		cantHuespedesMax: number,
-		id?: ObjectId
+		cantHuespedesMax: number
+		//id?: ObjectId
 	) {
-		this.id = id ? id : new ObjectId();
+		//this.id = id ? id : new ObjectId();
 		this.anfitrion = anfitrion;
 		this.nombre = nombre;
 		this.descripcion = descripcion;

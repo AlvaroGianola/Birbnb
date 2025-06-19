@@ -3,20 +3,10 @@ import mongoose from "mongoose";
 import direccionSchema from "./direccionSchema.js";
 import fotoSchema from "./fotoSchema.js";
 import { usuarioSchema } from "./usuarioSchema.js";
+import { number } from "zod";
 
 const alojamientoSchema = new mongoose.Schema(
 	{
-		// #nombre: string;
-		// #descripcion: string;
-		// #precioPorNoche: number;
-		// #moneda: Moneda;
-		// #horarioCheckIn: string;
-		// #horarioCheckOut: string;
-		// #direccion: Direccion;
-		// #cantHuespedesMax: number;
-		// #caracteristicas: Caracteristica[] = [];
-		// #reservas: Reserva[] = [];
-		// #fotos: Foto[] = [];
 		anfitrion: {
 			type: usuarioSchema,
 			required: true,
@@ -56,17 +46,15 @@ const alojamientoSchema = new mongoose.Schema(
 			}
 		},
 		horarioCheckIn: {
-			type: String,
-			required: true,
-			trim: true
+			type: Number,
+			required: true
 		},
 		horarioCheckOut: {
-			type: String,
+			type: Number,
 			required: true,
-			trim: true,
 			validate: {
-				validator: function (v) {
-					return this.horarioCheckIn < v;
+				validator: function (horarioCheckOut: number) {
+					return this.horarioCheckIn < horarioCheckOut; // los convierte a milisegundos y luego compara
 				},
 				message:
 					"El horario de check-out debe ser mayor que el de check-in."
