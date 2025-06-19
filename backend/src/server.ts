@@ -4,6 +4,7 @@ import { registerReservaRoutes } from "./routes/reservaRoutes";
 import { registerAlojamientoRoutes } from "./routes/alojamientoRoutes";
 import { registerNotificacionRoutes } from "./routes/notificacionRoutes";
 import { registerSwaggerRoutes } from "./routes/swaggerRoutes";
+import { registerUsuarioRoutes } from "./routes/usuarioRoutes";
 
 import cors from "cors";
 
@@ -45,7 +46,9 @@ export class Server {
 		registerReservaRoutes(this.app, this.getController.bind(this));
 		registerAlojamientoRoutes(this.app, this.getController.bind(this));
 		registerNotificacionRoutes(this.app, this.getController.bind(this));
+		registerUsuarioRoutes(this.#app, this.getController.bind(this));
 		registerSwaggerRoutes(this.app);
+		
 	}
 
 	launch() {

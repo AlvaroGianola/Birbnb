@@ -15,6 +15,10 @@ export class UsuarioRepository {
 		return await this.model.findById(id).populate("reservasIDs");
 	}
 
+	async findByName(nombre: string): Promise<Usuario> {
+		return await this.model.findOne({nombre});
+	}
+
 	async save(usuario: Partial<Usuario>): Promise<Usuario> {
 		const nuevoUsuario = new this.model(usuario);
 		await nuevoUsuario.save();

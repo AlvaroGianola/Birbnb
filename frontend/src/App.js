@@ -9,6 +9,8 @@ import { Alojamiento } from './features/alojamiento/Alojamiento';
 import { ErrorPage } from './features/errorPage/ErrorPage';
 
 import BusquedaPage from "./components/alojsPreview/ListAlojs";
+import { Login } from "./features/login/Login";
+import { AuthContextProvider} from "./store/AuthContext"
 
 const theme = createTheme({
   palette: {
@@ -24,7 +26,8 @@ const theme = createTheme({
 function App() {
   return (
     <ThemeProvider theme={theme}>
-      <BrowserRouter>
+      <AuthContextProvider>
+        <BrowserRouter>
         <Routes>
           <Route path="/" element={<Layout />}>
             <Route index element={<HomePage />} />
@@ -32,10 +35,12 @@ function App() {
             {/* Agregar más rutas que tengan el layout*/}
             <Route path="/busqueda" element={<BusquedaPage />} />
           </Route>
+          <Route path="/iniciarSesion" element={<Login/>}/>
           <Route path="*" element={<ErrorPage />} />
           {/* Acá se pueden agregar rutas que no tengan el layout predeterminado*/}
         </Routes>
       </BrowserRouter>
+      </AuthContextProvider>
     </ThemeProvider>
   )
 }
