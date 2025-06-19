@@ -87,7 +87,8 @@ export function SearchBar({page}) {
                     alignItems: 'center',
                     borderRadius: '28px',
                     gap: '8px',
-                    width: {xs: 200, md: 1000},
+                    width: {xs: '80%', md: '100%'},
+                    maxWidth: 1000,
                     margin: 'auto',
                 }}
                 elevation={2}>

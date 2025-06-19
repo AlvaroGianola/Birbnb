@@ -1,10 +1,10 @@
 import { createContext, useContext, useState } from "react";
 
-const AuthContext = createContext(null)
+const AuthContext = createContext()
 
-export const useAuthContext = ({children}) =>  useContext(AuthContext)
+export const useAuthContext = () =>  useContext(AuthContext)
 
-export function AuthContextProvider() {
+export function AuthContextProvider({children}) {
     const [id, setId] = useState(null)
     const [nombreUsuario, setNombreUsuario] = useState("")
     const [email, setEmail] = useState("")
