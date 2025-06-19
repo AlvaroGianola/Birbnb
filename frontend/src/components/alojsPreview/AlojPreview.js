@@ -4,7 +4,7 @@ import AlojPreviewCaracteristicas from "./AlojPreviewCaracteristicas"; // Import
 import { Link } from "react-router-dom"; // Importa Link para la navegación
 
 const AlojPreview = ({ alojamiento, key }) => {
-  const imagenes = alojamiento?.imagenes;
+  const imagenes = alojamiento?.fotos;
   const tieneImagen = Array.isArray(imagenes) && imagenes.length > 0;
   return (
     <Link to={`/alojamiento/${alojamiento.id}`} className="alojamiento-preview" key={alojamiento.id}>

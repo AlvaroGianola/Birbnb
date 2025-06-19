@@ -24,7 +24,7 @@ export function Alojamiento() {
             <h1>{alojamiento.nombre}</h1>
 
             <div className="gallery-section">
-                <Gallery fotos={alojamiento.fotos} />
+                <Gallery fotos={alojamiento.fotos ?? "Foto no encotrada"} />
             </div>
 
             <div className="alojamiento-content">
