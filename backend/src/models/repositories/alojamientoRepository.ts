@@ -10,7 +10,7 @@ export class AlojamientoRepository {
 		this.model = AlojamientoModel;
 	}
 
-	async findAll(filter: AlojamientoFilter): Promise<Alojamiento[]> {
+	async findAll(filter: AlojamientoFilter): Promise<Alojamiento[] | null> {
 		const query: any = {}; // a continuacion juntamos queries
 
 		if (filter.direccion) {
@@ -29,7 +29,11 @@ export class AlojamientoRepository {
 			query.caracteristicas = { $all: filter.caracteristicas };
 		}
 
-		return this.model.find(query);
+		return this.model.find(query).populate("reservas");
+	}
+
+	async findById(id: string): Promise<Alojamiento | null> {
+		return this.model.findById(id).populate("reservas");
 	}
 
 	async save(alojamiento: Alojamiento) {
@@ -46,6 +50,7 @@ export class AlojamientoRepository {
 
 	async deleteById(alojamiento: Alojamiento) {
 		const resultado = await this.model.findByIdAndDelete(alojamiento.id);
+		// TODO: eliminar las Reservas hechas para el Alojamiento eleiminado, no tienen razón de existir sin el Alojamiento.
 		return resultado !== null;
 	}
 }

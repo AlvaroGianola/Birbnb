@@ -1,9 +1,8 @@
 import { NotificacionController } from "../controllers/notificacionController.js";
 import { errorHandler } from "../middlewares/ErrorHandler.js";
 
-
 export function registerNotificacionRoutes(app, getController) {
-	app.get("/usuarios/:id/notificaciones", async (req, res, next) => {
+	app.get("/notificaciones/usuario/:id", async (req, res, next) => {
 		try {
 			await getController(NotificacionController).findAllByUserId(
 				req,

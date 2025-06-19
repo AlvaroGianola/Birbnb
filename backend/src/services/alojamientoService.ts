@@ -32,7 +32,9 @@ export class AlojamientoService {
 
 		// si el indice offset se sale de la lista...
 		if (_offset > total) {
-			throw new InvalidPageOffsetError("There is only one page");
+			throw new InvalidPageOffsetError(
+				"Offset is out of range. Total items: " + total
+			);
 		}
 
 		// traer desde el indice indicado por offset y desde ahi tomamos los datos hasta el punto que el limite maximo define
@@ -50,17 +52,25 @@ export class AlojamientoService {
 		};
 	}
 
+	async findById(id: string) {
+		const alojamiento = await this.alojamientoRepository.findById(id);
+		if (!alojamiento) {
+			throw new NotFoundError(`Alojamiento with id ${id} not found.`);
+		}
+		return this.toDTO(alojamiento);
+	}
+
 	async buscarDisponibilidad(
 		alojamiento: Alojamiento,
 		rangoFechas: RangoFechas
 	) {
 		const disponible = alojamiento.estasDisponibleEn(rangoFechas);
-		if (!disponible) {
-			throw new NotFoundError(
-				`El alojamiento ${alojamiento.nombre} no está disponible en las fechas seleccionadas.`
-			);
-		}
-		return disponible;
+		// if (!disponible) {
+		// 	throw new NotFoundError(
+		// 		`El alojamiento ${alojamiento.nombre} no está disponible en las fechas seleccionadas.`
+		// 	);
+		// }
+		return disponible; // al devolver boolean, no queremos throwear un error, no tendria sentido el boolean sino.
 	}
 
 	async agregarReservas(nuevaReserva: Reserva) {

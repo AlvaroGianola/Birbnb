@@ -297,135 +297,119 @@
 		"/alojamientos": {
 			"get": {
 				"summary": "Buscar alojamientos disponibles con filtros",
-				"description": "Filtra alojamientos por dirección, rango de precios, cantidad de huéspedes y características. La paginación se hace por query params, y los filtros se envían en el body.",
+				"description": "Filtra alojamientos por ciudad, país, coordenadas, rango de precios, cantidad de huéspedes y características. Paginación por query params.",
 				"parameters": [
 					{
 						"in": "query",
 						"name": "page",
 						"required": false,
-						"schema": {
-							"type": "integer",
-							"minimum": 1,
-							"default": 1
-						}
+						"schema": { "type": "integer", "minimum": 1, "default": 1 }
 					},
 					{
 						"in": "query",
 						"name": "limit",
 						"required": false,
-						"schema": {
-							"type": "integer",
-							"minimum": 1,
-							"default": 10
-						}
+						"schema": { "type": "integer", "minimum": 1, "default": 10 }
+					},
+					{
+						"in": "query",
+						"name": "ciudad",
+						"required": false,
+						"schema": { "type": "string" }
+					},
+					{
+						"in": "query",
+						"name": "pais",
+						"required": false,
+						"schema": { "type": "string" }
+					},
+					{
+						"in": "query",
+						"name": "lat",
+						"required": false,
+						"schema": { "type": "number" }
+					},
+					{
+						"in": "query",
+						"name": "long",
+						"required": false,
+						"schema": { "type": "number" }
+					},
+					{
+						"in": "query",
+						"name": "precioMin",
+						"required": false,
+						"schema": { "type": "number", "minimum": 0 }
+					},
+					{
+						"in": "query",
+						"name": "precioMax",
+						"required": false,
+						"schema": { "type": "number", "minimum": 0 }
+					},
+					{
+						"in": "query",
+						"name": "huespedes",
+						"required": false,
+						"schema": { "type": "integer", "minimum": 1 }
+					},
+					{
+						"in": "query",
+						"name": "caracteristicas",
+						"required": false,
+						"schema": { "type": "array", "items": { "type": "string" } },
+						"style": "form",
+						"explode": false
 					}
 				],
-				"requestBody": {
-					"required": false,
-					"content": {
-						"application/json": {
-							"schema": {
-								"type": "object",
-								"properties": {
-									"filter": {
-										"type": "object",
-										"properties": {
-											"direccion": {
-												"type": "object",
-												"properties": {
-													"calle": {
-														"type": "string"
-													},
-													"altura": {
-														"type": "number"
-													},
-													"ciudad": {
-														"type": "string"
-													},
-													"lat": {
-														"type": "number"
-													},
-													"long": {
-														"type": "number"
-													}
-												}
-											},
-											"rangoPrecios": {
-												"type": "object",
-												"properties": {
-													"min": {
-														"type": "number",
-														"minimum": 0
-													},
-													"max": {
-														"type": "number",
-														"minimum": 0
-													}
-												}
-											},
-											"cantHuespedesMax": {
-												"type": "integer",
-												"minimum": 1
-											},
-											"caracteristicas": {
-												"type": "array",
-												"items": {
-													"type": "string",
-													"enum": [
-														"WIFI",
-														"PISCINA",
-														"MASCOTAS_PERMITIDAS",
-														"ESTACIONAMIENTO"
-													]
-												}
-											}
-										}
-									}
-								}
-							},
-							"examples": {
-								"filtroEjemplo": {
-									"value": {
-										"filter": {
-											"direccion": {
-												"ciudad": "Buenos Aires"
-											},
-											"rangoPrecios": {
-												"min": 1000,
-												"max": 5000
-											},
-											"cantHuespedesMax": 4,
-											"caracteristicas": [
-												"WIFI",
-												"MASCOTAS"
-											]
-										}
-									}
-								}
-							}
-						}
-					}
-				},
 				"responses": {
 					"200": {
-						"description": "Lista de alojamientos filtrados",
+						"description": "Lista paginada de alojamientos filtrados",
 						"content": {
 							"application/json": {
 								"schema": {
-									"type": "array",
-									"items": {
-										"$ref": "#/components/schemas/Alojamiento"
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "array",
+											"items": { "$ref": "#/components/schemas/Alojamiento" }
+										},
+										"page": { "type": "integer" },
+										"limit": { "type": "integer" },
+										"total": { "type": "integer" }
 									}
 								}
 							}
 						}
 					},
-					"400": {
-						"description": "Error en los filtros o parámetros de paginación"
-					},
-					"404": {
-						"description": "No hay alojamientos disponibles"
+					"400": { "description": "Error en los filtros o parámetros de paginación" },
+					"404": { "description": "No hay alojamientos disponibles" }
+				}
+			}
+		},
+		"/alojamientos/{id}": {
+			"get": {
+				"summary": "Obtener un alojamiento por ID",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": { "type": "string" },
+						"description": "ID del alojamiento"
 					}
+				],
+				"responses": {
+					"200": {
+						"description": "Alojamiento encontrado",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/Alojamiento" }
+							}
+						}
+					},
+					"404": { "description": "Alojamiento no encontrado" },
+					"400": { "description": "ID inválido" }
 				}
 			}
 		},
