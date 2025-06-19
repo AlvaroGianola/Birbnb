@@ -79,12 +79,13 @@ export class AlojamientoController {
 
 	findById = async (req: Request, res: Response) => {
 		const resultId = objectIdStringSchema.safeParse(req.params.id);
-
+		
 		if (resultId.error) {
 			throw new ZodValidationError(resultId.error);
 			return res.status(400).json(resultId.error.issues);
 		}
+		const alojamiento = await this.alojamientoService.findById(resultId.data)
 
-		this.alojamientoService.findById(resultId.data);
+		return res.json(alojamiento);
 	};
 }

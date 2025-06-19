@@ -56,7 +56,7 @@ export class AlojamientoService {
 		const alojamiento = await this.alojamientoRepository.findById(id);
 		if (!alojamiento) {
 			throw new NotFoundError(`Alojamiento with id ${id} not found.`);
-		}
+		}		
 		return this.toDTO(alojamiento);
 	}
 
@@ -90,6 +90,7 @@ export class AlojamientoService {
 
 	toDTO(alojamiento: Alojamiento) {
 		return {
+			id: alojamiento.id,
 			anfitrion: alojamiento.anfitrion?.nombre,
 			nombre: alojamiento.nombre,
 			descripcion: alojamiento.descripcion,

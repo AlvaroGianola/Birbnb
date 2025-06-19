@@ -16,7 +16,7 @@ export function registerAlojamientoRoutes(app: Application, getController) {
 
 	app.get("/alojamientos/:id", async (req, res, next) => {
 		try {
-			await getController(AlojamientoController).findDisponibles(
+			await getController(AlojamientoController).findById(
 				req,
 				res
 			);
