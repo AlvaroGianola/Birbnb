@@ -22,54 +22,14 @@ import { z } from "zod";
 
 import { AlojamientoService } from "../services/alojamientoService";
 
-// import { alojamientoFilterSchema } from "../schemas/alojamiento.schemas";
-import { Caracteristica } from "../models/entities/Alojamiento.js";
-
 import { NotFoundError } from "../errors/PrimitiveErrors.js";
+import { ZodValidationError } from "src/errors/ZodValidationError.js";
 
-const paginationSchema = z.object({
-	page: z.coerce
-		.number()
-		.min(1)
-		.nonnegative()
-		.refine((val) => !isNaN(val), {
-			message: "page must be a number"
-		}),
-	limit: z.coerce
-		.number()
-		.min(1)
-		.refine((val) => !isNaN(val), {
-			message: "limit must be a number"
-		})
-});
-//.refine((data) => data.page < data.limit, {
-//	message: "limit value must be greater than page value"
-//});
-
-// la ubicacion o es por direccion ciudad pais, o por latitud y longitud
-const direccionSchema = z.object({
-	calle: z.string(),
-	altura: z.coerce.number(),
-	ciudad: z.string(),
-	lat: z.number(),
-	long: z.number()
-});
-
-const rangoPreciosSchema = z
-	.object({
-		min: z.coerce.number().nonnegative(),
-		max: z.coerce.number().nonnegative()
-	})
-	.refine((data) => data.min <= data.max, {
-		message: "min must be less than or equal to max"
-	});
-
-const alojamientoFilterSchema = z.object({
-	direccion: direccionSchema.optional(),
-	rangoPrecios: rangoPreciosSchema.optional(),
-	cantHuespedesMax: z.number().min(1).optional(),
-	caracteristicas: z.array(z.nativeEnum(Caracteristica)).optional()
-}); // si el filter esta vacio, entonces se traen todos los elementos.
+import {
+	alojamientoFilterSchema,
+	objectIdStringSchema,
+	paginationSchema
+} from "./zodSchemas/zodSchemas.js";
 
 export type AlojamientoFilter = z.infer<typeof alojamientoFilterSchema>;
 export type Pagination = z.infer<typeof paginationSchema>;
@@ -87,15 +47,19 @@ export class AlojamientoController {
 	}*/
 
 	findDisponibles = async (req: Request, res: Response) => {
-		const resultPagination = paginationSchema.safeParse(req.query);
-		const resultFilter = alojamientoFilterSchema.safeParse(req.body.filter);
-
-		// TODO: poner todos los filtros en query params
+		const { page, limit, ...filterParams } = req.query;
+		const resultPagination = paginationSchema.safeParse({
+			page: page,
+			limit: limit
+		});
+		const resultFilter = alojamientoFilterSchema.safeParse(filterParams);
 
 		if (resultPagination.error) {
+			throw new ZodValidationError(resultPagination.error);
 			return res.status(400).json(resultPagination.error.issues);
 		}
 		if (resultFilter.error) {
+			throw new ZodValidationError(resultFilter.error);
 			return res.status(400).json(resultFilter.error.issues);
 		}
 
@@ -110,6 +74,17 @@ export class AlojamientoController {
 			);
 		}
 
-		res.json(listaPaginadaAlojamientos);
+		return res.json(listaPaginadaAlojamientos);
+	};
+
+	findById = async (req: Request, res: Response) => {
+		const resultId = objectIdStringSchema.safeParse(req.params.id);
+
+		if (resultId.error) {
+			throw new ZodValidationError(resultId.error);
+			return res.status(400).json(resultId.error.issues);
+		}
+
+		this.alojamientoService.findById(resultId.data);
 	};
 }

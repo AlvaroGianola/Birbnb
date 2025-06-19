@@ -14,5 +14,16 @@ export function registerAlojamientoRoutes(app: Application, getController) {
 		}
 	});
 
+	app.get("/alojamientos/:id", async (req, res, next) => {
+		try {
+			await getController(AlojamientoController).findDisponibles(
+				req,
+				res
+			);
+		} catch (error) {
+			next(error);
+		}
+	});
+
 	app.use("alojamientos", errorHandler);
 }
