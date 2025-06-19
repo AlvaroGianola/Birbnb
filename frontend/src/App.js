@@ -6,7 +6,6 @@ import { HomePage } from './features/homepage/HomePage';
 
 import { Alojamiento } from './features/alojamiento/Alojamiento';
 
-import { SearchPage } from './features/homepage/SearchPage';
 import { ErrorPage } from './features/errorPage/ErrorPage';
 
 import BusquedaPage from "./components/alojsPreview/ListAlojs";

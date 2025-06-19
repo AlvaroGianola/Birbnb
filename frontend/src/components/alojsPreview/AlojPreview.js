@@ -20,11 +20,12 @@ const AlojPreview = ({ alojamiento, key}) => {
         )}
       </div>
       <div className="alojamiento-info">
-        <h1 className="alojamiento-precio">
-          {alojamiento?.precio} {alojamiento?.moneda}
-        </h1>
+        
         <h1 className="alojamiento-title">
           {alojamiento?.titulo}
+        </h1>
+        <h1 className="alojamiento-precio">
+          ${alojamiento?.precio} {alojamiento?.moneda}
         </h1>
         <h4 className="alojamiento-descripcion">
           {alojamiento?.descripcion}

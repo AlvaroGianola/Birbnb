@@ -23,7 +23,7 @@ const BusquedaPage = () => {
     ubicacion: searchParams.get("ubicacion") || "",
     precioMin: searchParams.get("precioMin") || "",
     precioMax: searchParams.get("precioMax") || "",
-    huespedes: searchParams.get("huespedes") || "",
+    huespedes: searchParams.get("cantidadHuespedes") || "",
   }), [searchParams]);
 
   const filtrosAplicados = Object.entries(filtros)

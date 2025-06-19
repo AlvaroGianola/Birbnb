@@ -1,6 +1,6 @@
 export const alojamientos = [
   {
-    id: "1",
+    id: "0000000000000000000001",
     nombre: "Departamento en centro de Palermo",
     descripcion:
       "Amplio y luminoso departamento ubicado en el corazón de Palermo Soho. Ideal para parejas o viajeros que buscan comodidad, estilo y cercanía a bares, restaurantes y transporte público.",

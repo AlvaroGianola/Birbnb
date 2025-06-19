@@ -16,3 +16,10 @@ export async function getNotificacionesLeidas(idUsuario, leidas) {
 
     return response.data
 }
+
+
+export async function getAlojamientoPorId(id) {
+    const response = await axios.get(`${API_BASE_URL}/alojamientos/${id}`)
+
+    return response.data
+}
