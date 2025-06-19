@@ -21,7 +21,7 @@ export function NavBar() {
                 elevation={2}
                 position="static"
             >
-            <Toolbar sx={{ gap: 3, marginX: 5 }}>
+                <Toolbar sx={{ gap: 3, marginX: 5 }}>
                     <Button
                         variant="h1"
                         sx={{ fontSize: 24 }}

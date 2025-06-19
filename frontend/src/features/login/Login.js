@@ -10,17 +10,15 @@ async function login() {
 
 export function Login() {
     const navigate = useNavigate()
-    const { nombreUsuario, cambiarNombreUsuario } = useAuthContext()
+    const { nombreUsuario, cambiarNombreUsuario, cambiarId } = useAuthContext()
 
     function handleIniciarSesion() {
         login().then((data) => {
-            cambiarNombreUsuario(data)
+            cambiarNombreUsuario(nombreUsuario)
+            cambiarId(data)
             navigate("/")
         })
-
-
     }
-
 
     return (
         <Box sx={{

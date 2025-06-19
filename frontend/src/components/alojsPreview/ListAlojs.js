@@ -4,8 +4,8 @@ import AlojPreview from './AlojPreview';
 //import axios from 'axios';
 import { useSearchParams, useNavigate } from "react-router-dom";
 //import { get } from 'mongoose';
-import { getAlojamientosMock } from './mockAlojs';
 import { SearchBar } from '../searchbar/SearchBar';
+import { getAlojamientos } from '../../api/api';
 
 const BusquedaPage = () => {
   const [loading, setLoading] = useState(false);
@@ -35,14 +35,8 @@ const BusquedaPage = () => {
     const fetchAlojamientos = async () => {
       setLoading(true);
       try {
-        const response = await getAlojamientosMock(filtros, page, limit);
-        /*axios.get("http://localhost:3001/busqueda", {
-          params: {
-            ...filtros,
-            page,
-            limit,
-          },
-        });*/
+        const response = await getAlojamientos(filtros, page, limit);
+        
         setAlojamientos(response.data.alojamientos);
         setTotalPaginas(response.data.totalPaginas);
       } catch (error) {
