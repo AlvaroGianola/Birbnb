@@ -236,7 +236,7 @@ alojs[7] = {
 
 export async function getAlojamientosMock(filtros = {}, page = 1, limit = 10) {
   // Simula un retardo de red de 500ms
-  await new Promise(resolve => setTimeout(resolve, 5000));
+  await new Promise(resolve => setTimeout(resolve, 1000));
 
   let resultados = alojs;
 

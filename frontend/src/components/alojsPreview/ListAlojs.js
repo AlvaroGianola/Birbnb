@@ -5,6 +5,7 @@ import AlojPreview from './AlojPreview';
 import { useSearchParams, useNavigate } from "react-router-dom";
 //import { get } from 'mongoose';
 import { getAlojamientosMock } from './mockAlojs';
+import { SearchBar } from '../searchbar/SearchBar';
 
 const BusquedaPage = () => {
   const [loading, setLoading] = useState(false);
@@ -22,7 +23,7 @@ const BusquedaPage = () => {
     ubicacion: searchParams.get("ubicacion") || "",
     precioMin: searchParams.get("precioMin") || "",
     precioMax: searchParams.get("precioMax") || "",
-    huespedes: searchParams.get("huespedes") || "",
+    huespedes: searchParams.get("cantidadHuespedes") || "",
   }), [searchParams]);
 
   const filtrosAplicados = Object.entries(filtros)
@@ -62,7 +63,9 @@ const BusquedaPage = () => {
   };
 
   return (
+    
     <div className="list-alojamientos">
+      <SearchBar/>
       <h2> {filtrosAplicados ? "Filtros: "+filtrosAplicados : "Todos los alojamientos disponibles"}</h2>
 
       <div className="alojamientos-container">
