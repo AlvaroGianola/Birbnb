@@ -18,7 +18,7 @@ export class Alojamiento {
 	cantHuespedesMax: number;
 	caracteristicas: Caracteristica[] = [];
 	reservas: Reserva[] = [];
-	fotos: Foto[] = [];
+	fotos: String[] = [];
 
 	// constructor de la clase
 	constructor(
@@ -31,8 +31,10 @@ export class Alojamiento {
 		horarioCheckOut: string,
 		direccion: Direccion,
 		cantHuespedesMax: number,
+		fotos:String[]
 		
 	) {
+		this.fotos = fotos || [];
 		this.anfitrion = anfitrion;
 		this.nombre = nombre;
 		this.descripcion = descripcion;

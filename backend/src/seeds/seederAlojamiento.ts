@@ -29,7 +29,11 @@ export async function plantarAlojamientoSeeds() {
 			41.903889,
 			12.453056
 		),
-		100
+		100,
+		[
+        "/images/alojamiento1.jpg",
+        "/images/alojamiento2.jpg"    
+      ]
 	);
 
 	const anfitrion2 = new Usuario(
@@ -53,7 +57,10 @@ export async function plantarAlojamientoSeeds() {
 			-41.133472,
 			-71.310278
 		),
-		8
+		8,
+		[
+        "/images/alojamiento1.jpg"
+    ]
 	);
 
 	const anfitrion3 = new Usuario(
@@ -77,7 +84,12 @@ export async function plantarAlojamientoSeeds() {
 			-22.971177,
 			-43.182543
 		),
-		5
+		5,
+		[
+        "/images/alojamiento1.jpg",
+        "/images/alojamiento2.jpg",
+        "/images/alojamiento3.jpg"
+    ]
 	);
 
 	alojs[3] = new Alojamiento(
@@ -95,7 +107,10 @@ export async function plantarAlojamientoSeeds() {
 			-41.9645,
 			-71.5333
 		),
-		6
+		6,
+		[
+        "/images/alojamiento1.jpg"
+    ]
 	);
 
 	alojs[4] = new Alojamiento(
@@ -113,7 +128,12 @@ export async function plantarAlojamientoSeeds() {
 			-34.5895,
 			-58.4302
 		),
-		2
+		2,
+		[
+        "/images/alojamiento1.jpg",
+        "/images/alojamiento2.jpg",
+        "/images/alojamiento3.jpg"
+    ]
 	);
 
 	alojs[5] = new Alojamiento(
@@ -131,7 +151,11 @@ export async function plantarAlojamientoSeeds() {
 			-31.4167,
 			-64.1833
 		),
-		30
+		30,
+		[
+        "/images/alojamiento1.jpg",
+        "/images/alojamiento2.jpg"    
+      ]
 	);
 
 	alojs[6] = new Alojamiento(
@@ -149,7 +173,8 @@ export async function plantarAlojamientoSeeds() {
 			40.42,
 			-3.705
 		),
-		3
+		3,
+		[]
 	);
 
 	alojs[7] = new Alojamiento(
@@ -167,7 +192,8 @@ export async function plantarAlojamientoSeeds() {
 			-40.1579,
 			-71.3534
 		),
-		2
+		2,
+		[]
 	);
 
 	const alojRepo = new AlojamientoRepository();
