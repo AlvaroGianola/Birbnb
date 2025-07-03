@@ -1,16 +1,12 @@
 import { ObjectId } from "mongodb";
 export class Usuario {
-	id: any;
+	id: string;
 	nombre: string;
 	email: string;
 	tipo: TipoUsuario;
 	reservasIDs;
 
-	constructor(
-		nombre: string,
-		email: string,
-		tipo: TipoUsuario,
-	) {
+	constructor(nombre: string, email: string, tipo: TipoUsuario) {
 		this.nombre = nombre;
 		this.email = email;
 		this.tipo = tipo;

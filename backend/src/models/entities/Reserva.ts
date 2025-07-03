@@ -19,8 +19,7 @@ export class Reserva {
 		alojamiento: Alojamiento,
 		rangoFechas: RangoFechas,
 		estado = EstadoReserva.PENDIENTE,
-		precioPorNoche: number,
-		
+		precioPorNoche: number
 	) {
 		this.huespedReservador = huespedReservador;
 		this.cantHuespedes = cantHuespedes;

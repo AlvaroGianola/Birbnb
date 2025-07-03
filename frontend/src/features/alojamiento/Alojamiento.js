@@ -38,7 +38,7 @@ export function Alojamiento() {
                         moneda={alojamiento.moneda}    
                     />
                 </div>
-            </div>
+            </div>  
         </div>
     );
 }
