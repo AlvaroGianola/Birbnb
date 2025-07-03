@@ -8,7 +8,7 @@ import { SearchBar } from '../searchbar/SearchBar';
 import { getAlojamientos } from '../../api/api';
 
 const BusquedaPage = () => {
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -35,10 +35,10 @@ const BusquedaPage = () => {
     const fetchAlojamientos = async () => {
       setLoading(true);
       try {
-        const response = await getAlojamientos(filtros, page, limit);
+        const response = await getAlojamientos(searchParams);
         
-        setAlojamientos(response.data.alojamientos);
-        setTotalPaginas(response.data.totalPaginas);
+        setAlojamientos(response.data);
+        setTotalPaginas(response.total_pages);
       } catch (error) {
         console.error("Error al obtener alojamientos:", error);
       }

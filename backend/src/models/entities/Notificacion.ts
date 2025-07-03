@@ -5,7 +5,7 @@ import { Reserva, EstadoReserva } from "./Reserva.js";
 // import { Date } from "date-fns";
 
 export class Notificacion {
-	//id: ObjectId;
+	id: any;
 	mensaje: string;
 	usuario: Usuario;
 	fechaAlta: Date;
@@ -17,10 +17,10 @@ export class Notificacion {
 		usuario: Usuario,
 		fechaAlta: Date,
 		leida: boolean,
-		fechaLeida?: Date
-		//id?: ObjectId
+		fechaLeida?: Date,
+		id?: ObjectId
 	) {
-		//this.id = id ? id : new ObjectId();
+		this.id = id ? id : new ObjectId();
 		this.mensaje = mensaje;
 		this.usuario = usuario;
 		this.fechaAlta = fechaAlta;

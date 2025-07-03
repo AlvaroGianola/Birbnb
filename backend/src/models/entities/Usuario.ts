@@ -6,13 +6,7 @@ export class Usuario {
 	tipo: TipoUsuario;
 	reservasIDs;
 
-	constructor(
-		nombre: string,
-		email: string,
-		tipo: TipoUsuario
-		//id?: ObjectId
-	) {
-		//this.id = id ? id : new ObjectId();
+	constructor(nombre: string, email: string, tipo: TipoUsuario) {
 		this.nombre = nombre;
 		this.email = email;
 		this.tipo = tipo;

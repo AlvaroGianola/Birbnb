@@ -12,7 +12,7 @@ export function NotificationBell() {
     const ID_USUARIO = "1" // De algún lado hay que sacarlo
 
     function buscarNotificaciones() {
-        getNotificacionesLeidas(ID_USUARIO, false).then(setNotificaciones)
+        //getNotificacionesLeidas(ID_USUARIO, false).then(setNotificaciones)
     }
 
     function handleClick(event) {

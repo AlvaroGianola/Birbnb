@@ -80,7 +80,7 @@ const alojamientoSchema = new mongoose.Schema(
 			default: []
 		},
 		fotos: {
-			type: [fotoSchema],
+			type: [String],
 			required: false,
 			default: []
 		}

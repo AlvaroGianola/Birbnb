@@ -3,7 +3,7 @@ import {
 	AlojamientoFilter,
 	Pagination
 } from "../controllers/alojamientoController.js";
-import { Alojamiento } from "../models/entities/Alojamiento.js";
+import { Alojamiento, Caracteristica } from "../models/entities/Alojamiento.js";
 import { Reserva } from "../models/entities/Reserva.js";
 import { RangoFechas } from "../models/entities/RangoFechas.js";
 import { InvalidPageOffsetError } from "../errors/InvalidPageOffsetError.js";
@@ -80,7 +80,7 @@ export class AlojamientoService {
 		const alojamiento = await this.alojamientoRepository.findById(id);
 		if (!alojamiento) {
 			throw new NotFoundError(`Alojamiento with id ${id} not found.`);
-		}
+		}		
 		return this.toDTO(alojamiento);
 	}
 
@@ -110,6 +110,7 @@ export class AlojamientoService {
 
 	toDTO(alojamiento: Alojamiento) {
 		return {
+			id: alojamiento.id,
 			anfitrion: alojamiento.anfitrion?.nombre,
 			nombre: alojamiento.nombre,
 			descripcion: alojamiento.descripcion,
@@ -118,7 +119,9 @@ export class AlojamientoService {
 			horarioCheckIn: alojamiento.horarioCheckIn,
 			horarioCheckOut: alojamiento.horarioCheckOut,
 			direccion: alojamiento.direccion,
-			cantHuespedesMax: alojamiento.cantHuespedesMax
+			cantHuespedesMax: alojamiento.cantHuespedesMax,
+			caracteristicas: alojamiento.caracteristicas,
+			fotos: alojamiento.fotos
 		};
 	}
 }

@@ -6,7 +6,7 @@ import { Usuario } from "./Usuario.js";
 import { ObjectId } from "mongodb";
 
 export class Alojamiento {
-	id: string;
+	id: any;
 	anfitrion: Usuario;
 	nombre: string;
 	descripcion: string;
@@ -18,7 +18,7 @@ export class Alojamiento {
 	cantHuespedesMax: number;
 	caracteristicas: Caracteristica[] = [];
 	reservas: Reserva[] = [];
-	fotos: Foto[] = [];
+	fotos: string[] = [];
 
 	// constructor de la clase
 	constructor(
@@ -30,10 +30,10 @@ export class Alojamiento {
 		horarioCheckIn: number,
 		horarioCheckOut: number,
 		direccion: Direccion,
-		cantHuespedesMax: number
-		//id?: ObjectId
+		cantHuespedesMax: number,
+		id?: ObjectId
 	) {
-		//this.id = id ? id : new ObjectId();
+		this.id = id ? id : new ObjectId();
 		this.anfitrion = anfitrion;
 		this.nombre = nombre;
 		this.descripcion = descripcion;
