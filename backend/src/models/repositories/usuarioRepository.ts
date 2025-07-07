@@ -12,7 +12,7 @@ export class UsuarioRepository {
 	}
 
 	async findById(id: string): Promise<Usuario> {
-		return await this.model.findById(id).populate("reservasIDs");
+		return await this.model.findById(id);
 	}
 
 	async findByName(nombre: string): Promise<Usuario> {
@@ -38,6 +38,6 @@ export class UsuarioRepository {
 	}
 
 	async findAll(): Promise<Usuario[]> {
-		return await this.model.find().populate("reservasIDs");
+		return await this.model.find();
 	}
 }

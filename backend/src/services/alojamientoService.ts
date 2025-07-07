@@ -99,8 +99,8 @@ export class AlojamientoService {
 		nuevaReserva.alojamiento.agregarReserva(nuevaReserva);
 	}
 
-	async borrarReservas(unaReserva: Reserva) {
-		const alojamiento = unaReserva.alojamiento.borrarReserva(unaReserva.id);
+	async borrarReservas(unaReserva: any) {
+		const alojamiento = unaReserva.alojamiento.borrarReserva(unaReserva);
 		const save = await this.alojamientoRepository.save(alojamiento);
 		if (!save) {
 			throw new NotFoundError(

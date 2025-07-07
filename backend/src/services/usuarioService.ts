@@ -20,5 +20,28 @@ export class UsuarioService {
         return usuario;
     }
 
+    async findAll() {
+        const usuarios = await this.usuarioRepository.findAll()
+        return usuarios.map((u) => this.toDTO(u))
+    }
+
+    async findById(id: any): Promise<Usuario> {
+        const usuario: Usuario = await this.usuarioRepository.findById(id);
+
+        if (!usuario) {
+            throw new NotFoundError("Usuario no encontrado");
+        }
+
+        return usuario;
+    }
+
+    toDTO(usuario: Usuario) {
+        return {
+            id: usuario.id,
+            nombre: usuario.nombre,
+            email: usuario.email,
+            tipo: usuario.tipo
+        }
+    }
 
 }

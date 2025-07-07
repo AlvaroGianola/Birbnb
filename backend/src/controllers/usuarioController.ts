@@ -18,4 +18,9 @@ export class UsuarioController {
         res.json({ id: usuario.id });
     }
 
+    async findAll(req, res) {
+        const usuarios = await this.usuarioService.findAll()
+        res.json(usuarios)
+    }
+
 }

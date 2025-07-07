@@ -143,7 +143,7 @@ describe("GET y PATCH /notificaciones/", () => {
 	});
 });
 
-describe("GET /usuarios/2/notificaciones", () => {
+describe("GET /notificaciones/usuarios/:id", () => {
 	beforeEach(() => {
 		// Manualmente seteo esto porque en los test los modifico
 		notificacionDeJuan.leida = false;

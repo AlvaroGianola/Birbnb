@@ -14,5 +14,16 @@ export function registerUsuarioRoutes(app: Application, getController) {
         }
     });
 
+    app.get("/usuarios", async (req, res, next) => {
+        try {
+            await getController(UsuarioController).findAll(
+                req,
+                res
+            );
+        } catch (error) {
+            next(error);
+        }
+    });
+
     app.use("/usuarios", errorHandler);
 }

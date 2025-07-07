@@ -129,7 +129,7 @@ export class AlojamientoController {
 					`Alojamiento con id ${resultAlojamientoId.data} no encontrado.`
 				);
 			}
-			await this.alojamientoService.borrarReservas(resultReservaId.data); // TODO ¿ no conviene un borrarReservaPorId ?
+			await this.alojamientoService.borrarReservas(resultReservaId);
 			res.status(200).json({ message: "Reserva borrada correctamente." });
 		} catch (error) {
 			if (error instanceof NotFoundError) {
@@ -141,40 +141,4 @@ export class AlojamientoController {
 		}
 	};
 
-	modificarReservas = async (req: Request, res: Response) => {
-		const resultAlojamientoId = objectIdStringSchema.safeParse(
-			req.params.id
-		);
-		const resultReservaModificada = reservaSchema.safeParse(req.body);
-
-		zodGuardAllForErrors([resultAlojamientoId, resultReservaModificada]);
-
-		try {
-			const alojamiento = await this.alojamientoService.findById(
-				resultAlojamientoId.data
-			);
-			if (!alojamiento) {
-				throw new NotFoundError(
-					`Alojamiento con id ${resultAlojamientoId.data} no encontrado.`
-				);
-			}
-
-			// TODO: acá hay que sacar los datos y construir correctamente la instancia de Reserva
-			const reservaModificada = new Reserva(
-				...resultReservaModificada.data
-			);
-
-			await this.alojamientoService.modificarReservas(reservaModificada);
-			res.status(200).json({
-				message: "Reserva modificada correctamente."
-			});
-		} catch (error) {
-			if (error instanceof NotFoundError) {
-				return res.status(404).json({ error: error.message });
-			}
-			return res.status(500).json({
-				error: "Error interno del servidor al modificar la reserva."
-			});
-		}
-	};
 }
