@@ -9,12 +9,15 @@ import { Usuario, TipoUsuario } from "../../src/models/entities/Usuario";
 import { Pais } from "../../src/models/entities/Pais";
 import { Ciudad } from "../../src/models/entities/Ciudad";
 import { Direccion } from "../../src/models/entities/Direccion";
+import { Reserva, EstadoReserva } from "../../src/models/entities/Reserva";
+import { RangoFechas } from "../../src/models/entities/RangoFechas";
 
 import { ObjectId } from "mongodb";
+import { register } from "module";
+import { registerAlojamientoRoutes } from "../../src/routes/alojamientoRoutes";
 
 const server = buildTestServer();
 
-server.configureRoutes();
 
 const pais = new Pais("Argentina");
 const ciudad = new Ciudad("Buenos Aires", pais);
@@ -58,6 +61,9 @@ const alojamientoService = new AlojamientoService(alojamientoRepository);
 const alojamientoController = new AlojamientoController(alojamientoService);
 
 server.setController(AlojamientoController, alojamientoController);
+//server.configureRoutes();
+registerAlojamientoRoutes(server.app, server.getController.bind(server));
+
 
 describe("AlojamientoController", () => {
 	beforeEach(() => {});
@@ -110,13 +116,16 @@ describe("AlojamientoController", () => {
 
 	//el put que agrega una reserva a la lista de reservas del alojamiento
 	test("POST /alojamientos/reservas/:id should add a reservation to an alojamiento", async () => {
-		const reserva = {
-			usuario: "Juan",
-			fechaDesde: "2023-10-01",
-			fechaHasta: "2023-10-05",
-			cantidadPersonas: 2,
-			motivo: "Vacaciones"
-		};
+		
+		const reserva = new Reserva(
+			new Usuario("Juan", "juan@gmail.com", TipoUsuario.HUESPED),
+			2,
+			alojamiento,
+			new RangoFechas(new Date("2025-10-01"), new Date("2025-10-05")),
+			EstadoReserva.PENDIENTE,
+			200,
+		);
+		
 		const response = await request(server.app)
 			.post(`/alojamientos/${alojamiento.id}/reservas`)
 			.send(reserva);
@@ -128,7 +137,7 @@ describe("AlojamientoController", () => {
 	test("DELETE /alojamientos/reservas/:id should remove a reservation from an alojamiento", async () => {
 		const reservaId = new ObjectId().toString(); // Simulamos un ID de reserva
 		const response = await request(server.app)
-			.delete(`/alojamientos/reservas/${alojamiento.id}/${reservaId}`);
+			.delete(`/alojamientos/${alojamiento.id}/reservas//${reservaId}`);
 
 		expect(response.status).toBe(200);
 		expect(alojamientoRepository.save).toHaveBeenCalledWith(alojamiento);

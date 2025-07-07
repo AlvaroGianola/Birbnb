@@ -5,7 +5,7 @@ import { readFile } from "fs/promises";
 export async function registerSwaggerRoutes(app) {
 	const swaggerDocument = JSON.parse(
 		(
-			await readFile(new URL("../../../docs/api-docs.json", import.meta.url))
+			await readFile(new URL("../../docs/api-docs.json", import.meta.url))
 		).toString()
 	);
 
