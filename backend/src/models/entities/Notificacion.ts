@@ -17,8 +17,10 @@ export class Notificacion {
 		usuario: Usuario,
 		fechaAlta: Date,
 		leida: boolean,
-		fechaLeida?: Date
+		fechaLeida?: Date,
+		id?: ObjectId
 	) {
+		this.id = id ? id : new ObjectId();
 		this.mensaje = mensaje;
 		this.usuario = usuario;
 		this.fechaAlta = fechaAlta;

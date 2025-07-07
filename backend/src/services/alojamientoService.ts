@@ -16,6 +16,20 @@ export class AlojamientoService {
 		this.alojamientoRepository = alojamientoRepository;
 	}
 
+	async create(alojamiento: Alojamiento) {
+		const { nombre } = alojamiento;
+		if (!nombre || nombre.trim() === "") {
+			throw new Error("El nombre del alojamiento es obligatorio.");
+		}
+
+		const alojamientoGuardado =
+			await this.alojamientoRepository.save(alojamiento);
+		if (!alojamientoGuardado) {
+			throw new Error("Error al guardar el alojamiento.");
+		}
+		return this.toDTO(alojamientoGuardado);
+	}
+
 	async findAll(filter: AlojamientoFilter = {}, pagination: Pagination) {
 		const page = pagination.page;
 		const limit = pagination.limit;
@@ -52,6 +66,16 @@ export class AlojamientoService {
 		};
 	}
 
+	async findByName(nombre: string) {
+		const alojamiento = await this.alojamientoRepository.findByName(nombre);
+		if (!alojamiento) {
+			throw new NotFoundError(
+				`Alojamiento with name ${nombre} not found.`
+			);
+		}
+		return this.toDTO(alojamiento);
+	}
+
 	async findById(id: string) {
 		const alojamiento = await this.alojamientoRepository.findById(id);
 		if (!alojamiento) {
@@ -69,11 +93,7 @@ export class AlojamientoService {
 			throw new NotFoundError(`Alojamiento with id ${id} not found.`);
 		}
 		const disponible = alojamiento.estasDisponibleEn(rangoFechas);
-		// if (!disponible) {
-		// 	throw new NotFoundError(
-		// 		`El alojamiento ${alojamiento.nombre} no está disponible en las fechas seleccionadas.`
-		// 	);
-		// }
+
 		return disponible; // al devolver boolean, no queremos throwear un error, no tendria sentido el boolean sino.
 	}
 	//todo esto esta mal tenes que hacer post o put nose bien que al repo

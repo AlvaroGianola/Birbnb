@@ -6,8 +6,8 @@ import { useNavigate } from "react-router";
 export function NavBar() {
     const navigate = useNavigate()
 
-    function handleInciarSesion() {
-        navigate("/iniciarSesion")
+    function handleIniciarSesion() {
+        navigate("/iniciar-sesion")
     }
 
     return (
@@ -31,7 +31,7 @@ export function NavBar() {
                     <NotificationBell />
                     <Button
                         variant="contained"
-                        onClick={handleInciarSesion}
+                        onClick={handleIniciarSesion}
                         sx={{
                             display: {
                                 xs: "none",

@@ -40,11 +40,6 @@ export class AlojamientoController {
 	constructor(alojamientoService: AlojamientoService) {
 		this.alojamientoService = alojamientoService;
 	}
-	/* Código innecesario. Lo dejo por si acaso.
-	configureRoutes(app: Express) {
-		app.get("/alojamientos", this.findDisponibles.bind(this)); // para GET con filtros por query o body
-		// podés agregar más rutas aquí como POST, DELETE, etc.
-	}*/
 
 	findDisponibles = async (req: Request, res: Response) => {
 		const { page, limit, ...filterParams } = req.query;

@@ -82,7 +82,7 @@ const BusquedaPage = () => {
         >
           ← Anterior
         </button>
-        <span>Página {page} de {totalPaginas}</span>
+        <span>Página {page} de {totalPaginas}</span>  
         <button
           disabled={page >= totalPaginas}
           onClick={() => cambiarPagina(page + 1)}
