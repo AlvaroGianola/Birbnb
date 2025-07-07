@@ -12,8 +12,9 @@ import BusquedaPage from "./components/alojsPreview/ListAlojs";
 import { Login } from "./features/login/Login";
 import { AuthContextProvider} from "./store/AuthContext"
 
-const theme = createTheme({
+const lightTheme = createTheme({
   palette: {
+    mode: 'light',
     primary: {
       main: '#B03A5F',
     }
@@ -23,19 +24,31 @@ const theme = createTheme({
   }
 });
 
+const darkTheme = createTheme({ 
+  palette: { 
+    mode: 'dark'
+  } 
+});
+
 function App() {
   return (
-    <ThemeProvider theme={theme}>
+    <ThemeProvider theme={lightTheme}>
       <AuthContextProvider>
         <BrowserRouter>
         <Routes>
           <Route path="/" element={<Layout />}>
             <Route index element={<HomePage />} />
+
             <Route path="/alojamiento/:id" element={<Alojamiento />} />
             {/* Agregar más rutas que tengan el layout*/}
+
             <Route path="/busqueda" element={<BusquedaPage />} />
           </Route>
-          <Route path="/iniciarSesion" element={<Login/>}/>
+          
+          <Route path="/iniciar-sesion" element={<Login/>}/>
+
+          {/* <Route path="/iniciar-sesion" element={<Login/>}/> */}
+
           <Route path="*" element={<ErrorPage />} />
           {/* Acá se pueden agregar rutas que no tengan el layout predeterminado*/}
         </Routes>

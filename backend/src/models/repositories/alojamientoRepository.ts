@@ -10,6 +10,10 @@ export class AlojamientoRepository {
 		this.model = AlojamientoModel;
 	}
 
+	async findByName(nombre: string): Promise<Alojamiento | null> {
+		return await this.model.findOne({ nombre }).populate("reservas");
+	}
+
 	async findAll(filter: AlojamientoFilter): Promise<Alojamiento[] | null> {
 		const query: any = {}; // a continuacion juntamos queries
 
@@ -17,10 +21,18 @@ export class AlojamientoRepository {
 			query.direccion = filter.direccion;
 		}
 		if (filter.rangoPrecios) {
-			query.precioPorNoche = {
-				$gte: filter.rangoPrecios.min,
-				$lte: filter.rangoPrecios.max
-			};
+			const { min, max } = filter.rangoPrecios;
+			if (min) {
+				query.precioPorNoche = {
+					$gte: filter.rangoPrecios.min
+				};
+			}
+			if (max) {
+				query.precioPorNoche = {
+					...query.precioPorNoche,
+					$lte: filter.rangoPrecios.max
+				};
+			}
 		}
 		if (filter.cantHuespedesMax) {
 			query.cantHuespedesMax = filter.cantHuespedesMax;
@@ -29,23 +41,25 @@ export class AlojamientoRepository {
 			query.caracteristicas = { $all: filter.caracteristicas };
 		}
 
-		return this.model.find(query).populate("reservas");
+		return await this.model.find(query).populate("reservas");
 	}
 
 	async findById(id: string): Promise<Alojamiento | null> {
-		return this.model.findById(id).populate("reservas");
+		return await this.model.findById(id).populate("reservas");
 	}
 
-	async save(alojamiento: Alojamiento) {
-		if (alojamiento.id) {
-			// si ya tiene un id asignado significa que ya existe en la BD, entonces se trata de una actualizacion
-			return this.model.findByIdAndUpdate();
-		} else {
-			const nuevoAlojamiento = new this.model(alojamiento);
-			const alojamientoGuardado = await nuevoAlojamiento.save(); // devuelve una instancia de Alojamiento
-			alojamientoGuardado.reservas = [];
-			return alojamientoGuardado;
-		}
+	async save(alojamiento: Alojamiento): Promise<Alojamiento | null> {
+		const query = alojamiento.id
+			? { _id: alojamiento.id } // usa el id del alojamiento si ya existe
+			: { _id: new this.model()._id }; // crea un nuevo id si no existe
+
+		return await this.model
+			.findByIdAndUpdate(query, alojamiento, {
+				new: false, // devuelve el documento antes de la actualización
+				upsert: true,
+				runValidators: true
+			})
+			.populate("reservas");
 	}
 
 	async deleteById(alojamiento: Alojamiento) {
