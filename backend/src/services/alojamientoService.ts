@@ -57,13 +57,17 @@ export class AlojamientoService {
 		if (!alojamiento) {
 			throw new NotFoundError(`Alojamiento with id ${id} not found.`);
 		}		
-		return this.toDTO(alojamiento);
+		return alojamiento;
 	}
 
 	async buscarDisponibilidad(
-		alojamiento: Alojamiento,
+		id: string,
 		rangoFechas: RangoFechas
 	) {
+		const alojamiento = await this.findById(id);
+		if (!alojamiento) {
+			throw new NotFoundError(`Alojamiento with id ${id} not found.`);
+		}
 		const disponible = alojamiento.estasDisponibleEn(rangoFechas);
 		// if (!disponible) {
 		// 	throw new NotFoundError(
@@ -72,13 +76,21 @@ export class AlojamientoService {
 		// }
 		return disponible; // al devolver boolean, no queremos throwear un error, no tendria sentido el boolean sino.
 	}
+	//todo esto esta mal tenes que hacer post o put nose bien que al repo
 
 	async agregarReservas(nuevaReserva: Reserva) {
 		nuevaReserva.alojamiento.agregarReserva(nuevaReserva);
 	}
 
 	async borrarReservas(unaReserva: Reserva) {
-		unaReserva.alojamiento.borrarReserva(unaReserva.id);
+		const alojamiento = unaReserva.alojamiento.borrarReserva(unaReserva.id);
+		const save = await this.alojamientoRepository.save(alojamiento);
+		if (!save) {
+			throw new NotFoundError(
+				`No se pudo borrar la reserva con id ${unaReserva.id} del alojamiento ${alojamiento.nombre}.`
+			);
+		}
+		return save;
 	}
 
 	async modificarReservas(reservaModificada: Reserva) {
@@ -86,6 +98,13 @@ export class AlojamientoService {
 		const alojamiento: Alojamiento = reservaModificada.alojamiento;
 		alojamiento.borrarReserva(id);
 		alojamiento.agregarReserva(reservaModificada);
+		const save = await this.alojamientoRepository.save(alojamiento);
+		if (!save) {
+			throw new NotFoundError(
+				`No se pudo modificar la reserva con id ${id} del alojamiento ${alojamiento.nombre}.`
+			);
+		}
+		return save;
 	}
 
 	toDTO(alojamiento: Alojamiento) {

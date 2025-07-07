@@ -35,7 +35,8 @@ describe("Alojamiento class", () => {
 			"14:00",
 			"12:00",
 			direccion,
-			4
+			4,
+			[]
 		);
 	});
 

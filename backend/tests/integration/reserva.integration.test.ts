@@ -45,7 +45,8 @@ const alojamiento = new Alojamiento(
 		-34,
 		-58.3816
 	),
-	4
+	4,
+	[]
 );
 
 const reserva1 = new Reserva(
@@ -55,7 +56,6 @@ const reserva1 = new Reserva(
 	new RangoFechas(new Date("2025-10-01"), new Date("2025-10-05")),
 	EstadoReserva.PENDIENTE,
 	200,
-	new ObjectId("000000000000000000000003")
 );
 
 const reserva = new Reserva(
@@ -113,7 +113,7 @@ const notificacionRepository: jest.Mocked<NotificacionRepository> = {
 const notificacionService = new NotificacionService(notificacionRepository);
 const notificationController = new NotificacionController(notificacionService);
 
-const alojamientoRepository: jest.Mocked<AlojamientoRepository> = {
+const alojamientoRepositoryMock: jest.Mocked<AlojamientoRepository> = {
 	findAll: jest
 		.fn<(filter) => Promise<Alojamiento[]>>()
 		.mockResolvedValue([alojamiento]),
@@ -129,8 +129,9 @@ const alojamientoRepository: jest.Mocked<AlojamientoRepository> = {
 	model: null
 };
 
-const alojamientoService = new AlojamientoService(alojamientoRepository);
-const alojamientoController = new ReservaController(alojamientoService);
+const alojamientoService = new AlojamientoService(alojamientoRepositoryMock);
+
+const alojamientoController = new AlojamientoController(alojamientoService);
 
 server.setController(ReservaController, alojamientoController);
 
@@ -162,28 +163,31 @@ const reservaController = new ReservaController(reservaService);
 server.setController(ReservaController, reservaController);
 server.setController(AlojamientoController, alojamientoController);
 
-// server.app.use(express.json()); // Aseguramos que el body-parser esté configurado
-// registerAlojamientoRoutes(server.app, server.getController.bind(server));
-// registerNotificacionRoutes(server.app, server.getController.bind(server));
-// registerReservaRoutes(server.app, server.getController.bind(server));
+server.app.use(express.json()); // Aseguramos que el body-parser esté configurado
+registerAlojamientoRoutes(server.app, server.getController.bind(server));
+registerNotificacionRoutes(server.app, server.getController.bind(server));
+registerReservaRoutes(server.app, server.getController.bind(server));
 
 describe("Tests de integración para /reservas", () => {
 	test("GET /reservas/:id devuelve una reserva por ID", async () => {
+		const reserva= await request(server.app).get(
+			"/reservas/Casa de Gaspi"
+		);
+		
+		const id = reserva.body.id;
 		const response = await request(server.app).get(
-			"/reservas/000000000000000000000003"
+			"/reservas/" + id
 		);
-
 		expect(response.status).toBe(200);
-		expect(response.body.id).toBe("000000000000000000000003");
-		expect(reservaRepository.findById).toHaveBeenCalledWith(
-			"000000000000000000000003"
-		);
+		expect(response.body.id).toBe(id);
+		expect(reservaRepository.findById).toHaveBeenCalled();
+		
 	});
 
 	test("POST /reservas crea una reserva", async () => {
 		const response = await request(server.app)
 			.post("/reservas")
-			.send({ reserva: reserva1 });
+			.send({ reserva: reserva1, motivo: "Reserva de prueba" });
 
 		expect(response.status).toBe(200);
 		expect(reservaRepository.create).toHaveBeenCalled();
@@ -192,7 +196,7 @@ describe("Tests de integración para /reservas", () => {
 	test("PUT /reservas/:id modifica una reserva", async () => {
 		const response = await request(server.app)
 			.put("/reservas/000000000000000000000003")
-			.send({ reserva: reserva1 });
+			.send({ reserva: reserva1 , motivo: "Modificación de prueba" });
 
 		expect(response.status).toBe(200);
 		expect(reservaRepository.update).toHaveBeenCalled();

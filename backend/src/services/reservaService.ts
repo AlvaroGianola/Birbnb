@@ -31,7 +31,7 @@ export class ReservaService {
 		//se fija si esta disponible en un rango de fechas y si no lo esta, se le avisa al usuario
 
 		await this.alojamientoService.buscarDisponibilidad(
-			reserva.alojamiento,
+			reserva.alojamiento.id,
 			reserva.rangoFechas
 		);
 		const nuevaReserva = await this.reservaRepository.create(reserva);

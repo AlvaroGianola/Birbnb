@@ -29,9 +29,8 @@ export class ReservaController {
 			res.status(200).json(reserva);
 		} catch (error) {
 			//ver mejor el manejo de errores
-			res.status(500).json({
-				errorMsg: "Error al encontrar la reserva",
-				error: error
+			res.status(error.status || 500).json({
+				error: error || "Error interno del servidor al buscar la reserva",
 			});
 		}
 	}
@@ -49,7 +48,7 @@ export class ReservaController {
 			res.status(201).json(reservaCreada);
 		} catch (error) {
 			//ver mejor el manejo de errores
-			res.status(500).json({
+			res.status(error.status || 500).json({
 				errorMsg: "Error al crear la reserva",
 				error: error
 			});

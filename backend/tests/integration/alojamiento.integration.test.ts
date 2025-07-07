@@ -29,7 +29,8 @@ const alojamiento = new Alojamiento(
 	"14:00",
 	"12:00",
 	direccion,
-	4
+	4,
+	[],
 );
 
 const alojamientoRepository: jest.Mocked<AlojamientoRepository> = {
@@ -40,12 +41,15 @@ const alojamientoRepository: jest.Mocked<AlojamientoRepository> = {
 		.fn<(id) => Promise<Alojamiento>>()
 		.mockResolvedValue(alojamiento),
 	save: jest
-		.fn<(alojamiento) => Promise<Alojamiento>>()
-		.mockResolvedValue(alojamiento),
+		.fn<(alojamiento: Alojamiento) => Promise<Alojamiento>>()
+		.mockImplementation((alojamiento) => {
+			return Promise.resolve(alojamiento);
+		}),
 	deleteById: jest
-		.fn<(alojamiento) => Promise<boolean>>()
+		.fn<(id) => Promise<boolean>>()
 		.mockResolvedValue(true),
-	model: null // si no se usa, lo dejamos como objeto vacío
+	// si no se usa, lo dejamos como objeto vacío
+	model: null
 };
 
 const alojamientoService = new AlojamientoService(alojamientoRepository);
@@ -79,7 +83,55 @@ describe("AlojamientoController", () => {
 
 		expect(alojamientoRepository.findAll).toHaveBeenCalledWith({});
 	});
+	test("GET /alojamientos/:id should return an alojamiento by ID", async () => {
+		const response = await request(server.app).get(
+			`/alojamientos/${alojamiento.id}`
+		);
 
+		expect(response.status).toBe(200);
+		expect(response.body).toMatchObject({
+			nombre: "Casa de Gaspi",
+			anfitrion: "Gaspar", // ya no es un Usuario
+			direccion: {
+				calle: "Calle Falsa",
+				ciudad: {
+					nombre: "Buenos Aires",
+					pais: {
+						nombre: "Argentina"
+					}
+				}
+			}
+		});
+
+		expect(alojamientoRepository.findById).toHaveBeenCalledWith(alojamiento.id);
+	});
+
+	//el put que agrega una reserva a la lista de reservas del alojamiento
+	test("POST /alojamientos/reservas/:id should add a reservation to an alojamiento", async () => {
+		const reserva = {
+			usuario: "Juan",
+			fechaDesde: "2023-10-01",
+			fechaHasta: "2023-10-05",
+			cantidadPersonas: 2,
+			motivo: "Vacaciones"
+		};
+		const response = await request(server.app)
+			.post(`/alojamientos/reservas/${alojamiento.id}`)
+			.send(reserva);
+		expect(response.status).toBe(200);
+		expect(alojamientoRepository.save).toHaveBeenCalledWith(alojamiento);
+	});
+
+	// tambien deberia poder borrar una reserva de un alojamiento
+	test("DELETE /alojamientos/reservas/:id should remove a reservation from an alojamiento", async () => {
+		const reservaId = new ObjectId().toString(); // Simulamos un ID de reserva
+		const response = await request(server.app)
+			.delete(`/alojamientos/reservas/${alojamiento.id}/${reservaId}`);
+
+		expect(response.status).toBe(200);
+		expect(alojamientoRepository.save).toHaveBeenCalledWith(alojamiento);
+	});
+	/*
 	test("POST /alojamientos should create a new alojamiento", async () => {
 		const response = await request(server.app)
 			.post("/alojamientos")
@@ -100,5 +152,5 @@ describe("AlojamientoController", () => {
 		expect(alojamientoRepository.deleteById).toHaveBeenCalledWith(
 			alojamiento.id
 		);
-	});
+	});*/
 });

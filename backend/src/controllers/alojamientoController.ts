@@ -85,7 +85,64 @@ export class AlojamientoController {
 			return res.status(400).json(resultId.error.issues);
 		}
 		const alojamiento = await this.alojamientoService.findById(resultId.data)
+		const alojamientoDTO = this.alojamientoService.toDTO(alojamiento);
 
-		return res.json(alojamiento);
+		return res.json(alojamientoDTO);
 	};
+
+	agregarReserva = async (req: Request, res: Response) => {
+		const alojamientoId = req.params.id;
+		const reserva = req.body;
+
+		try {
+			const alojamiento = await this.alojamientoService.findById(alojamientoId);
+			if (!alojamiento) {
+				throw new NotFoundError(`Alojamiento con id ${alojamientoId} no encontrado.`);
+			}
+			await this.alojamientoService.agregarReservas(reserva);
+			res.status(200).json({ message: "Reserva agregada correctamente." });
+		} catch (error) {
+			if (error instanceof NotFoundError) {
+				return res.status(404).json({ error: error.message });
+			}
+			return res.status(500).json({ error: "Error interno del servidor al agregar la reserva." });
+		}
+	};
+
+	borrarReserva = async (req: Request, res: Response) => {
+		const alojamientoId = req.params.id;
+		const reservaId = req.body.reservaId;
+
+		try {
+			const alojamiento = await this.alojamientoService.findById(alojamientoId);
+			if (!alojamiento) {
+				throw new NotFoundError(`Alojamiento con id ${alojamientoId} no encontrado.`);
+			}
+			await this.alojamientoService.borrarReservas(reservaId);
+			res.status(200).json({ message: "Reserva borrada correctamente." });
+		} catch (error) {
+			if (error instanceof NotFoundError) {
+				return res.status(404).json({ error: error.message });
+			}
+			return res.status(500).json({ error: "Error interno del servidor al borrar la reserva." });
+		}
+	}
+	modificarReservas = async (req: Request, res: Response) => {
+		const alojamientoId = req.params.id;
+		const reservaModificada = req.body;
+
+		try {
+			const alojamiento = await this.alojamientoService.findById(alojamientoId);
+			if (!alojamiento) {
+				throw new NotFoundError(`Alojamiento con id ${alojamientoId} no encontrado.`);
+			}
+			await this.alojamientoService.modificarReservas(reservaModificada);
+			res.status(200).json({ message: "Reserva modificada correctamente." });
+		} catch (error) {
+			if (error instanceof NotFoundError) {
+				return res.status(404).json({ error: error.message });
+			}
+			return res.status(500).json({ error: "Error interno del servidor al modificar la reserva." });
+		}
+	}
 }

@@ -31,7 +31,8 @@ describe("Reserva class", () => {
 		"14:00",
 		"12:00",
 		direc1,
-		4
+		4,
+		[]
 	);
 
 	test("should create a Reserva instance with correct properties", () => {

@@ -27,7 +27,6 @@ const usuarioJuan = new Usuario(
 	"Juan",
 	"juan@gmail.com",
 	TipoUsuario.HUESPED,
-	new ObjectId("000000000000000000000002")
 );
 
 const alojamiento = new Alojamiento(
@@ -45,7 +44,8 @@ const alojamiento = new Alojamiento(
 		-34,
 		-58.3816
 	),
-	4
+	4,
+	[]
 );
 
 const rangoFechas1 = new RangoFechas(
@@ -60,7 +60,6 @@ const reserva = new Reserva(
 	rangoFechas1,
 	EstadoReserva.CONFIRMADA,
 	200,
-	new ObjectId()
 );
 
 const notificacionDeJuan = FactoryNotificacion.crearSegunReserva(reserva, "");
