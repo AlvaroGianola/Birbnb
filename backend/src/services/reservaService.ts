@@ -27,9 +27,10 @@ export class ReservaService {
 		return reserva;
 	}
 
-	async crearSegunDisponibilidad(reserva: Reserva, motivo) {
+	async crearSegunDisponibilidad(reservaDTO: any) {
 		//se fija si esta disponible en un rango de fechas y si no lo esta, se le avisa al usuario
-
+		const 
+		const reserva = new Reserva()
 		await this.alojamientoService.buscarDisponibilidad(
 			reserva.alojamiento.id,
 			reserva.rangoFechas

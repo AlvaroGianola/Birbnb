@@ -25,6 +25,14 @@ export class UsuarioService {
         return usuarios.map((u) => this.toDTO(u))
     }
 
+    async crearUsuario(body) {
+        const usuario = new Usuario(body.nombre, body.email, body.tipo)
+
+        const nuevoUsuario  = await this.usuarioRepository.save(usuario)
+
+        return this.toDTO(nuevoUsuario)
+    }
+
     async findById(id: any): Promise<Usuario> {
         const usuario: Usuario = await this.usuarioRepository.findById(id);
 

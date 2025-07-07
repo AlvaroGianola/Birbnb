@@ -42,10 +42,7 @@ export class ReservaController {
 			const reserva = req.body;
 			const motivo = req.body.motivo;
 			const reservaCreada =
-				await this.reservaService.crearSegunDisponibilidad(
-					reserva,
-					motivo
-				);
+				await this.reservaService.crearSegunDisponibilidad(req.body);
 			res.status(201).json(reservaCreada);
 		} catch (error) {
 			//ver mejor el manejo de errores

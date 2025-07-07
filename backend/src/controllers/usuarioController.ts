@@ -23,4 +23,9 @@ export class UsuarioController {
         res.json(usuarios)
     }
 
+    async crearUsuario(req, res) {
+        const usuario = await this.usuarioService.crearUsuario(req.body)
+        res.json(usuario)
+    }
+
 }
