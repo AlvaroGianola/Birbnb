@@ -24,8 +24,18 @@ export function registerAlojamientoRoutes(app: Application, getController) {
 			next(error);
 		}
 	});
+	app.get("/alojamientos/:id/reservas", async (req, res, next) => {
+		try {
+			await getController(AlojamientoController).findReservas(
+				req,
+				res
+			);
+		} catch (error) {
+			next(error);
+		}
+	});
 
-	app.post("/alojamientos/reservas/:id", async (req, res, next) => {
+	app.post("/alojamientos/:id/reservas", async (req, res, next) => {
 		try {
 			await getController(AlojamientoController).agregarReserva(
 				req,
@@ -35,8 +45,18 @@ export function registerAlojamientoRoutes(app: Application, getController) {
 			next(error);
 		}
 	});
+	app.get("/alojamientos/:id/reservas/:reservaId", async (req, res, next) => {
+		try {
+			await getController(AlojamientoController).findReserva(
+				req,
+				res
+			);
+		} catch (error) {
+			next(error);
+		}
+	});
 
-	app.delete("/alojamientos/reservas/:id", async (req, res, next) => {
+	app.delete("/alojamientos/:id/reservas/:reservaId", async (req, res, next) => {
 		try {
 			await getController(AlojamientoController).eliminarReserva(
 				req,

@@ -87,7 +87,9 @@ export class AlojamientoController {
 
 	agregarReserva = async (req: Request, res: Response) => {
 		const alojamientoId = req.params.id;
-		const reserva = req.body;
+		const { reserva } = req.body;
+		//TODO validar con zod el body de la reserva
+		
 
 		try {
 			const alojamiento = await this.alojamientoService.findById(alojamientoId);
@@ -122,6 +124,7 @@ export class AlojamientoController {
 			return res.status(500).json({ error: "Error interno del servidor al borrar la reserva." });
 		}
 	}
+
 	modificarReservas = async (req: Request, res: Response) => {
 		const alojamientoId = req.params.id;
 		const reservaModificada = req.body;

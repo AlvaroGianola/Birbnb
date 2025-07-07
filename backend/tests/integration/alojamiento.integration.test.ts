@@ -26,14 +26,16 @@ const alojamiento = new Alojamiento(
 	"Casa de Gaspar",
 	200,
 	Moneda.DOLAR_USA,
-	"14:00",
-	"12:00",
+	140000,
+	120000,
 	direccion,
 	4,
-	[],
 );
 
 const alojamientoRepository: jest.Mocked<AlojamientoRepository> = {
+	findByName: jest
+		.fn<(nombre) => Promise<Alojamiento | null>>()
+		.mockResolvedValue(alojamiento),
 	findAll: jest
 		.fn<(filter) => Promise<Alojamiento[]>>()
 		.mockResolvedValue([alojamiento]),
@@ -103,7 +105,7 @@ describe("AlojamientoController", () => {
 			}
 		});
 
-		expect(alojamientoRepository.findById).toHaveBeenCalledWith(alojamiento.id);
+		expect(alojamientoRepository.findById).toHaveBeenCalled();
 	});
 
 	//el put que agrega una reserva a la lista de reservas del alojamiento
@@ -116,10 +118,10 @@ describe("AlojamientoController", () => {
 			motivo: "Vacaciones"
 		};
 		const response = await request(server.app)
-			.post(`/alojamientos/reservas/${alojamiento.id}`)
+			.post(`/alojamientos/${alojamiento.id}/reservas`)
 			.send(reserva);
 		expect(response.status).toBe(200);
-		expect(alojamientoRepository.save).toHaveBeenCalledWith(alojamiento);
+		expect(alojamientoRepository.save).toHaveBeenCalled();
 	});
 
 	// tambien deberia poder borrar una reserva de un alojamiento

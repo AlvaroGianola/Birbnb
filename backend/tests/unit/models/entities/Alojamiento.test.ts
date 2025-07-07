@@ -32,11 +32,10 @@ describe("Alojamiento class", () => {
 			"Casa de Gaspar",
 			200,
 			Moneda.DOLAR_USA,
-			"14:00",
-			"12:00",
+			100000,
+			120000,
 			direccion,
 			4,
-			[]
 		);
 	});
 

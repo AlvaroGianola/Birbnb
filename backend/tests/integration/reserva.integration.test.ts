@@ -36,8 +36,8 @@ const alojamiento = new Alojamiento(
 	"Casa de Gaspar",
 	200,
 	Moneda.DOLAR_USA,
-	"14:00",
-	"12:00",
+	140000,
+	200000,
 	new Direccion(
 		"Calle Falsa",
 		123,
@@ -46,7 +46,6 @@ const alojamiento = new Alojamiento(
 		-58.3816
 	),
 	4,
-	[]
 );
 
 const reserva1 = new Reserva(
@@ -114,6 +113,9 @@ const notificacionService = new NotificacionService(notificacionRepository);
 const notificationController = new NotificacionController(notificacionService);
 
 const alojamientoRepositoryMock: jest.Mocked<AlojamientoRepository> = {
+	findByName: jest
+		.fn<(nombre) => Promise<Alojamiento | null>>()
+		.mockResolvedValue(alojamiento),
 	findAll: jest
 		.fn<(filter) => Promise<Alojamiento[]>>()
 		.mockResolvedValue([alojamiento]),

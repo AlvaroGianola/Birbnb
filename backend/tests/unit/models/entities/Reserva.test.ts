@@ -28,11 +28,10 @@ describe("Reserva class", () => {
 		"Casa de Gaspar",
 		200,
 		Moneda.DOLAR_USA,
-		"14:00",
-		"12:00",
+		100000,
+		120000,
 		direc1,
 		4,
-		[]
 	);
 
 	test("should create a Reserva instance with correct properties", () => {
