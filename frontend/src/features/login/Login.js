@@ -40,7 +40,6 @@ export function Login() {
                     onChange={(e) => cambiarNombreUsuario(e.target.value)}
                     label="Nombre de usuario"
                     fullWidth
-
                 />
                 <Button
                     variant="contained"
@@ -48,7 +47,5 @@ export function Login() {
                 >Inciar Sesión</Button>
             </Paper>
         </Box>
-
-
     )
 }
