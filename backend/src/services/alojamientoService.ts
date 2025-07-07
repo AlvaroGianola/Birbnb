@@ -80,14 +80,11 @@ export class AlojamientoService {
 		const alojamiento = await this.alojamientoRepository.findById(id);
 		if (!alojamiento) {
 			throw new NotFoundError(`Alojamiento with id ${id} not found.`);
-		}		
+		}
 		return alojamiento;
 	}
 
-	async buscarDisponibilidad(
-		id: string,
-		rangoFechas: RangoFechas
-	) {
+	async buscarDisponibilidad(id: string, rangoFechas: RangoFechas) {
 		const alojamiento = await this.findById(id);
 		if (!alojamiento) {
 			throw new NotFoundError(`Alojamiento with id ${id} not found.`);

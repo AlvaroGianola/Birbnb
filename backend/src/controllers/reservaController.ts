@@ -30,7 +30,8 @@ export class ReservaController {
 		} catch (error) {
 			//ver mejor el manejo de errores
 			res.status(error.status || 500).json({
-				error: error || "Error interno del servidor al buscar la reserva",
+				error:
+					error || "Error interno del servidor al buscar la reserva"
 			});
 		}
 	}
