@@ -2,13 +2,11 @@ import { AppBar, Button, Toolbar, Typography, IconButton, Tooltip } from "@mui/m
 import { NotificationBell } from "../notification/NotificationBell";
 import { AccountCircle } from '@mui/icons-material';
 import { useNavigate } from "react-router";
+import { useKeycloak } from "../../store/KeycloakProvider";
 
 export function NavBar() {
     const navigate = useNavigate()
-
-    function handleInciarSesion() {
-        navigate("/iniciarSesion")
-    }
+    const { handleLogin, handleLogout, estaAutenticado } = useKeycloak()
 
     return (
         <>
@@ -29,16 +27,25 @@ export function NavBar() {
                     >Birbnb</Button>
                     <Typography sx={{ flexGrow: 1 }}></Typography>
                     <NotificationBell />
-                    <Button
-                        variant="contained"
-                        onClick={handleInciarSesion}
+                    {estaAutenticado() ? (<Button
+                        variant="outlined"
+                        onClick={handleLogout}
                         sx={{
                             display: {
                                 xs: "none",
                                 md: "block"
                             }
                         }}
-                    >iniciar sesión</Button>
+                    >Cerrar sesión</Button>) : (<Button
+                        variant="contained"
+                        onClick={handleLogin}
+                        sx={{
+                            display: {
+                                xs: "none",
+                                md: "block"
+                            }
+                        }}
+                    >iniciar sesión</Button>)}
                     <Tooltip title="Iniciar sesión">
                         <IconButton
                             color="primary"
