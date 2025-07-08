@@ -7,7 +7,8 @@ import { EstadoReserva, Reserva } from "../models/entities/Reserva.js";
 import { ReservaYaConfirmadaError } from "../errors/ReservaYaConfirmadaError.js";
 import { ReservaNoEncontradaError } from "../errors/ReservaNoEncontradaError.js";
 import { UsuarioService } from "./usuarioService.js";
-import { RangoFechas } from "src/models/entities/RangoFechas.js";
+import { RangoFechas } from "../models/entities/RangoFechas.js";
+import { NotFoundError } from "../errors/PrimitiveErrors.js";
 
 export class ReservaService {
 	reservaRepository: ReservaRepository;
@@ -33,7 +34,6 @@ export class ReservaService {
 	}
 
 	async crearSegunDisponibilidad(reservaDTO: any) {
-		//se fija si esta disponible en un rango de fechas y si no lo esta, se le avisa al usuario
 		const huesped = await this.usuarioService.findById(reservaDTO.idHuesped)
 		const alojamiento = await this.alojamientoService.findById(reservaDTO.idAlojamiento)
 
@@ -45,14 +45,16 @@ export class ReservaService {
 			reservaDTO.cantHuespedes,
 			alojamiento,
 			new RangoFechas(fechaInicio, fechaFin),
-			EstadoReserva.PENDIENTE,
-			reservaDTO.precioPorNoche
+			EstadoReserva.PENDIENTE
 		)
+		const nuevaReserva = await this.reservaRepository.create(reserva);
+
+		//se fija si esta disponible en un rango de fechas y si no lo esta, se le avisa al usuario
 		await this.alojamientoService.buscarDisponibilidad(
 			alojamiento.id,
-			reserva.rangoFechas
+			nuevaReserva.rangoFechas
 		);
-		const nuevaReserva = await this.reservaRepository.create(reserva);
+		
 		await this.alojamientoService.agregarReservas(nuevaReserva);
 		await this.notificacionService.crear(nuevaReserva, reservaDTO.motivo);
 
