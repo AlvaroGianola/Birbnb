@@ -1,24 +1,38 @@
 import axios from "axios"
 
-const API_BASE_URL = process.env.REACT_APP_API_BASE_URL
+const apiClient = axios.create({baseURL: process.env.REACT_APP_API_BASE_URL})
+
+export const setupAxiosInterceptors = (keycloak) => {
+  apiClient.interceptors.request.use(
+    (config) => {
+      if (keycloak && keycloak.authenticated) {
+        config.headers.Authorization = `Bearer ${keycloak.token}`;
+      }
+      return config;
+    },
+    (error) => {
+      return Promise.reject(error);
+    }
+  );
+};
 
 export async function getAlojamientos(params) {
     
-    const response = await axios.get(`${API_BASE_URL}/alojamientos?${params.toString()}`)
+    const response = await apiClient.get(`/alojamientos?${params.toString()}`)
 
     return response.data
 }
 
 export async function getNotificacionesLeidas(idUsuario, leidas) {
 
-    const response = await axios.get(`${API_BASE_URL}/usuarios/${idUsuario}/notificaciones?leida=${leidas}`)
+    const response = await apiClient.get(`/usuarios/${idUsuario}/notificaciones?leida=${leidas}`)
 
     return response.data
 }
 
 
 export async function getAlojamientoPorId(id) {
-    const response = await axios.get(`${API_BASE_URL}/alojamientos/${id}`)
+    const response = await apiClient.get(`/alojamientos/${id}`)
 
     return response.data
 }

@@ -1,5 +1,6 @@
 import { useContext, useState, useEffect, createContext } from "react"
 import Keycloak from 'keycloak-js';
+import { setupAxiosInterceptors } from "../api/api";
 
 const keycloakOptions = {
     url: "http://localhost:8080",
@@ -25,6 +26,8 @@ export function KeycloakProvider({ children }) {
                 if (keycloakInstance.authenticated) {
                     console.log(keycloakInstance)
                 }
+                
+                setupAxiosInterceptors(keycloakInstance)
             } catch (error) {
                 console.log(`Error ${error}`)
             }
