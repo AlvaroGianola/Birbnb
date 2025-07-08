@@ -76,8 +76,31 @@ const notificacionLeidaDeJuan = FactoryNotificacion.crearSegunReserva(
 );
 notificacionLeidaDeJuan.leida = true;
 
+const usuarioRepositoryMock: jest.Mocked<UsuarioRepository> = {
+	findById: jest
+		.fn<(id) => Promise<Usuario>>()
+		.mockResolvedValue(huespedJuan),
+	findByName: jest
+		.fn<(username) => Promise<Usuario | null>>()
+		.mockResolvedValue(huespedJuan),
+	save: jest
+		.fn<(usuario) => Promise<Usuario>>()
+		.mockResolvedValue(huespedJuan),
+	borrar: jest
+		.fn<(usuario) => Promise<Usuario>>()
+		.mockResolvedValue(huespedJuan),
+	update: jest
+		.fn<(usuario) => Promise<Usuario>>()
+		.mockResolvedValue(huespedJuan),
+	
+	findAll: jest
+		.fn<() => Promise<Usuario[]>>()
+		.mockResolvedValue([]),
+	model: null
+};
+
 const usuarioService = new UsuarioService(
-	new UsuarioRepository()
+	usuarioRepositoryMock
 );
 
 const notificacionRepository: jest.Mocked<NotificacionRepository> = {
