@@ -15,16 +15,16 @@ export function NotificationPopover({ open, handleClose, anchorEl, notificacione
 
             <List>
                 <ListSubheader>Notificaciones</ListSubheader>
-                
-                <Divider/>
-                { notificaciones ? notificaciones.map((noti) => {
-                    if(!notificaciones.length) return <p>¡Estás al día!</p>
-                    
+
+                <Divider />
+                {notificaciones ? notificaciones.map((noti, index) => {
+                    if (!notificaciones.length) return <p>¡Estás al día!</p>
+
                     return (
-                        <ListItemButton>{noti.mensaje}</ListItemButton>
+                        <ListItemButton key={index}>{noti.mensaje}</ListItemButton>
                     )
-                }): <p>Cargando...</p>}
-                <Divider/>
+                }) : <p>Cargando...</p>}
+                <Divider />
                 <ListItemButton>
                     <ListItemText>Marcar como leídas</ListItemText>
                 </ListItemButton>
