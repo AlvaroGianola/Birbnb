@@ -7,7 +7,7 @@ import { EstadoReserva, Reserva } from "../models/entities/Reserva.js";
 import { ReservaYaConfirmadaError } from "../errors/ReservaYaConfirmadaError.js";
 import { ReservaNoEncontradaError } from "../errors/ReservaNoEncontradaError.js";
 import { UsuarioService } from "./usuarioService.js";
-import { RangoFechas } from "src/models/entities/RangoFechas.js";
+import { RangoFechas } from "../../src/models/entities/RangoFechas.js";
 
 export class ReservaService {
 	reservaRepository: ReservaRepository;

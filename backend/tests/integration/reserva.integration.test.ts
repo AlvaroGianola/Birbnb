@@ -16,6 +16,8 @@ import {
 	Notificacion
 } from "../../src/models/entities/Notificacion";
 import { NotificacionService } from "../../src/services/notificacionService";
+import { UsuarioService } from "../../src/services/usuarioService";
+import { UsuarioRepository } from "../../src/models/repositories/usuarioRepository";
 import { NotificacionRepository } from "../../src/models/repositories/notificacionRepository";
 import { NotificacionController } from "../../src/controllers/notificacionController";
 import { ObjectId } from "mongodb";
@@ -77,6 +79,10 @@ const notificacionLeidaDeJuan = FactoryNotificacion.crearSegunReserva(
 	""
 );
 notificacionLeidaDeJuan.leida = true;
+
+const usuarioService= new UsuarioService(
+	new UsuarioRepository()
+);
 
 const notificacionRepository: jest.Mocked<NotificacionRepository> = {
 	findById: jest
@@ -158,7 +164,8 @@ const reservaRepository: jest.Mocked<ReservaRepository> = {
 const reservaService = new ReservaService(
 	reservaRepository,
 	alojamientoService,
-	notificacionService
+	notificacionService,
+	usuarioService
 );
 const reservaController = new ReservaController(reservaService);
 
