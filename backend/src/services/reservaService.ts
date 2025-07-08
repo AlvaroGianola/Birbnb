@@ -3,23 +3,28 @@ import { ReservaRepository } from "../models/repositories/reservaRepository.js";
 import { AlojamientoService } from "./alojamientoService.js";
 import { NotificacionService } from "./notificacionService.js";
 
-import { Reserva } from "../models/entities/Reserva.js";
+import { EstadoReserva, Reserva } from "../models/entities/Reserva.js";
 import { ReservaYaConfirmadaError } from "../errors/ReservaYaConfirmadaError.js";
 import { ReservaNoEncontradaError } from "../errors/ReservaNoEncontradaError.js";
+import { UsuarioService } from "./usuarioService.js";
+import { RangoFechas } from "src/models/entities/RangoFechas.js";
 
 export class ReservaService {
 	reservaRepository: ReservaRepository;
 	alojamientoService: AlojamientoService;
 	notificacionService: NotificacionService;
+	usuarioService: UsuarioService;
 
 	constructor(
 		reservaRepository: ReservaRepository,
 		alojamientoService: AlojamientoService,
-		notificacionService: NotificacionService
+		notificacionService: NotificacionService,
+		usuarioService: UsuarioService
 	) {
 		this.reservaRepository = reservaRepository;
 		this.alojamientoService = alojamientoService;
 		this.notificacionService = notificacionService;
+		this.usuarioService = usuarioService
 	}
 
 	async findById(id) {
@@ -29,15 +34,28 @@ export class ReservaService {
 
 	async crearSegunDisponibilidad(reservaDTO: any) {
 		//se fija si esta disponible en un rango de fechas y si no lo esta, se le avisa al usuario
-		const 
-		const reserva = new Reserva()
+		const huesped = await this.usuarioService.findById(reservaDTO.idHuesped)
+		const alojamiento = await this.alojamientoService.findById(reservaDTO.idAlojamiento)
+
+		const fechaInicio = new Date(reservaDTO.rangoFechas.fechaInicio)
+		const fechaFin = new Date(reservaDTO.rangoFechas.fechaFin)
+
+		const reserva = new Reserva(
+			huesped,
+			reservaDTO.cantHuespedes,
+			alojamiento,
+			new RangoFechas(fechaInicio, fechaFin),
+			EstadoReserva.PENDIENTE,
+			reservaDTO.precioPorNoche
+		)
 		await this.alojamientoService.buscarDisponibilidad(
-			reserva.alojamiento.id,
+			alojamiento.id,
 			reserva.rangoFechas
 		);
 		const nuevaReserva = await this.reservaRepository.create(reserva);
-		await this.alojamientoService.agregarReservas(reserva);
-		await this.notificacionService.crear(reserva, motivo);
+		await this.alojamientoService.agregarReservas(nuevaReserva);
+		await this.notificacionService.crear(nuevaReserva, reservaDTO.motivo);
+
 		return this.toDTO(nuevaReserva);
 	}
 

@@ -39,8 +39,6 @@ export class ReservaController {
 	async crearSegunDisponibilidad(req, res) {
 		//se fija si esta disponible en un rango de fechas y si no lo esta, se le avisa al usuario
 		try {
-			const reserva = req.body;
-			const motivo = req.body.motivo;
 			const reservaCreada =
 				await this.reservaService.crearSegunDisponibilidad(req.body);
 			res.status(201).json(reservaCreada);
