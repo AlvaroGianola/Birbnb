@@ -122,8 +122,7 @@ describe("AlojamientoController", () => {
 			2,
 			alojamiento,
 			new RangoFechas(new Date("2025-10-01"), new Date("2025-10-05")),
-			EstadoReserva.PENDIENTE,
-			200,
+			EstadoReserva.PENDIENTE
 		);
 		
 		const response = await request(server.app)

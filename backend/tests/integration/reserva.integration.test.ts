@@ -55,8 +55,7 @@ const reserva1 = new Reserva(
 	2,
 	alojamiento,
 	new RangoFechas(new Date("2025-10-01"), new Date("2025-10-05")),
-	EstadoReserva.PENDIENTE,
-	200,
+	EstadoReserva.PENDIENTE
 );
 
 const reserva = new Reserva(
@@ -64,8 +63,7 @@ const reserva = new Reserva(
 	2,
 	alojamiento,
 	new RangoFechas(new Date("2025-10-01"), new Date("2025-10-05")),
-	EstadoReserva.PENDIENTE,
-	200
+	EstadoReserva.PENDIENTE
 );
 
 const notificacionDeJuan = FactoryNotificacion.crearSegunReserva(

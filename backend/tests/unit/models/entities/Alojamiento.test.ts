@@ -91,8 +91,7 @@ describe("Alojamiento class", () => {
 			2,
 			alojamiento,
 			rangoFechas,
-			EstadoReserva.PENDIENTE,
-			200
+			EstadoReserva.PENDIENTE
 		);
 
 		alojamiento.agregarReserva(reserva);
@@ -114,16 +113,14 @@ describe("Alojamiento class", () => {
 			2,
 			alojamiento,
 			rangoFechas,
-			EstadoReserva.CONFIRMADA,
-			200
+			EstadoReserva.CONFIRMADA
 		);
 		const reserva2 = new Reserva(
 			huesped,
 			2,
 			alojamiento,
 			rangoFechas,
-			EstadoReserva.PENDIENTE,
-			200
+			EstadoReserva.PENDIENTE
 		);
 
 		alojamiento.agregarReserva(reserva1);
@@ -153,8 +150,7 @@ describe("Alojamiento class", () => {
 			2,
 			alojamiento,
 			rangoFechas2,
-			EstadoReserva.CONFIRMADA,
-			200
+			EstadoReserva.CONFIRMADA
 		);
 
 		alojamiento.agregarReserva(reserva);

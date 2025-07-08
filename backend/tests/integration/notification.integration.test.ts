@@ -57,8 +57,7 @@ const reserva = new Reserva(
 	2,
 	alojamiento,
 	rangoFechas1,
-	EstadoReserva.CONFIRMADA,
-	200,
+	EstadoReserva.CONFIRMADA
 );
 
 const notificacionDeJuan = FactoryNotificacion.crearSegunReserva(reserva, "");

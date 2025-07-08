@@ -50,8 +50,7 @@ describe("Reserva class", () => {
 			2,
 			aloj1,
 			rangoFechas1,
-			EstadoReserva.PENDIENTE,
-			200
+			EstadoReserva.PENDIENTE
 		);
 		expect(reserva1.estado).toBe(EstadoReserva.PENDIENTE);
 		expect(reserva1.huespedReservador.nombre).toBe("Huesped 1");
@@ -73,8 +72,7 @@ describe("Reserva class", () => {
 			2,
 			aloj1,
 			rangoFechas1,
-			EstadoReserva.PENDIENTE,
-			200
+			EstadoReserva.PENDIENTE
 		);
 		aloj1.agregarReserva(reserva1);
 		expect(aloj1.reservas).toContain(reserva1);
