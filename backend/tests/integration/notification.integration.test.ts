@@ -169,7 +169,7 @@ describe("GET /notificaciones/usuarios/:id", () => {
 
 	test("Obtener notificaciones NO leidas de Juan", async () => {
 		const response = await request(server.app).get(
-			"notificaciones/usuario/000000000000000000000002?leida=false"
+			"/notificaciones/usuario/000000000000000000000002?leida=false"
 		);
 
 		expect(response.status).toBe(200);

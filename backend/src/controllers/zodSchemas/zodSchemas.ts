@@ -1,8 +1,7 @@
-import { EstadoReserva } from "src/models/entities/Reserva";
+import { EstadoReserva } from "../../models/entities/Reserva";
 import { Caracteristica } from "../../models/entities/Alojamiento";
 import { z } from "zod";
-import { TipoUsuario } from "src/models/entities/Usuario";
-import { ZodValidationError } from "src/errors/ZodValidationError";
+import { ZodValidationError } from "../../errors/ZodValidationError";
 
 export function zodGuardForError(result: z.SafeParseReturnType<any, any>) {
 	if (result.error) {

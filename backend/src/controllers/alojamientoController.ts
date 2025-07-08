@@ -28,10 +28,8 @@ import {
 	alojamientoFilterSchema,
 	objectIdStringSchema,
 	paginationSchema,
-	reservaSchema,
 	zodGuardAllForErrors
 } from "./zodSchemas/zodSchemas.js";
-import { Reserva } from "src/models/entities/Reserva.js";
 
 export type AlojamientoFilter = z.infer<typeof alojamientoFilterSchema>;
 export type Pagination = z.infer<typeof paginationSchema>;
