@@ -85,11 +85,12 @@ export class Alojamiento {
 		return this.reservas.find((reserva) => reserva.id == idReserva);
 	}
 
-	borrarReserva(idReserva): void {
+	borrarReserva(idReserva): Alojamiento {
 		const index = this.reservas.findIndex(
 			(reserva) => reserva.id == idReserva
 		);
 		this.reservas.splice(index, 1);
+		return this;
 	}
 
 	buscarUltimaReserva(): Reserva {

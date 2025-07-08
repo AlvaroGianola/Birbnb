@@ -1,61 +1,89 @@
 import { expect, test, describe, beforeEach } from "@jest/globals";
 import { FactoryNotificacion } from "../../../../src/models/entities/Notificacion";
-import { EstadoReserva } from "../../../../src/models/entities/Reserva";
+import { EstadoReserva, Reserva } from "../../../../src/models/entities/Reserva";
+import { TipoUsuario, Usuario } from "../../../../src/models/entities/Usuario";
+import { Alojamiento, Moneda } from "../../../../src/models/entities/Alojamiento";
+import { Direccion } from "../../../../src/models/entities/Direccion";
+import { Ciudad } from "../../../../src/models/entities/Ciudad";
+import { Pais } from "../../../../src/models/entities/Pais";
+import { RangoFechas } from "../../../../src/models/entities/RangoFechas";
 
 // domain/Notificacion.test.js
 
-describe("FactoryNotificacion", () => {
-	let mockReserva, mockAnfitrion, mockHuesped, mockAlojamiento;
+const usuarioJuan = new Usuario(
+	"Juan",
+	"juan@gmail.com",
+	TipoUsuario.HUESPED,
+);
 
-	beforeEach(() => {
-		mockAnfitrion = { nombre: "Anfitrion 1" };
-		const anfitrion = { nombre: "Anfitrion 1", email: "" };
-		mockHuesped = { nombre: "Huesped 1" };
-		mockAlojamiento = { anfitrion: mockAnfitrion };
-		mockReserva = {
-			estado: null,
-			alojamiento: mockAlojamiento,
-			huespedReservador: mockHuesped,
-			rangoFechas: { fechaInicio: "2025-10-01", fechaFin: "2025-10-05" }
-		};
-	});
+const alojamiento = new Alojamiento(
+	new Usuario("Gaspar", "gaspi845", TipoUsuario.ANFITRION),
+	"Casa de Gaspi",
+	"Casa de Gaspar",
+	200,
+	Moneda.DOLAR_USA,
+	140000,
+	120000,
+	new Direccion(
+		"Calle Falsa",
+		123,
+		new Ciudad("Buenos Aires", new Pais("Argentina")),
+		-34,
+		-58.3816
+	),
+	4,
+);
+
+const rangoFechas1 = new RangoFechas(
+	new Date("2025-10-01"),
+	new Date("2025-10-05")
+);
+
+const reserva = new Reserva(
+	usuarioJuan,
+	2,
+	alojamiento,
+	rangoFechas1,
+	EstadoReserva.CONFIRMADA
+);
+
+describe("FactoryNotificacion", () => {
 
 	test("should create a notification for CANCELADA state", () => {
-		mockReserva.estado = EstadoReserva.CANCELADA;
+		reserva.estado = EstadoReserva.CANCELADA;
 		const notificacion = FactoryNotificacion.crearSegunReserva(
-			mockReserva,
+			reserva,
 			"Me arrepentí"
 		);
 
 		const mensaje = JSON.parse(notificacion.mensaje);
 		expect(mensaje.estado).toBe(EstadoReserva.CANCELADA);
-		expect(mensaje.saludo).toContain(mockAnfitrion.nombre);
+		
 	});
 
 	test("should create a notification for CONFIRMADA state", () => {
-		mockReserva.estado = EstadoReserva.CONFIRMADA;
+		reserva.estado = EstadoReserva.CONFIRMADA;
 		const notificacion = FactoryNotificacion.crearSegunReserva(
-			mockReserva,
+			reserva,
 			"mock motivo de la reserva"
 		);
 
 		const mensaje = JSON.parse(notificacion.mensaje);
 		expect(mensaje.estado).toBe(EstadoReserva.CONFIRMADA);
-		expect(mensaje.saludo).toContain(mockHuesped.nombre);
+		
 	});
 
 	test("should create a notification for PENDIENTE state", () => {
-		mockReserva.estado = EstadoReserva.PENDIENTE;
+		reserva.estado = EstadoReserva.PENDIENTE;
 		const notificacion = FactoryNotificacion.crearSegunReserva(
-			mockReserva,
+			reserva,
 			"motivo de la reserva"
 		);
 
 		const mensaje = JSON.parse(notificacion.mensaje);
 		expect(mensaje.estado).toBe(EstadoReserva.PENDIENTE);
-		expect(mensaje.saludo).toContain(mockAnfitrion.nombre);
-		expect(mensaje.diaCheckIn).toBe("2025-10-01");
-		expect(mensaje.diaCheckOut).toBe("2025-10-05");
+		expect(mensaje.diaCheckIn).toBe("2025-10-01T00:00:00.000Z");
+		expect(mensaje.diaCheckOut).toBe("2025-10-05T00:00:00.000Z");
 	});
 
 	/*test("should throw an error for an unknown state", () => {

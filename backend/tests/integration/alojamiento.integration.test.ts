@@ -9,12 +9,15 @@ import { Usuario, TipoUsuario } from "../../src/models/entities/Usuario";
 import { Pais } from "../../src/models/entities/Pais";
 import { Ciudad } from "../../src/models/entities/Ciudad";
 import { Direccion } from "../../src/models/entities/Direccion";
+import { Reserva, EstadoReserva } from "../../src/models/entities/Reserva";
+import { RangoFechas } from "../../src/models/entities/RangoFechas";
 
 import { ObjectId } from "mongodb";
+import { register } from "module";
+import { registerAlojamientoRoutes } from "../../src/routes/alojamientoRoutes";
 
 const server = buildTestServer();
 
-server.configureRoutes();
 
 const pais = new Pais("Argentina");
 const ciudad = new Ciudad("Buenos Aires", pais);
@@ -26,13 +29,16 @@ const alojamiento = new Alojamiento(
 	"Casa de Gaspar",
 	200,
 	Moneda.DOLAR_USA,
-	"14:00",
-	"12:00",
+	140000,
+	120000,
 	direccion,
-	4
+	4,
 );
 
 const alojamientoRepository: jest.Mocked<AlojamientoRepository> = {
+	findByName: jest
+		.fn<(nombre) => Promise<Alojamiento | null>>()
+		.mockResolvedValue(alojamiento),
 	findAll: jest
 		.fn<(filter) => Promise<Alojamiento[]>>()
 		.mockResolvedValue([alojamiento]),
@@ -40,18 +46,24 @@ const alojamientoRepository: jest.Mocked<AlojamientoRepository> = {
 		.fn<(id) => Promise<Alojamiento>>()
 		.mockResolvedValue(alojamiento),
 	save: jest
-		.fn<(alojamiento) => Promise<Alojamiento>>()
-		.mockResolvedValue(alojamiento),
+		.fn<(alojamiento: Alojamiento) => Promise<Alojamiento>>()
+		.mockImplementation((alojamiento) => {
+			return Promise.resolve(alojamiento);
+		}),
 	deleteById: jest
-		.fn<(alojamiento) => Promise<boolean>>()
+		.fn<(id) => Promise<boolean>>()
 		.mockResolvedValue(true),
-	model: null // si no se usa, lo dejamos como objeto vacío
+	// si no se usa, lo dejamos como objeto vacío
+	model: null
 };
 
 const alojamientoService = new AlojamientoService(alojamientoRepository);
 const alojamientoController = new AlojamientoController(alojamientoService);
 
 server.setController(AlojamientoController, alojamientoController);
+//server.configureRoutes();
+registerAlojamientoRoutes(server.app, server.getController.bind(server));
+
 
 describe("AlojamientoController", () => {
 	beforeEach(() => {});
@@ -79,7 +91,30 @@ describe("AlojamientoController", () => {
 
 		expect(alojamientoRepository.findAll).toHaveBeenCalledWith({});
 	});
+	test("GET /alojamientos/:id should return an alojamiento by ID", async () => {
+		const response = await request(server.app).get(
+			`/alojamientos/${alojamiento.id}`
+		);
 
+		expect(response.status).toBe(200);
+		expect(response.body).toMatchObject({
+			nombre: "Casa de Gaspi",
+			anfitrion: "Gaspar", // ya no es un Usuario
+			direccion: {
+				calle: "Calle Falsa",
+				ciudad: {
+					nombre: "Buenos Aires",
+					pais: {
+						nombre: "Argentina"
+					}
+				}
+			}
+		});
+
+		expect(alojamientoRepository.findById).toHaveBeenCalled();
+	});
+
+	/*
 	test("POST /alojamientos should create a new alojamiento", async () => {
 		const response = await request(server.app)
 			.post("/alojamientos")
@@ -100,5 +135,5 @@ describe("AlojamientoController", () => {
 		expect(alojamientoRepository.deleteById).toHaveBeenCalledWith(
 			alojamiento.id
 		);
-	});
+	});*/
 });

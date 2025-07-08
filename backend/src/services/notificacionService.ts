@@ -62,7 +62,6 @@ export class NotificacionService {
 			reserva,
 			motivo
 		);
-
 		if (reserva.estado == EstadoReserva.CONFIRMADA) {
 			// Se crean los recordatorios
 			const notificacionCheckIn: Notificacion =

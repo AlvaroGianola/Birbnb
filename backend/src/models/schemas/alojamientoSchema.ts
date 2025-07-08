@@ -52,13 +52,7 @@ const alojamientoSchema = new mongoose.Schema(
 		horarioCheckOut: {
 			type: Number,
 			required: true,
-			validate: {
-				validator: function (horarioCheckOut: number) {
-					return this.horarioCheckIn < horarioCheckOut; // los convierte a milisegundos y luego compara
-				},
-				message:
-					"El horario de check-out debe ser mayor que el de check-in."
-			}
+			
 		},
 		direccion: {
 			type: direccionSchema,
@@ -92,6 +86,17 @@ const alojamientoSchema = new mongoose.Schema(
 );
 
 alojamientoSchema.loadClass(Alojamiento);
+
+alojamientoSchema.pre("validate", function (next) {
+	if (this.horarioCheckOut <= this.horarioCheckIn) {
+		this.invalidate(
+			"horarioCheckOut",
+			"El horario de check-out debe ser mayor que el de check-in."
+		);
+	}
+	next();
+});
+
 
 export const AlojamientoModel = mongoose.model(
 	"Alojamiento",

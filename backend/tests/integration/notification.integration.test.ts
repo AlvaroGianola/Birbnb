@@ -27,7 +27,6 @@ const usuarioJuan = new Usuario(
 	"Juan",
 	"juan@gmail.com",
 	TipoUsuario.HUESPED,
-	new ObjectId("000000000000000000000002")
 );
 
 const alojamiento = new Alojamiento(
@@ -36,8 +35,8 @@ const alojamiento = new Alojamiento(
 	"Casa de Gaspar",
 	200,
 	Moneda.DOLAR_USA,
-	"14:00",
-	"12:00",
+	140000,
+	120000,
 	new Direccion(
 		"Calle Falsa",
 		123,
@@ -45,7 +44,7 @@ const alojamiento = new Alojamiento(
 		-34,
 		-58.3816
 	),
-	4
+	4,
 );
 
 const rangoFechas1 = new RangoFechas(
@@ -58,9 +57,7 @@ const reserva = new Reserva(
 	2,
 	alojamiento,
 	rangoFechas1,
-	EstadoReserva.CONFIRMADA,
-	200,
-	new ObjectId()
+	EstadoReserva.CONFIRMADA
 );
 
 const notificacionDeJuan = FactoryNotificacion.crearSegunReserva(reserva, "");
@@ -145,7 +142,7 @@ describe("GET y PATCH /notificaciones/", () => {
 	});
 });
 
-describe("GET /usuarios/2/notificaciones", () => {
+describe("GET /notificaciones/usuarios/:id", () => {
 	beforeEach(() => {
 		// Manualmente seteo esto porque en los test los modifico
 		notificacionDeJuan.leida = false;
@@ -172,7 +169,7 @@ describe("GET /usuarios/2/notificaciones", () => {
 
 	test("Obtener notificaciones NO leidas de Juan", async () => {
 		const response = await request(server.app).get(
-			"notificaciones/usuario/000000000000000000000002?leida=false"
+			"/notificaciones/usuario/000000000000000000000002?leida=false"
 		);
 
 		expect(response.status).toBe(200);

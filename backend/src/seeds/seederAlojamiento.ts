@@ -21,7 +21,7 @@ export async function plantarAlojamientoSeeds() {
 		100,
 		Moneda.DOLAR_USA,
 		100000,
-		200000,
+		140000,
 		new Direccion(
 			"pepe",
 			3423,
@@ -30,10 +30,10 @@ export async function plantarAlojamientoSeeds() {
 			12.453056
 		),
 		100,
-		[
+		/*[
         "/images/alojamiento1.jpg",
         "/images/alojamiento2.jpg"    
-      ]
+      ]*/
 	);
 
 	const anfitrion2 = new Usuario(
@@ -49,7 +49,7 @@ export async function plantarAlojamientoSeeds() {
 		200,
 		Moneda.PESO_ARG,
 		100000,
-		200000,
+		140000,
 		new Direccion(
 			"Lago Azul",
 			101,
@@ -58,9 +58,9 @@ export async function plantarAlojamientoSeeds() {
 			-71.310278
 		),
 		8,
-		[
+		/*[
         "/images/alojamiento1.jpg"
-    ]
+   	 ]*/
 	);
 
 	const anfitrion3 = new Usuario(
@@ -76,7 +76,7 @@ export async function plantarAlojamientoSeeds() {
 		300,
 		Moneda.REALES,
 		100000,
-		200000,
+		140000,
 		new Direccion(
 			"Avenida Atlântica",
 			5000,
@@ -85,11 +85,11 @@ export async function plantarAlojamientoSeeds() {
 			-43.182543
 		),
 		5,
-		[
+		/*[
         "/images/alojamiento1.jpg",
         "/images/alojamiento2.jpg",
         "/images/alojamiento3.jpg"
-    ]
+    	]*/
 	);
 
 	alojs[3] = new Alojamiento(
@@ -99,7 +99,7 @@ export async function plantarAlojamientoSeeds() {
 		150,
 		Moneda.PESO_ARG,
 		100000,
-		200000,
+		140000,
 		new Direccion(
 			"Camino del Bosque",
 			77,
@@ -108,9 +108,9 @@ export async function plantarAlojamientoSeeds() {
 			-71.5333
 		),
 		6,
-		[
+		/*[
         "/images/alojamiento1.jpg"
-    ]
+   		 ]*/
 	);
 
 	alojs[4] = new Alojamiento(
@@ -120,7 +120,7 @@ export async function plantarAlojamientoSeeds() {
 		250,
 		Moneda.DOLAR_USA,
 		100000,
-		200000,
+		140000,
 		new Direccion(
 			"Gorriti",
 			6000,
@@ -129,11 +129,11 @@ export async function plantarAlojamientoSeeds() {
 			-58.4302
 		),
 		2,
-		[
+		/*[
         "/images/alojamiento1.jpg",
         "/images/alojamiento2.jpg",
         "/images/alojamiento3.jpg"
-    ]
+    ]*/
 	);
 
 	alojs[5] = new Alojamiento(
@@ -143,7 +143,7 @@ export async function plantarAlojamientoSeeds() {
 		50,
 		Moneda.PESO_ARG,
 		100000,
-		200000,
+		140000,
 		new Direccion(
 			"San Martín",
 			1234,
@@ -152,10 +152,10 @@ export async function plantarAlojamientoSeeds() {
 			-64.1833
 		),
 		30,
-		[
+		/*[
         "/images/alojamiento1.jpg",
         "/images/alojamiento2.jpg"    
-      ]
+      ]*/
 	);
 
 	alojs[6] = new Alojamiento(
@@ -165,7 +165,7 @@ export async function plantarAlojamientoSeeds() {
 		120,
 		Moneda.DOLAR_USA,
 		100000,
-		200000,
+		140000,
 		new Direccion(
 			"Gran Vía",
 			45,
@@ -174,7 +174,6 @@ export async function plantarAlojamientoSeeds() {
 			-3.705
 		),
 		3,
-		[]
 	);
 
 	alojs[7] = new Alojamiento(
@@ -184,7 +183,7 @@ export async function plantarAlojamientoSeeds() {
 		80,
 		Moneda.DOLAR_USA,
 		100000,
-		200000,
+		140000,
 		new Direccion(
 			"Ruta 40",
 			500,
@@ -193,13 +192,10 @@ export async function plantarAlojamientoSeeds() {
 			-71.3534
 		),
 		2,
-		[]
 	);
 
 	const alojRepo = new AlojamientoRepository();
 
-	alojs.forEach(async (aloj) => {
-		const res = await alojRepo.save(aloj);
-		console.log(res);
-	});
+	await Promise.all(alojs.map(aloj => alojRepo.save(aloj)));
+
 }

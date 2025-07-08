@@ -23,12 +23,12 @@ import { z } from "zod";
 import { AlojamientoService } from "../services/alojamientoService";
 
 import { NotFoundError } from "../errors/PrimitiveErrors.js";
-import { ZodValidationError } from "../errors/ZodValidationError.js";
 
 import {
 	alojamientoFilterSchema,
 	objectIdStringSchema,
-	paginationSchema
+	paginationSchema,
+	zodGuardAllForErrors
 } from "./zodSchemas/zodSchemas.js";
 
 export type AlojamientoFilter = z.infer<typeof alojamientoFilterSchema>;
@@ -49,14 +49,7 @@ export class AlojamientoController {
 		});
 		const resultFilter = alojamientoFilterSchema.safeParse(filterParams);
 
-		if (resultPagination.error) {
-			throw new ZodValidationError(resultPagination.error);
-			return res.status(400).json(resultPagination.error.issues);
-		}
-		if (resultFilter.error) {
-			throw new ZodValidationError(resultFilter.error);
-			return res.status(400).json(resultFilter.error.issues);
-		}
+		zodGuardAllForErrors([resultPagination, resultFilter]);
 
 		const listaPaginadaAlojamientos = await this.alojamientoService.findAll(
 			resultFilter.data,
@@ -74,13 +67,76 @@ export class AlojamientoController {
 
 	findById = async (req: Request, res: Response) => {
 		const resultId = objectIdStringSchema.safeParse(req.params.id);
-		
-		if (resultId.error) {
-			throw new ZodValidationError(resultId.error);
-			return res.status(400).json(resultId.error.issues);
-		}
-		const alojamiento = await this.alojamientoService.findById(resultId.data)
 
-		return res.json(alojamiento);
+		zodGuardAllForErrors([resultId]);
+
+		const alojamiento = await this.alojamientoService.findById(
+			resultId.data
+		);
+		const alojamientoDTO = this.alojamientoService.toDTO(alojamiento);
+
+		return res.json(alojamientoDTO);
 	};
+
+	agregarReserva = async (req: Request, res: Response) => {
+		const resultAlojamientoId = objectIdStringSchema.safeParse(
+			req.params.id
+		);
+		const reserva = req.body.reserva;
+		//TODO validar con zod el body de la reserva
+
+		try {
+			const alojamiento = await this.alojamientoService.findById(
+				resultAlojamientoId.data
+			);
+			if (!alojamiento) {
+				throw new NotFoundError(
+					`Alojamiento con id ${resultAlojamientoId.data} no encontrado.`
+				);
+			}
+			await this.alojamientoService.agregarReservas(reserva);
+			res.status(200).json({
+				message: "Reserva agregada correctamente."
+			});
+		} catch (error) {
+			if (error instanceof NotFoundError) {
+				return res.status(404).json({ error: error.message });
+			}
+			return res.status(500).json({
+				error: "Error interno del servidor al agregar la reserva."
+			});
+		}
+	};
+
+	borrarReserva = async (req: Request, res: Response) => {
+		const resultAlojamientoId = objectIdStringSchema.safeParse(
+			req.params.id
+		);
+		const resultReservaId = objectIdStringSchema.safeParse(
+			req.body.reservaId
+		);
+
+		zodGuardAllForErrors([resultAlojamientoId, resultReservaId]);
+
+		try {
+			const alojamiento = await this.alojamientoService.findById(
+				resultAlojamientoId.data
+			);
+			if (!alojamiento) {
+				throw new NotFoundError(
+					`Alojamiento con id ${resultAlojamientoId.data} no encontrado.`
+				);
+			}
+			await this.alojamientoService.borrarReservas(resultReservaId);
+			res.status(200).json({ message: "Reserva borrada correctamente." });
+		} catch (error) {
+			if (error instanceof NotFoundError) {
+				return res.status(404).json({ error: error.message });
+			}
+			return res.status(500).json({
+				error: "Error interno del servidor al borrar la reserva."
+			});
+		}
+	};
+
 }
