@@ -12,17 +12,28 @@ export class UsuarioRepository {
 	}
 
 	async findById(id: string): Promise<Usuario> {
-		return await this.model.findById(id).populate("reservasIDs");
+		return await this.model.findById(id);
 	}
 
 	async findByName(nombre: string): Promise<Usuario> {
-		return await this.model.findOne({nombre});
+		return await this.model.findOne({ nombre });
 	}
 
-	async save(usuario: Partial<Usuario>): Promise<Usuario> {
-		const nuevoUsuario = new this.model(usuario);
-		await nuevoUsuario.save();
-		return nuevoUsuario.toObject();
+	async save(usuario: Usuario): Promise<Usuario> {
+		if (usuario.id) {
+			const usuarioActualizado = await this.model.findByIdAndUpdate(
+				usuario.id,
+				usuario,
+				{ new: true, runValidators: true }
+			);
+
+			return usuarioActualizado;
+		} else {
+			const nuevoUsuario = new this.model(usuario);
+			const usuarioGuardado = await nuevoUsuario.save();
+
+			return usuarioGuardado;
+		}
 	}
 
 	async borrar(id: string): Promise<Usuario> {
@@ -38,6 +49,6 @@ export class UsuarioRepository {
 	}
 
 	async findAll(): Promise<Usuario[]> {
-		return await this.model.find().populate("reservasIDs");
+		return await this.model.find();
 	}
 }

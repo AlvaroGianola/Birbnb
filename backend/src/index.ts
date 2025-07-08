@@ -37,16 +37,19 @@ async function main() {
 	const alojamientoController = new AlojamientoController(alojamientoService);
 
 	const reservaRepo = new ReservaRepository();
-	const reservaService = new ReservaService(
-		reservaRepo,
-		alojamientoService,
-		notificacionService
-	);
-	const reservaController = new ReservaController(reservaService);
 
 	const usuarioRepo = new UsuarioRepository();
 	const usuarioService = new UsuarioService(usuarioRepo);
 	const usuarioController = new UsuarioController(usuarioService);
+	
+	const reservaService = new ReservaService(
+		reservaRepo,
+		alojamientoService,
+		notificacionService,
+		usuarioService
+	);
+	const reservaController = new ReservaController(reservaService);
+
 
 	// Registro del controlador en el servidor
 	server.setController(ReservaController, reservaController);

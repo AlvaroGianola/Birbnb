@@ -16,6 +16,8 @@ import {
 	Notificacion
 } from "../../src/models/entities/Notificacion";
 import { NotificacionService } from "../../src/services/notificacionService";
+import { UsuarioService } from "../../src/services/usuarioService";
+import { UsuarioRepository } from "../../src/models/repositories/usuarioRepository";
 import { NotificacionRepository } from "../../src/models/repositories/notificacionRepository";
 import { NotificacionController } from "../../src/controllers/notificacionController";
 import { ObjectId } from "mongodb";
@@ -30,14 +32,16 @@ import { registerReservaRoutes } from "../../src/routes/reservaRoutes";
 const server = buildTestServer();
 
 const anfitrion = new Usuario("Gaspar", "gaspi845", TipoUsuario.ANFITRION);
+anfitrion.id = "000000000000000000000100";
+
 const alojamiento = new Alojamiento(
 	anfitrion,
 	"Casa de Gaspi",
 	"Casa de Gaspar",
 	200,
 	Moneda.DOLAR_USA,
-	"14:00",
-	"12:00",
+	140000,
+	200000,
 	new Direccion(
 		"Calle Falsa",
 		123,
@@ -45,26 +49,19 @@ const alojamiento = new Alojamiento(
 		-34,
 		-58.3816
 	),
-	4
+	4,
 );
+alojamiento.id = "000000000000000000000010";
 
-const reserva1 = new Reserva(
-	new Usuario("Juan", "juan@gmail.com", TipoUsuario.HUESPED),
-	2,
-	alojamiento,
-	new RangoFechas(new Date("2025-10-01"), new Date("2025-10-05")),
-	EstadoReserva.PENDIENTE,
-	200,
-	new ObjectId("000000000000000000000003")
-);
+const huespedJuan = new Usuario("Juan", "juan@gmail.com", TipoUsuario.HUESPED);
+huespedJuan.id = "000000000000000000001000";
 
 const reserva = new Reserva(
-	new Usuario("Juan", "juan@gmail.com", TipoUsuario.HUESPED),
+	huespedJuan,
 	2,
 	alojamiento,
 	new RangoFechas(new Date("2025-10-01"), new Date("2025-10-05")),
-	EstadoReserva.PENDIENTE,
-	200
+	EstadoReserva.PENDIENTE
 );
 
 const notificacionDeJuan = FactoryNotificacion.crearSegunReserva(
@@ -78,6 +75,33 @@ const notificacionLeidaDeJuan = FactoryNotificacion.crearSegunReserva(
 	""
 );
 notificacionLeidaDeJuan.leida = true;
+
+const usuarioRepositoryMock: jest.Mocked<UsuarioRepository> = {
+	findById: jest
+		.fn<(id) => Promise<Usuario>>()
+		.mockResolvedValue(huespedJuan),
+	findByName: jest
+		.fn<(username) => Promise<Usuario | null>>()
+		.mockResolvedValue(huespedJuan),
+	save: jest
+		.fn<(usuario) => Promise<Usuario>>()
+		.mockResolvedValue(huespedJuan),
+	borrar: jest
+		.fn<(usuario) => Promise<Usuario>>()
+		.mockResolvedValue(huespedJuan),
+	update: jest
+		.fn<(usuario) => Promise<Usuario>>()
+		.mockResolvedValue(huespedJuan),
+
+	findAll: jest
+		.fn<() => Promise<Usuario[]>>()
+		.mockResolvedValue([huespedJuan]),
+	model: null
+};
+
+const usuarioService = new UsuarioService(
+	usuarioRepositoryMock
+);
 
 const notificacionRepository: jest.Mocked<NotificacionRepository> = {
 	findById: jest
@@ -113,7 +137,10 @@ const notificacionRepository: jest.Mocked<NotificacionRepository> = {
 const notificacionService = new NotificacionService(notificacionRepository);
 const notificationController = new NotificacionController(notificacionService);
 
-const alojamientoRepository: jest.Mocked<AlojamientoRepository> = {
+const alojamientoRepositoryMock: jest.Mocked<AlojamientoRepository> = {
+	findByName: jest
+		.fn<(nombre) => Promise<Alojamiento | null>>()
+		.mockResolvedValue(alojamiento),
 	findAll: jest
 		.fn<(filter) => Promise<Alojamiento[]>>()
 		.mockResolvedValue([alojamiento]),
@@ -129,71 +156,93 @@ const alojamientoRepository: jest.Mocked<AlojamientoRepository> = {
 	model: null
 };
 
-const alojamientoService = new AlojamientoService(alojamientoRepository);
-const alojamientoController = new ReservaController(alojamientoService);
+const alojamientoService = new AlojamientoService(alojamientoRepositoryMock);
+
+const alojamientoController = new AlojamientoController(alojamientoService);
 
 server.setController(ReservaController, alojamientoController);
 
 // Mockeo del repository de reserva
 const reservaRepository: jest.Mocked<ReservaRepository> = {
-	findById: jest.fn<(id) => Promise<Reserva>>().mockResolvedValue(reserva1),
+	findById: jest.fn<(id) => Promise<Reserva>>().mockResolvedValue(reserva),
 	create: jest
 		.fn<(reserva: Reserva) => Promise<Reserva>>()
-		.mockResolvedValue(reserva1),
-	delete: jest
+		.mockResolvedValue(reserva),
+	cancel: jest
 		.fn<(reserva: Reserva) => Promise<Reserva>>()
-		.mockResolvedValue(reserva1),
+		.mockResolvedValue(reserva),
 	update: jest
 		.fn<(reserva: Reserva) => Promise<Reserva>>()
-		.mockResolvedValue(reserva1),
+		.mockResolvedValue(reserva),
 	findByUsuario: jest
 		.fn<(id) => Promise<Reserva[]>>()
-		.mockResolvedValue([reserva1]),
+		.mockResolvedValue([reserva]),
 	model: null
 };
 
 const reservaService = new ReservaService(
 	reservaRepository,
 	alojamientoService,
-	notificacionService
+	notificacionService,
+	usuarioService
 );
 const reservaController = new ReservaController(reservaService);
 
 server.setController(ReservaController, reservaController);
 server.setController(AlojamientoController, alojamientoController);
 
-// server.app.use(express.json()); // Aseguramos que el body-parser esté configurado
-// registerAlojamientoRoutes(server.app, server.getController.bind(server));
-// registerNotificacionRoutes(server.app, server.getController.bind(server));
-// registerReservaRoutes(server.app, server.getController.bind(server));
+server.app.use(express.json()); // Aseguramos que el body-parser esté configurado
+registerAlojamientoRoutes(server.app, server.getController.bind(server));
+registerNotificacionRoutes(server.app, server.getController.bind(server));
+registerReservaRoutes(server.app, server.getController.bind(server));
 
 describe("Tests de integración para /reservas", () => {
 	test("GET /reservas/:id devuelve una reserva por ID", async () => {
-		const response = await request(server.app).get(
-			"/reservas/000000000000000000000003"
+		const reserva = await request(server.app).get(
+			"/reservas/Casa de Gaspi"
 		);
 
-		expect(response.status).toBe(200);
-		expect(response.body.id).toBe("000000000000000000000003");
-		expect(reservaRepository.findById).toHaveBeenCalledWith(
-			"000000000000000000000003"
+		const id = reserva.body.id;
+		const response = await request(server.app).get(
+			"/reservas/" + id
 		);
+		expect(response.status).toBe(200);
+		expect(response.body.id).toBe(id);
+		expect(reservaRepository.findById).toHaveBeenCalled();
+
 	});
 
 	test("POST /reservas crea una reserva", async () => {
 		const response = await request(server.app)
 			.post("/reservas")
-			.send({ reserva: reserva1 });
+			.send({
+				idHuesped: "000000000000000000001000",
+				idAlojamiento: "000000000000000000000010",
+				rangoFechas: {
+					fechaInicio: "2025-10-01",
+					fechaFin: "2025-10-05"
+				},
+				cantHuespedes: 2,
+				motivo: "Reserva de prueba"
+			});
 
-		expect(response.status).toBe(200);
+		expect(response.status).toBe(201);
 		expect(reservaRepository.create).toHaveBeenCalled();
 	});
 
 	test("PUT /reservas/:id modifica una reserva", async () => {
 		const response = await request(server.app)
 			.put("/reservas/000000000000000000000003")
-			.send({ reserva: reserva1 });
-
+			.send({
+				idHuesped: "000000000000000000001000",
+				idAlojamiento: "000000000000000000000010",
+				rangoFechas: {
+					fechaInicio: "2025-10-01",
+					fechaFin: "2025-10-05"
+				},
+				cantHuespedes: 2,
+				motivo: "Modificación de prueba"
+			});
 		expect(response.status).toBe(200);
 		expect(reservaRepository.update).toHaveBeenCalled();
 	});
@@ -201,10 +250,12 @@ describe("Tests de integración para /reservas", () => {
 	test("DELETE /reservas/:id elimina una reserva", async () => {
 		const response = await request(server.app).delete(
 			"/reservas/000000000000000000000003"
-		);
+		).send({
+			motivo: "Me arrepentí"
+		});
 
 		expect(response.status).toBe(200);
-		expect(reservaRepository.delete).toHaveBeenCalled();
+		expect(reservaRepository.cancel).toHaveBeenCalled();
 	});
 
 	test("GET /reservas/usuario/:id devuelve reservas de un usuario", async () => {

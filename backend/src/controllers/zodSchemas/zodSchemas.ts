@@ -1,5 +1,21 @@
+import { EstadoReserva } from "../../models/entities/Reserva";
 import { Caracteristica } from "../../models/entities/Alojamiento";
 import { z } from "zod";
+import { ZodValidationError } from "../../errors/ZodValidationError";
+
+export function zodGuardForError(result: z.SafeParseReturnType<any, any>) {
+	if (result.error) {
+		throw new ZodValidationError(result.error);
+	}
+}
+
+export function zodGuardAllForErrors(
+	results: z.SafeParseReturnType<any, any>[]
+) {
+	results.forEach((result) => {
+		zodGuardForError(result);
+	});
+}
 
 export const paginationSchema = z.object({
 	page: z.coerce
@@ -65,3 +81,34 @@ export const objectIdStringSchema = z.coerce
 	.regex(/^[a-fA-F0-9]{24}$/, {
 		message: "Invalid ObjectId format"
 	});
+
+const rangoFechasSchema = z
+	.object({
+		fechaInicio: z.coerce.date(),
+		fechaFin: z.coerce.date()
+	})
+	.refine((data) => data.fechaInicio < data.fechaFin, {
+		message: "fechaInicio must be before fechaFin"
+	});
+
+// const usuarioSchema = z
+// 	.object({
+// 		id: objectIdStringSchema,
+// 		nombre: z.string(),
+// 		email: z.string().email(),
+// 		tipo: z.nativeEnum(TipoUsuario)
+// 	})
+// 	.strict();
+
+export const reservaSchema = z
+	.object({
+		fechaAlta: z.coerce.date(),
+		huespedReservadorId: objectIdStringSchema,
+		cantHuespedes: z.number().min(1),
+		alojamientoId: objectIdStringSchema,
+		rangoFechas: rangoFechasSchema,
+		estado: z.nativeEnum(EstadoReserva),
+		precioPorNoche: z.coerce.number().nonnegative()
+	})
+	.partial() // permite que algunos campos sean opcionales, como fechaAlta
+	.strict();

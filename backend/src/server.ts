@@ -1,10 +1,10 @@
 import express, { Application } from "express";
 
-import { registerReservaRoutes } from "./routes/reservaRoutes";
-import { registerAlojamientoRoutes } from "./routes/alojamientoRoutes";
-import { registerNotificacionRoutes } from "./routes/notificacionRoutes";
-import { registerSwaggerRoutes } from "./routes/swaggerRoutes";
-import { registerUsuarioRoutes } from "./routes/usuarioRoutes";
+import { registerReservaRoutes } from "./routes/reservaRoutes.js";
+import { registerAlojamientoRoutes } from "./routes/alojamientoRoutes.js";
+import { registerNotificacionRoutes } from "./routes/notificacionRoutes.js";
+import { registerSwaggerRoutes } from "./routes/swaggerRoutes.js";
+import { registerUsuarioRoutes } from "./routes/usuarioRoutes.js";
 
 import cors from "cors";
 

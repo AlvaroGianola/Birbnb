@@ -24,6 +24,38 @@ export function registerAlojamientoRoutes(app: Application, getController) {
 			next(error);
 		}
 	});
+	app.get("/alojamientos/:id/reservas", async (req, res, next) => {
+		try {
+			await getController(AlojamientoController).findReservas(
+				req,
+				res
+			);
+		} catch (error) {
+			next(error);
+		}
+	});
+
+	app.get("/alojamientos/:id/reservas/:reservaId", async (req, res, next) => {
+		try {
+			await getController(AlojamientoController).findReserva(
+				req,
+				res
+			);
+		} catch (error) {
+			next(error);
+		}
+	});
+
+	app.delete("/alojamientos/:id/reservas/:reservaId", async (req, res, next) => {
+		try {
+			await getController(AlojamientoController).eliminarReserva(
+				req,
+				res
+			);
+		} catch (error) {
+			next(error);
+		}
+	});
 
 	app.use("alojamientos", errorHandler);
 }

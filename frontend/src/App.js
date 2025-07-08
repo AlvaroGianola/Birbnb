@@ -8,8 +8,9 @@ import { ErrorPage } from './features/errorPage/ErrorPage';
 import BusquedaPage from "./components/alojsPreview/ListAlojs";
 import { KeycloakProvider } from "./store/KeycloakProvider";
 
-const theme = createTheme({
+const lightTheme = createTheme({
   palette: {
+    mode: 'light',
     primary: {
       main: '#B03A5F',
     }
@@ -19,11 +20,17 @@ const theme = createTheme({
   }
 });
 
+const darkTheme = createTheme({ 
+  palette: { 
+    mode: 'dark'
+  } 
+});
+
 function App() {
 
   return (
     <KeycloakProvider>
-      <ThemeProvider theme={theme}>
+      <ThemeProvider theme={lightTheme}>
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Layout />}>

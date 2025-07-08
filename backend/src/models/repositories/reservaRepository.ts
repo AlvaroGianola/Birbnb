@@ -1,5 +1,5 @@
 import { Model } from "mongoose";
-import { Reserva } from "../entities/Reserva.js";
+import { EstadoReserva, Reserva } from "../entities/Reserva.js";
 import { ReservaModel } from "../schemas/reservaSchema.js";
 import { ObjectId } from "mongodb";
 
@@ -31,10 +31,9 @@ export class ReservaRepository {
 		return doc.toDTO(); // Asegurate de que `toDTO()` exista o lo podés remover
 	}
 
-	async delete(reserva) {
-		// Implementación de la lógica para eliminar una reserva
-		const reservaEliminada = await this.model.findByIdAndDelete(reserva.id);
-		return reservaEliminada.toDTO();
+	async cancel(reserva) {
+		reserva.estado = EstadoReserva.CANCELADA;
+		return this.update(reserva);
 	}
 
 	async update(reserva) {
