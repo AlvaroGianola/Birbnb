@@ -36,19 +36,19 @@ export class UsuarioRepository {
 		}
 	}
 
-	async borrar(id: string): Promise < Usuario > {
-	const eliminado = await this.model.findByIdAndDelete(id);
-	return eliminado?.toObject();
-}
+	async borrar(id: string): Promise<Usuario> {
+		const eliminado = await this.model.findByIdAndDelete(id);
+		return eliminado?.toObject();
+	}
 
-	async update(id: string, data: Partial<Usuario>): Promise < Usuario > {
-	const actualizado = await this.model.findByIdAndUpdate(id, data, {
-		new: true
-	});
-	return actualizado.toObject();
-}
+	async update(id: string, data: Partial<Usuario>): Promise<Usuario> {
+		const actualizado = await this.model.findByIdAndUpdate(id, data, {
+			new: true
+		});
+		return actualizado.toObject();
+	}
 
-	async findAll(): Promise < Usuario[] > {
-	return await this.model.find();
-}
+	async findAll(): Promise<Usuario[]> {
+		return await this.model.find();
+	}
 }

@@ -114,33 +114,6 @@ describe("AlojamientoController", () => {
 		expect(alojamientoRepository.findById).toHaveBeenCalled();
 	});
 
-	//el put que agrega una reserva a la lista de reservas del alojamiento
-	test("POST /alojamientos/reservas/:id should add a reservation to an alojamiento", async () => {
-		
-		const reserva = new Reserva(
-			new Usuario("Juan", "juan@gmail.com", TipoUsuario.HUESPED),
-			2,
-			alojamiento,
-			new RangoFechas(new Date("2025-10-01"), new Date("2025-10-05")),
-			EstadoReserva.PENDIENTE
-		);
-		
-		const response = await request(server.app)
-			.post(`/alojamientos/${alojamiento.id}/reservas`)
-			.send(reserva);
-		expect(response.status).toBe(200);
-		expect(alojamientoRepository.save).toHaveBeenCalled();
-	});
-
-	// tambien deberia poder borrar una reserva de un alojamiento
-	test("DELETE /alojamientos/reservas/:id should remove a reservation from an alojamiento", async () => {
-		const reservaId = new ObjectId().toString(); // Simulamos un ID de reserva
-		const response = await request(server.app)
-			.delete(`/alojamientos/${alojamiento.id}/reservas//${reservaId}`);
-
-		expect(response.status).toBe(200);
-		expect(alojamientoRepository.save).toHaveBeenCalledWith(alojamiento);
-	});
 	/*
 	test("POST /alojamientos should create a new alojamiento", async () => {
 		const response = await request(server.app)

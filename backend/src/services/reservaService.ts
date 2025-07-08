@@ -6,6 +6,7 @@ import { ReservaYaConfirmadaError } from "../errors/ReservaYaConfirmadaError.js"
 import { ReservaNoEncontradaError } from "../errors/ReservaNoEncontradaError.js";
 import { UsuarioService } from "./usuarioService.js";
 import { RangoFechas } from "../models/entities/RangoFechas.js";
+import { AppError } from "../errors/AppError.js";
 
 export class ReservaService {
 	reservaRepository: ReservaRepository;
@@ -44,37 +45,35 @@ export class ReservaService {
 			new RangoFechas(fechaInicio, fechaFin),
 			EstadoReserva.PENDIENTE
 		)
-		const nuevaReserva = await this.reservaRepository.create(reserva);
-
+		const nuevaReserva = await this.reservaRepository.create(reserva);;
 		//se fija si esta disponible en un rango de fechas y si no lo esta, se le avisa al usuario
 		await this.alojamientoService.buscarDisponibilidad(
 			alojamiento.id,
 			nuevaReserva.rangoFechas
 		);
-		
+
 		await this.alojamientoService.agregarReservas(nuevaReserva);
 		await this.notificacionService.crear(nuevaReserva, reservaDTO.motivo);
 
 		return this.toDTO(nuevaReserva);
 	}
 
-	async cancelarReserva(reserva, motivo) {
+	async cancelarReserva(idReserva, motivo) {
+		const reserva = await this.reservaRepository.findById(idReserva);
+		if (!reserva) {
+			throw new ReservaNoEncontradaError();
+		}
 		//teniendo en cuenta que debe ser antes de la fecha de inicio
-		if (reserva.fechaInicio > new Date()) {
-			const reservaExistente = await this.reservaRepository.findById(
-				reserva.id
-			);
-			if (!reservaExistente) {
-				throw new ReservaNoEncontradaError();
-			}
-			const reservaCancelada =
-				await this.reservaRepository.delete(reserva);
-			await this.alojamientoService.borrarReservas(reservaCancelada);
-			await this.notificacionService.crear(reservaCancelada, motivo);
-			return reservaCancelada.toDTO();
-		} else {
+		if (reserva.rangoFechas.fechaInicio <= new Date()) {
 			throw new ReservaYaConfirmadaError();
 		}
+		
+		const reservaCancelada =
+			await this.reservaRepository.cancel(reserva);
+		const alojamiento = await this.alojamientoService.borrarReservas(reservaCancelada);
+		const notificacion = await this.notificacionService.crear(reservaCancelada, motivo);
+
+		return this.toDTO(reservaCancelada);
 	}
 
 	async consultarHistorialUsuario(idUsuario) {
@@ -85,21 +84,51 @@ export class ReservaService {
 		return reservas.map((reserva) => this.toDTO(reserva));
 	}
 
-	async modificarReserva(reserva, motivo) {
+	async modificarReserva(reservaDTO: any) {
 		//se le pasa el id de la reserva y se le devuelve la reserva modificada
 		// por ahora solo cambiar si no esta confirmada
-		const reservaVieja = await this.reservaRepository.findById(reserva.id);
+		const reservaVieja = await this.reservaRepository.findById(reservaDTO.idReserva);
 		if (!reservaVieja) {
 			throw new ReservaNoEncontradaError();
 		}
-		if (reserva.estado === "PENDIENTE") {
-			const reservaModificada =
-				await this.reservaRepository.update(reserva);
-			await this.notificacionService.crear(reservaModificada, motivo);
-			return this.toDTO(reservaModificada);
-		} else {
-			throw new ReservaYaConfirmadaError();
+
+		if (reservaVieja.estado !== EstadoReserva.PENDIENTE) {
+			throw new ReservaYaConfirmadaError()
 		}
+
+		if (reservaDTO.cantHuespedes) {
+			if (!reservaVieja.alojamiento.puedenAlojarse(reservaDTO.cantHuespedes)) {
+				throw new AppError("El alojamiento no puede alojar la cantidad de huéspedes especificada.", 409);
+			}
+		}
+
+		if (reservaDTO.rangoFechas) {
+			const fechaInicio = new Date(reservaDTO.rangoFechas.fechaInicio)
+			const fechaFin = new Date(reservaDTO.rangoFechas.fechaFin)
+			const rangoFechas = new RangoFechas(fechaInicio, fechaFin);
+
+			if (!reservaVieja.alojamiento.estasDisponibleEn(rangoFechas)) {
+				throw new AppError("El alojamiento no está disponible en las fechas seleccionadas.", 409);
+			}
+
+			reservaVieja.rangoFechas.fechaInicio = fechaInicio;
+			reservaVieja.rangoFechas.fechaFin = fechaFin;
+		}
+
+		if (reservaDTO.estado) {
+			reservaVieja.estado = reservaDTO.estado;
+		}
+
+		if (reservaDTO.cantHuespedes) {
+			reservaVieja.cantHuespedes = reservaDTO.cantHuespedes;
+		}
+
+		const reservaModificada =
+			await this.reservaRepository.update(reservaVieja);
+		await this.notificacionService.crear(reservaModificada, reservaDTO.motivo);
+
+		return this.toDTO(reservaModificada);
+
 		// de alguna forma tenes que cancelar la reserva ver si esta disponible y si no lo esta volver a crear exactamente igual que antes
 	}
 

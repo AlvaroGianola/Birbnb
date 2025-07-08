@@ -45,7 +45,7 @@ export class ReservaController {
 		} catch (error) {
 			//ver mejor el manejo de errores
 			res.status(error.status || 500).json({
-				errorMsg: "Error al crear la reserva",
+				errorMsg: error.message || "Error al crear la reserva",
 				error: error
 			});
 		}
@@ -54,14 +54,11 @@ export class ReservaController {
 	async cancelarReserva(req, res) {
 		//teniendo en cuenta que debe ser antes de la fecha de inicio
 		try {
-			const reserva = req.body.reserva;
-			const motivo = req.body.motivo;
-			const reservaCancelada = await this.reservaService.cancelarReserva(
-				reserva,
-				motivo
-			);
+			const reservaCancelada = await this.reservaService.cancelarReserva(req.params.id, req.body.motivo);
 			res.status(200).json(reservaCancelada);
 		} catch (error) {
+			console.log(error.message || "Error al modificar la reserva");
+
 			//ver mejor el manejo de errores
 			res.status(500).json({
 				errorMsg: "Error al cancelar la reserva",
@@ -78,6 +75,8 @@ export class ReservaController {
 				await this.reservaService.consultarHistorialUsuario(idUsuario);
 			res.status(200).json(reservas);
 		} catch (error) {
+			console.log(error.message || "Error al modificar la reserva");
+
 			//ver mejor el manejo de errores
 			res.status(500).json({
 				errorMsg: "Error al consultar el historial de reservas",
@@ -89,16 +88,16 @@ export class ReservaController {
 		//se le pasa el id de la reserva y se le devuelve la reserva modificada
 		// solo cambia si no esta confirmada \
 		try {
-			const motivo = req.body.motivo;
-			const reserva = req.body.reserva;
+
 			const reservaModificada =
-				await this.reservaService.modificarReserva(reserva, motivo);
+				await this.reservaService.modificarReserva(req.body);
 
 			res.status(200).json(reservaModificada);
 		} catch (error) {
+			console.log(error.message || "Error al modificar la reserva");
 			//ver mejor el manejo de errores
 			res.status(500).json({
-				errorMsg: "Error al modificar la reserva",
+				errorMsg: error.message || "Error al modificar la reserva",
 				error: error
 			});
 		}

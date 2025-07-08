@@ -47,9 +47,9 @@ export class FactoryNotificacion {
 		const huesped = reserva.huespedReservador;
 		const diaCheckIn: Date = reserva.rangoFechas.fechaInicio;
 		const mensaje = JSON.stringify({
-			anfitrion: anfitrion,
-			huesped: huesped,
-			alojamiento: reserva.alojamiento,
+			anfitrion: anfitrion.nombre,
+			huesped: huesped.nombre,
+			alojamiento: reserva.alojamiento.nombre,
 			diaCheckIn: diaCheckIn,
 			saludo: `Hola ${anfitrion.nombre}, recordatorio: el horario de check-in es "${diaCheckIn}".`
 		});
@@ -64,9 +64,9 @@ export class FactoryNotificacion {
 		const diaCheckOut: Date = reserva.rangoFechas.fechaFin;
 
 		const mensaje = JSON.stringify({
-			anfitrion: anfitrion,
-			huesped: huesped,
-			alojamiento: reserva.alojamiento,
+			anfitrion: anfitrion.nombre,
+			huesped: huesped.nombre,
+			alojamiento: reserva.alojamiento.nombre,
 			diaCheckOut: diaCheckOut,
 			saludo: `Hola ${anfitrion.nombre}, recordatorio: el horario de check-out es "${diaCheckOut}".`
 		});
@@ -82,8 +82,9 @@ export class FactoryNotificacion {
 			case EstadoReserva.CANCELADA:
 				mensaje = JSON.stringify({
 					estado: reserva.estado, // esto se va a leer del consumidor de la api para saber qué notifica sobre la reserva
-					anfitrion: anfitrion,
-					huesped: huesped,
+					anfitrion: anfitrion.nombre,
+					huesped: huesped.nombre,
+					alojamiento: reserva.alojamiento.nombre,
 					motivo: motivo,
 					saludo: `Hola ${anfitrion.nombre}, la reserva del huesped "${huesped.nombre}" fue cancelada.`
 				});
@@ -95,8 +96,9 @@ export class FactoryNotificacion {
 			case EstadoReserva.CONFIRMADA:
 				mensaje = JSON.stringify({
 					estado: reserva.estado,
-					anfitrion: anfitrion,
-					huesped: huesped,
+					anfitrion: anfitrion.nombre,
+					huesped: huesped.nombre,
+					alojamiento: reserva.alojamiento.nombre,
 					motivo: motivo,
 					saludo: `Hola ${huesped.nombre}, tu reserva fue confirmada por el anfitrión "${anfitrion.nombre}" !`
 				});
@@ -107,9 +109,9 @@ export class FactoryNotificacion {
 				const diaCheckOut: Date = reserva.rangoFechas.fechaFin;
 				mensaje = JSON.stringify({
 					estado: reserva.estado,
-					anfitrion: anfitrion,
-					huesped: huesped,
-					alojamiento: reserva.alojamiento,
+					anfitrion: anfitrion.nombre,
+					huesped: huesped.nombre,
+					alojamiento: reserva.alojamiento.nombre,
 					diaCheckIn: diaCheckIn,
 					diaCheckOut: diaCheckOut,
 					motivo: motivo,

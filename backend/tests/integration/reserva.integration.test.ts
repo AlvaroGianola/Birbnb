@@ -92,10 +92,10 @@ const usuarioRepositoryMock: jest.Mocked<UsuarioRepository> = {
 	update: jest
 		.fn<(usuario) => Promise<Usuario>>()
 		.mockResolvedValue(huespedJuan),
-	
+
 	findAll: jest
 		.fn<() => Promise<Usuario[]>>()
-		.mockResolvedValue([]),
+		.mockResolvedValue([huespedJuan]),
 	model: null
 };
 
@@ -168,7 +168,7 @@ const reservaRepository: jest.Mocked<ReservaRepository> = {
 	create: jest
 		.fn<(reserva: Reserva) => Promise<Reserva>>()
 		.mockResolvedValue(reserva),
-	delete: jest
+	cancel: jest
 		.fn<(reserva: Reserva) => Promise<Reserva>>()
 		.mockResolvedValue(reserva),
 	update: jest
@@ -215,28 +215,34 @@ describe("Tests de integración para /reservas", () => {
 	test("POST /reservas crea una reserva", async () => {
 		const response = await request(server.app)
 			.post("/reservas")
-			.send(
-				{
-					idHuesped: "000000000000000000001000",
-					idAlojamiento: "000000000000000000000010",
-					rangoFechas: {
-						fechaInicio: "2025-10-01",
-						fechaFin: "2025-10-05"
-					},
-					cantHuespedes: 2,
-					motivo: "Reserva de prueba"
-				}
-			);
+			.send({
+				idHuesped: "000000000000000000001000",
+				idAlojamiento: "000000000000000000000010",
+				rangoFechas: {
+					fechaInicio: "2025-10-01",
+					fechaFin: "2025-10-05"
+				},
+				cantHuespedes: 2,
+				motivo: "Reserva de prueba"
+			});
 
-		expect(response.status).toBe(200);
+		expect(response.status).toBe(201);
 		expect(reservaRepository.create).toHaveBeenCalled();
 	});
 
 	test("PUT /reservas/:id modifica una reserva", async () => {
 		const response = await request(server.app)
 			.put("/reservas/000000000000000000000003")
-			.send({ reserva: reserva, motivo: "Modificación de prueba" });
-
+			.send({
+				idHuesped: "000000000000000000001000",
+				idAlojamiento: "000000000000000000000010",
+				rangoFechas: {
+					fechaInicio: "2025-10-01",
+					fechaFin: "2025-10-05"
+				},
+				cantHuespedes: 2,
+				motivo: "Modificación de prueba"
+			});
 		expect(response.status).toBe(200);
 		expect(reservaRepository.update).toHaveBeenCalled();
 	});
@@ -244,10 +250,12 @@ describe("Tests de integración para /reservas", () => {
 	test("DELETE /reservas/:id elimina una reserva", async () => {
 		const response = await request(server.app).delete(
 			"/reservas/000000000000000000000003"
-		);
+		).send({
+			motivo: "Me arrepentí"
+		});
 
 		expect(response.status).toBe(200);
-		expect(reservaRepository.delete).toHaveBeenCalled();
+		expect(reservaRepository.cancel).toHaveBeenCalled();
 	});
 
 	test("GET /reservas/usuario/:id devuelve reservas de un usuario", async () => {
