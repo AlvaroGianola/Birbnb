@@ -57,8 +57,6 @@ export class ReservaController {
 			const reservaCancelada = await this.reservaService.cancelarReserva(req.params.id, req.body.motivo);
 			res.status(200).json(reservaCancelada);
 		} catch (error) {
-			console.log(error.message || "Error al modificar la reserva");
-
 			//ver mejor el manejo de errores
 			res.status(500).json({
 				errorMsg: "Error al cancelar la reserva",
@@ -75,8 +73,6 @@ export class ReservaController {
 				await this.reservaService.consultarHistorialUsuario(idUsuario);
 			res.status(200).json(reservas);
 		} catch (error) {
-			console.log(error.message || "Error al modificar la reserva");
-
 			//ver mejor el manejo de errores
 			res.status(500).json({
 				errorMsg: "Error al consultar el historial de reservas",
@@ -94,7 +90,6 @@ export class ReservaController {
 
 			res.status(200).json(reservaModificada);
 		} catch (error) {
-			console.log(error.message || "Error al modificar la reserva");
 			//ver mejor el manejo de errores
 			res.status(500).json({
 				errorMsg: error.message || "Error al modificar la reserva",
