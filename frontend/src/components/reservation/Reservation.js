@@ -1,12 +1,13 @@
 import { Paper, TextField, Button, Typography, Box } from "@mui/material";
 import { useState } from "react";
+import { crearReserva } from "../../api/api";
 
 const enumMoneda = {
     0: "USD",
 	1: "ARS",
 	2: "BRL"
 }
-export function Reservation( {cantHuespedesMax, precioPorNoche, moneda} ) {
+export function Reservation( {cantHuespedesMax, precioPorNoche, moneda, alojamientoId} ) {
     const [guests, setGuests] = useState(1);
     const [checkInDate, setCheckInDate] = useState("");
     const [checkOutDate, setCheckOutDate] = useState("");
@@ -24,14 +25,33 @@ export function Reservation( {cantHuespedesMax, precioPorNoche, moneda} ) {
     const reservaInvalida =
     !checkInDate || !checkOutDate || checkOutDate <= checkInDate;
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        if (reservaInvalida) {
-            alert("La fecha de salida debe ser posterior a la de entrada.");
-            return;
+    const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (reservaInvalida) {
+        alert("La fecha de salida debe ser posterior a la de entrada.");
+        return;
+    }
+
+    const reservaData = {
+        alojamientoId,
+        cantHuespedes: guests,
+        precioPorNoche,
+        rangoFechas: {
+            fechaInicio: checkInDate,
+            fechaFin: checkOutDate,
         }
-        console.log("Reserva confirmada");
     };
+
+    try {
+        const response = await crearReserva(reservaData);
+        console.log("Reserva exitosa:", response);
+        alert("Reserva confirmada");
+    } catch (error) {
+        console.error("Error al hacer la reserva:", error);
+        alert("Ocurrió un error al hacer la reserva");
+    }
+};
+
     
     return (
         <Paper elevation={4} sx={{ padding: 3, position: 'sticky', top: 80 }}>

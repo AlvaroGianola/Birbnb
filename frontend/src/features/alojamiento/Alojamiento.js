@@ -35,7 +35,8 @@ export function Alojamiento() {
                     <Reservation 
                         cantHuespedesMax={alojamiento.cantHuespedesMax}
                         precioPorNoche={alojamiento.precioPorNoche}
-                        moneda={alojamiento.moneda}    
+                        moneda={alojamiento.moneda}
+                        alojamientoId={alojamiento.id}    
                     />
                 </div>
             </div>  
