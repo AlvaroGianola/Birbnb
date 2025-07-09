@@ -18,7 +18,7 @@ export class AlojamientoRepository {
 		const query: any = {}; // a continuacion juntamos queries
 
 		if (filter.ubicacion) {
-			query.direccion.ciudad.nombre = filter.ubicacion;
+			query["direccion.ciudad.nombre"] = filter.ubicacion;
 		}
 		if (filter.precioMin && filter.precioMax) {
 			if (filter.precioMin) {
@@ -34,7 +34,7 @@ export class AlojamientoRepository {
 			}
 		}
 		if (filter.cantHuespedesMax) {
-			query.cantHuespedesMax = filter.cantHuespedesMax;
+			query.cantHuespedesMax = { $gte: filter.cantHuespedesMax };
 		}
 		if (filter.caracteristicas) {
 			query.caracteristicas = { $all: filter.caracteristicas };
