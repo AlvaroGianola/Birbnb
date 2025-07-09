@@ -49,11 +49,11 @@ export class AlojamientoController {
 		});
 
 		// const { precioMin, precioMax, caracteristicas, cantidadHuespedes, ubicacion } = filterParams;
-		const resultFilter = alojamientoFilterSchema.safeParse(filterParams);
+		//const resultFilter = alojamientoFilterSchema.safeParse(filterParams);
 
-		zodGuardAllForErrors([resultPagination, resultFilter]); // TODO resultFilter
+		zodGuardAllForErrors([resultPagination]); // TODO resultFilter
 
-		return res.json(resultFilter.data);
+		return res.json(filterParams);
 
 		const listaPaginadaAlojamientos = await this.alojamientoService.findAll(
 			resultFilter.data,
