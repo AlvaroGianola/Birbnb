@@ -1,6 +1,6 @@
 import React from "react";
 import "./AlojPreview.css"; // Asegúrate de tener un archivo CSS para estilos
-import AlojPreviewCaracteristicas from "./AlojPreviewCaracteristicas"; // Importa el componente de características
+import {AlojPreviewCaracteristicas} from "./AlojPreviewCaracteristicas"; // Importa el componente de características
 import { Link } from "react-router-dom"; // Importa Link para la navegación
 
 const AlojPreview = ({ alojamiento, key }) => {
@@ -31,7 +31,7 @@ const AlojPreview = ({ alojamiento, key }) => {
           {alojamiento?.descripcion}
         </h4>
         <div className="alojamiento-caracteristicas">
-          <AlojPreviewCaracteristicas caracteristicas={alojamiento?.caracteristicas} />
+          <AlojPreviewCaracteristicas caracteristicas={alojamiento.caracteristicas} />
         </div>
       </div>
     </Link>
