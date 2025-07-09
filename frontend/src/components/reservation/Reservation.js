@@ -33,14 +33,16 @@ export function Reservation( {cantHuespedesMax, precioPorNoche, moneda, alojamie
     }
 
     const reservaData = {
-        alojamientoId,
+        idAlojamiento: alojamientoId,
         cantHuespedes: guests,
         precioPorNoche,
         rangoFechas: {
             fechaInicio: checkInDate,
             fechaFin: checkOutDate,
-        }
+        },
+        motivo: "Reserva de alojamiento"
     };
+    console.log("Datos de la reserva:", reservaData);
 
     try {
         const response = await crearReserva(reservaData);

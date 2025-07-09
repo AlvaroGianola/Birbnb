@@ -9,6 +9,7 @@ import { Direccion } from "../models/entities/Direccion";
 import { Pais } from "../models/entities/Pais";
 import { TipoUsuario, Usuario } from "../models/entities/Usuario";
 import { AlojamientoRepository } from "../models/repositories/alojamientoRepository";
+import { UsuarioRepository } from "../models/repositories/usuarioRepository";
 
 export async function plantarAlojamientoSeeds() {
 	const anfitrion = new Usuario(
@@ -16,6 +17,8 @@ export async function plantarAlojamientoSeeds() {
 		"pepito@gmail.com",
 		TipoUsuario.ANFITRION
 	);
+	const usuarioRepo = new UsuarioRepository()
+	usuarioRepo.save(anfitrion);
 
 	const alojs = [];
 
