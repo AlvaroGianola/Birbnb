@@ -18,6 +18,8 @@ import { NotificacionController } from "../../src/controllers/notificacionContro
 import { ObjectId } from "mongodb";
 
 import { registerNotificacionRoutes } from "../../src/routes/notificacionRoutes";
+import { UsuarioService } from "../../src/services/usuarioService";
+import { UsuarioRepository } from "../../src/models/repositories/usuarioRepository";
 
 const server = buildTestServer();
 
@@ -101,8 +103,32 @@ const notificacionRepository: jest.Mocked<NotificacionRepository> = {
 	model: null
 };
 
+const usuarioRepositoryMock: jest.Mocked<UsuarioRepository> = {
+	findById: jest
+		.fn<(id) => Promise<Usuario>>()
+		.mockResolvedValue(usuarioJuan),
+	findByName: jest
+		.fn<(username) => Promise<Usuario | null>>()
+		.mockResolvedValue(usuarioJuan),
+	findByIdKeycloak: jest
+		.fn<(idKeycloak) => Promise<Usuario>>()
+		.mockResolvedValue(usuarioJuan),
+	save: jest
+		.fn<(usuario) => Promise<Usuario>>()
+		.mockResolvedValue(usuarioJuan),
+	borrar: jest
+		.fn<(usuario) => Promise<Usuario>>()
+		.mockResolvedValue(usuarioJuan),
+	findAll: jest
+		.fn<() => Promise<Usuario[]>>()
+		.mockResolvedValue([usuarioJuan]),
+	model: null
+};
+
+const usuarioService = new UsuarioService(usuarioRepositoryMock);
+
 const notificacionService = new NotificacionService(notificacionRepository);
-const notificationController = new NotificacionController(notificacionService);
+const notificationController = new NotificacionController(notificacionService, usuarioService);
 
 server.setController(NotificacionController, notificationController);
 

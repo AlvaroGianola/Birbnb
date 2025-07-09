@@ -1,16 +1,39 @@
-import { Alojamiento, Moneda } from "../models/entities/Alojamiento";
+import { Foto } from "../models/entities/Foto";
+import {
+	Alojamiento,
+	Moneda,
+	Caracteristica
+} from "../models/entities/Alojamiento";
 import { Ciudad } from "../models/entities/Ciudad";
 import { Direccion } from "../models/entities/Direccion";
 import { Pais } from "../models/entities/Pais";
 import { TipoUsuario, Usuario } from "../models/entities/Usuario";
 import { AlojamientoRepository } from "../models/repositories/alojamientoRepository";
+import { UsuarioRepository } from "../models/repositories/usuarioRepository";
 
 export async function plantarAlojamientoSeeds() {
-	const anfitrion = new Usuario(
+	const usuarioRepo = new UsuarioRepository()
+	const nuevoAnfitrion = new Usuario(
 		"pepito",
 		"pepito@gmail.com",
 		TipoUsuario.ANFITRION
 	);
+
+	const nuevoAnfitrion2 = new Usuario(
+		"maria",
+		"maria@gmail.com",
+		TipoUsuario.ANFITRION
+	);
+
+	const nuevoAnfitrion3 = new Usuario(
+		"joao",
+		"joao@gmail.com",
+		TipoUsuario.ANFITRION
+	);
+
+	const anfitrion = await usuarioRepo.save(nuevoAnfitrion);
+	const anfitrion2 = await usuarioRepo.save(nuevoAnfitrion2);
+	const anfitrion3 = await usuarioRepo.save(nuevoAnfitrion3);
 
 	const alojs = [];
 
@@ -29,18 +52,36 @@ export async function plantarAlojamientoSeeds() {
 			41.903889,
 			12.453056
 		),
-		100,
+		100
 		/*[
         "/images/alojamiento1.jpg",
         "/images/alojamiento2.jpg"    
       ]*/
 	);
+	alojs[0].fotos = [
+		new Foto(
+			"Un porche cerrado de estilo rústico y moderno con una pared de ladrillo visto, techo de madera, un sofá gris, sillas de mimbre y varias plantas verdes.",
+			"/images/alojamiento1.jpg"
+		),
+		new Foto(
+			"Un dormitorio luminoso con paredes de color crema, una cama con cabecero capitoné claro y un armario blanco.",
+			"/images/alojamiento2.jpg"
+		),
+		new Foto(
+			"Un sofá futón gris en una habitación con paredes blancas, techo de madera, plantas en macetas y una estantería con libros.",
+			"/images/alojamiento3.jpg"
+		)
+	];
+	// Asegúrate de importar o definir la característica WIFI
 
-	const anfitrion2 = new Usuario(
-		"maria",
-		"maria@gmail.com",
-		TipoUsuario.ANFITRION
-	);
+	alojs[0].caracteristicas = [
+		Caracteristica.WIFI,
+		Caracteristica.PISCINA,
+		Caracteristica.MASCOTAS_PERMITIDAS,
+		Caracteristica.ESTACIONAMIENTO
+	];
+
+	
 
 	alojs[1] = new Alojamiento(
 		anfitrion2,
@@ -57,17 +98,18 @@ export async function plantarAlojamientoSeeds() {
 			-41.133472,
 			-71.310278
 		),
-		8,
+		8
 		/*[
         "/images/alojamiento1.jpg"
    	 ]*/
 	);
 
-	const anfitrion3 = new Usuario(
-		"joao",
-		"joao@gmail.com",
-		TipoUsuario.ANFITRION
-	);
+	alojs[1].caracteristicas = [
+		Caracteristica.WIFI,
+		Caracteristica.PISCINA,
+		Caracteristica.MASCOTAS_PERMITIDAS,
+		Caracteristica.ESTACIONAMIENTO
+	];
 
 	alojs[2] = new Alojamiento(
 		anfitrion3,
@@ -84,7 +126,7 @@ export async function plantarAlojamientoSeeds() {
 			-22.971177,
 			-43.182543
 		),
-		5,
+		5
 		/*[
         "/images/alojamiento1.jpg",
         "/images/alojamiento2.jpg",
@@ -92,8 +134,10 @@ export async function plantarAlojamientoSeeds() {
     	]*/
 	);
 
+	alojs[2].caracteristicas = [Caracteristica.WIFI];
+
 	alojs[3] = new Alojamiento(
-		new Usuario("sofia", "sofia@gmail.com", TipoUsuario.ANFITRION),
+		anfitrion3,
 		"Cabaña en el Bosque",
 		"Cabaña rústica rodeada de árboles",
 		150,
@@ -107,14 +151,19 @@ export async function plantarAlojamientoSeeds() {
 			-41.9645,
 			-71.5333
 		),
-		6,
+		6
 		/*[
         "/images/alojamiento1.jpg"
    		 ]*/
 	);
 
+	alojs[3].caracteristicas = [
+		Caracteristica.MASCOTAS_PERMITIDAS,
+		Caracteristica.ESTACIONAMIENTO
+	];
+
 	alojs[4] = new Alojamiento(
-		new Usuario("lucas", "lucas@gmail.com", TipoUsuario.ANFITRION),
+		anfitrion3,
 		"Loft Palermo",
 		"Moderno loft en el corazón de Palermo",
 		250,
@@ -128,7 +177,7 @@ export async function plantarAlojamientoSeeds() {
 			-34.5895,
 			-58.4302
 		),
-		2,
+		2
 		/*[
         "/images/alojamiento1.jpg",
         "/images/alojamiento2.jpg",
@@ -137,7 +186,7 @@ export async function plantarAlojamientoSeeds() {
 	);
 
 	alojs[5] = new Alojamiento(
-		new Usuario("ana", "ana@gmail.com", TipoUsuario.ANFITRION),
+		anfitrion3,
 		"Hostel Centro",
 		"Hostel económico en el centro de la ciudad",
 		50,
@@ -151,7 +200,7 @@ export async function plantarAlojamientoSeeds() {
 			-31.4167,
 			-64.1833
 		),
-		30,
+		30
 		/*[
         "/images/alojamiento1.jpg",
         "/images/alojamiento2.jpg"    
@@ -159,7 +208,7 @@ export async function plantarAlojamientoSeeds() {
 	);
 
 	alojs[6] = new Alojamiento(
-		new Usuario("marco", "marco@gmail.com", TipoUsuario.ANFITRION),
+		anfitrion3,
 		"Apartamento Madrid",
 		"Apartamento céntrico y luminoso",
 		120,
@@ -173,11 +222,11 @@ export async function plantarAlojamientoSeeds() {
 			40.42,
 			-3.705
 		),
-		3,
+		3
 	);
 
 	alojs[7] = new Alojamiento(
-		new Usuario("emily", "emily@gmail.com", TipoUsuario.ANFITRION),
+		anfitrion3,
 		"Tiny House",
 		"Pequeña casa moderna ideal para parejas",
 		80,
@@ -191,11 +240,10 @@ export async function plantarAlojamientoSeeds() {
 			-40.1579,
 			-71.3534
 		),
-		2,
+		2
 	);
 
 	const alojRepo = new AlojamientoRepository();
 
-	await Promise.all(alojs.map(aloj => alojRepo.save(aloj)));
-
+	await Promise.all(alojs.map((aloj) => alojRepo.save(aloj)));
 }

@@ -1,6 +1,7 @@
 import { Paper, TextField, Button, Typography, Box } from "@mui/material";
 import { useState } from "react";
 import { crearReserva } from "../../api/api";
+import { useKeycloak } from "../../store/KeycloakProvider";
 
 const enumMoneda = {
     0: "USD",
@@ -11,6 +12,7 @@ export function Reservation( {cantHuespedesMax, precioPorNoche, moneda, alojamie
     const [guests, setGuests] = useState(1);
     const [checkInDate, setCheckInDate] = useState("");
     const [checkOutDate, setCheckOutDate] = useState("");
+    const {estaAutenticado, handleLogin} = useKeycloak(); 
 
     const increase = () => {
         if (guests < cantHuespedesMax) setGuests(guests + 1);
@@ -31,16 +33,22 @@ export function Reservation( {cantHuespedesMax, precioPorNoche, moneda, alojamie
         alert("La fecha de salida debe ser posterior a la de entrada.");
         return;
     }
+    if(!estaAutenticado()) {
+        handleLogin();
+        return;
+    }
 
     const reservaData = {
-        alojamientoId,
+        idAlojamiento: alojamientoId,
         cantHuespedes: guests,
         precioPorNoche,
         rangoFechas: {
             fechaInicio: checkInDate,
             fechaFin: checkOutDate,
-        }
+        },
+        motivo: "Reserva de alojamiento"
     };
+    console.log("Datos de la reserva:", reservaData);
 
     try {
         const response = await crearReserva(reservaData);
@@ -96,7 +104,6 @@ export function Reservation( {cantHuespedesMax, precioPorNoche, moneda, alojamie
                     +
                 </Button>
                 </Box>
-
                 <Button 
                     variant="contained" 
                     color="primary" 

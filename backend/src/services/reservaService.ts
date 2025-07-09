@@ -31,8 +31,8 @@ export class ReservaService {
 		return reserva;
 	}
 
-	async crearSegunDisponibilidad(reservaDTO: any) {
-		const huesped = await this.usuarioService.findById(reservaDTO.idHuesped)
+	async crearSegunDisponibilidad(reservaDTO: any, huespedAuth: any) {
+		const huesped = await this.usuarioService.findOrCreateByKeycloakAuth(huespedAuth)
 		const alojamiento = await this.alojamientoService.findById(reservaDTO.idAlojamiento)
 
 		const fechaInicio = new Date(reservaDTO.rangoFechas.fechaInicio)
@@ -42,19 +42,28 @@ export class ReservaService {
 			huesped,
 			reservaDTO.cantHuespedes,
 			alojamiento,
-			new RangoFechas(fechaInicio, fechaFin),
-			EstadoReserva.PENDIENTE
+			new RangoFechas(fechaInicio, fechaFin)
 		)
-		const nuevaReserva = await this.reservaRepository.create(reserva);
+
+		
 		//se fija si esta disponible en un rango de fechas y si no lo esta, se le avisa al usuario
-		await this.alojamientoService.buscarDisponibilidad(
+		const disponible = await this.alojamientoService.buscarDisponibilidad(
 			alojamiento.id,
-			nuevaReserva.rangoFechas
+			reserva.rangoFechas
 		);
+		if (!disponible) {
+			throw new AppError("El alojamiento no está disponible en las fechas seleccionadas.", 409);
+		}
+		const nuevaReserva = await this.reservaRepository.save(reserva);
 
 		await this.alojamientoService.agregarReservas(nuevaReserva);
-		await this.notificacionService.crear(nuevaReserva, reservaDTO.motivo);
-
+	console.log("Reserva guardada:", nuevaReserva);
+		try {
+			await this.notificacionService.crear(nuevaReserva, reservaDTO.motivo);
+		} catch (error) {
+			console.error("Error al crear la notificación:", error);
+		}
+		console.log("Reserva creada");
 		return this.toDTO(nuevaReserva);
 	}
 
@@ -67,20 +76,19 @@ export class ReservaService {
 		if (reserva.rangoFechas.fechaInicio <= new Date()) {
 			throw new ReservaYaConfirmadaError();
 		}
-		
-		const reservaCancelada =
-			await this.reservaRepository.cancel(reserva);
-		const alojamiento = await this.alojamientoService.borrarReservas(reservaCancelada);
-		const notificacion = await this.notificacionService.crear(reservaCancelada, motivo);
+		reserva.estado = EstadoReserva.CANCELADA;
+		const reservaCancelada = await this.reservaRepository.save(reserva);
+		await this.alojamientoService.borrarReservas(reservaCancelada);
+		await this.notificacionService.crear(reservaCancelada, motivo);
 
 		return this.toDTO(reservaCancelada);
 	}
 
-	async consultarHistorialUsuario(idUsuario) {
-		//se le pasa el id del usuario y se le devuelve el historial de reservas
+	async consultarHistorialUsuario(huespedAuth: any) {
+		const usuario = await this.usuarioService.findOrCreateByKeycloakAuth(huespedAuth)
 
 		const reservas: Reserva[] =
-			await this.reservaRepository.findByUsuario(idUsuario);
+			await this.reservaRepository.findByUsuario(usuario.id);
 		return reservas.map((reserva) => this.toDTO(reserva));
 	}
 
@@ -124,7 +132,7 @@ export class ReservaService {
 		}
 
 		const reservaModificada =
-			await this.reservaRepository.update(reservaVieja);
+			await this.reservaRepository.save(reservaVieja);
 		await this.notificacionService.crear(reservaModificada, reservaDTO.motivo);
 
 		return this.toDTO(reservaModificada);

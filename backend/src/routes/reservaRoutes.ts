@@ -1,7 +1,8 @@
+import { jwtCheck } from "../middlewares/JwtCheck.js";
 import { ReservaController } from "../controllers/reservaController.js";
 import { errorHandler } from "../middlewares/ErrorHandler.js";
 
-export function registerReservaRoutes(app, getController) {
+export function registerReservaRoutes(app, getController, adapterJwtCheck = jwtCheck) {
 	app.get("/reservas", async (req, res, next) => {
 		try {
 			await getController(ReservaController).consultarHistorialUsuario(
@@ -21,7 +22,7 @@ export function registerReservaRoutes(app, getController) {
 		}
 	});
 
-	app.get("/reservas/usuario/:id", async (req, res, next) => {
+	app.get("/reservas/usuario/yo", adapterJwtCheck, async (req, res, next) => {
 		try {
 			await getController(ReservaController).consultarHistorialUsuario(
 				req,
@@ -32,7 +33,7 @@ export function registerReservaRoutes(app, getController) {
 		}
 	});
 
-	app.post("/reservas", async (req, res, next) => {
+	app.post("/reservas", adapterJwtCheck, async (req, res, next) => {
 		try {
 			await getController(ReservaController).crearSegunDisponibilidad(
 				req,

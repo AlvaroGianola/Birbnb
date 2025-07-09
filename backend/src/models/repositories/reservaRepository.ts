@@ -19,31 +19,21 @@ export class ReservaRepository {
 			.populate("rangoFechas");
 	}
 
-	async create(reserva) {
-		const doc = new this.model({
-			...reserva,
-			_id: reserva.id ? new ObjectId(reserva.id) : new ObjectId(), // Aseguramos que el ID sea un ObjectId si se proporciona
-			fechaAlta: new Date(),
-			estado: "PENDIENTE"
-		});
+	async save(reserva) {
+		if (reserva.id) {
+			const reservaActualizada = await this.model.findByIdAndUpdate(
+				reserva.id,
+				reserva,
+				{ new: true, runValidators: true }
+			);
 
-		await doc.save();
-		return doc.toDTO(); // Asegurate de que `toDTO()` exista o lo podés remover
-	}
-
-	async cancel(reserva) {
-		reserva.estado = EstadoReserva.CANCELADA;
-		return this.update(reserva);
-	}
-
-	async update(reserva) {
-		// Implementación de la lógica para actualizar una reserva
-		const reservaActualizada = await this.model.findByIdAndUpdate(
-			reserva.id,
-			reserva,
-			{ new: true }
-		);
-		return reservaActualizada.toDTO();
+			return reservaActualizada;
+		} else {
+			const nuevaReserva = new this.model(reserva);
+			let reservaGuardada = await nuevaReserva.save();
+			
+			return reservaGuardada;
+		}
 	}
 
 	async findByUsuario(id): Promise<Reserva[]> {

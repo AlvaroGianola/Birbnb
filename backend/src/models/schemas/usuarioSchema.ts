@@ -4,6 +4,11 @@ import mongoose from "mongoose";
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const usuarioSchema = new mongoose.Schema({
+	idKeycloak: {
+		type: String
+		//unique: true
+	},
+
 	nombre: {
 		type: String,
 		required: [true, "Debe ingresar un nombre"],

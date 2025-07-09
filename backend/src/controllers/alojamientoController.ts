@@ -47,9 +47,13 @@ export class AlojamientoController {
 			page: page,
 			limit: limit
 		});
+
+		// const { precioMin, precioMax, caracteristicas, cantidadHuespedes, ubicacion } = filterParams;
 		const resultFilter = alojamientoFilterSchema.safeParse(filterParams);
 
-		zodGuardAllForErrors([resultPagination, resultFilter]);
+		zodGuardAllForErrors([resultPagination, resultFilter]); // TODO resultFilter
+
+		// return res.json(filterParams);
 
 		const listaPaginadaAlojamientos = await this.alojamientoService.findAll(
 			resultFilter.data,
@@ -138,5 +142,4 @@ export class AlojamientoController {
 			});
 		}
 	};
-
 }

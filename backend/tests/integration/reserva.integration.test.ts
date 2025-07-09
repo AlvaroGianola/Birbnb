@@ -83,25 +83,22 @@ const usuarioRepositoryMock: jest.Mocked<UsuarioRepository> = {
 	findByName: jest
 		.fn<(username) => Promise<Usuario | null>>()
 		.mockResolvedValue(huespedJuan),
+	findByIdKeycloak: jest
+		.fn<(idKeycloak) => Promise<Usuario>>()
+		.mockResolvedValue(huespedJuan),
 	save: jest
 		.fn<(usuario) => Promise<Usuario>>()
 		.mockResolvedValue(huespedJuan),
 	borrar: jest
 		.fn<(usuario) => Promise<Usuario>>()
 		.mockResolvedValue(huespedJuan),
-	update: jest
-		.fn<(usuario) => Promise<Usuario>>()
-		.mockResolvedValue(huespedJuan),
-
 	findAll: jest
 		.fn<() => Promise<Usuario[]>>()
 		.mockResolvedValue([huespedJuan]),
 	model: null
 };
 
-const usuarioService = new UsuarioService(
-	usuarioRepositoryMock
-);
+const usuarioService = new UsuarioService(usuarioRepositoryMock);
 
 const notificacionRepository: jest.Mocked<NotificacionRepository> = {
 	findById: jest
@@ -135,7 +132,7 @@ const notificacionRepository: jest.Mocked<NotificacionRepository> = {
 };
 
 const notificacionService = new NotificacionService(notificacionRepository);
-const notificationController = new NotificacionController(notificacionService);
+const notificationController = new NotificacionController(notificacionService, usuarioService);
 
 const alojamientoRepositoryMock: jest.Mocked<AlojamientoRepository> = {
 	findByName: jest
@@ -165,13 +162,7 @@ server.setController(ReservaController, alojamientoController);
 // Mockeo del repository de reserva
 const reservaRepository: jest.Mocked<ReservaRepository> = {
 	findById: jest.fn<(id) => Promise<Reserva>>().mockResolvedValue(reserva),
-	create: jest
-		.fn<(reserva: Reserva) => Promise<Reserva>>()
-		.mockResolvedValue(reserva),
-	cancel: jest
-		.fn<(reserva: Reserva) => Promise<Reserva>>()
-		.mockResolvedValue(reserva),
-	update: jest
+	save: jest
 		.fn<(reserva: Reserva) => Promise<Reserva>>()
 		.mockResolvedValue(reserva),
 	findByUsuario: jest
@@ -227,7 +218,7 @@ describe("Tests de integración para /reservas", () => {
 			});
 
 		expect(response.status).toBe(201);
-		expect(reservaRepository.create).toHaveBeenCalled();
+		expect(reservaRepository.save).toHaveBeenCalled();
 	});
 
 	test("PUT /reservas/:id modifica una reserva", async () => {
@@ -244,7 +235,7 @@ describe("Tests de integración para /reservas", () => {
 				motivo: "Modificación de prueba"
 			});
 		expect(response.status).toBe(200);
-		expect(reservaRepository.update).toHaveBeenCalled();
+		expect(reservaRepository.save).toHaveBeenCalled();
 	});
 
 	test("DELETE /reservas/:id elimina una reserva", async () => {
@@ -255,7 +246,7 @@ describe("Tests de integración para /reservas", () => {
 		});
 
 		expect(response.status).toBe(200);
-		expect(reservaRepository.cancel).toHaveBeenCalled();
+		expect(reservaRepository.save).toHaveBeenCalled();
 	});
 
 	test("GET /reservas/usuario/:id devuelve reservas de un usuario", async () => {

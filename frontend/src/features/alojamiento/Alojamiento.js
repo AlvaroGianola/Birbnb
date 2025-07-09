@@ -5,17 +5,17 @@ import { alojamientos , MONEDAS, CARACTERISTICAS} from '../../mockData/alojamien
 import { Gallery } from '../../components/gallery/Gallery';
 import { Detail } from '../../components/detail/Detail'; 
 import { Reservation } from '../../components/reservation/Reservation';
-//import { getAlojamientoPorId } from '../../api/api';
+import { getAlojamientoPorId } from '../../api/api';
 
 export function Alojamiento() {
     const { id } = useParams();
-    const alojamiento = alojamientos.find(a => a.id === id);
+    //const alojamiento = alojamientos.find(a => a.id === id);
 
-    //const [alojamiento, setAlojamiento] = useState()
+    const [alojamiento, setAlojamiento] = useState()
 
-    //useEffect(() => {
-    //    getAlojamientoPorId(id).then(setAlojamiento)
-    //}, [id])
+    useEffect(() => {
+        getAlojamientoPorId(id).then(setAlojamiento)
+    }, [id])
 
     if (!alojamiento) return <div>Alojamiento no encontrado</div>;
 
