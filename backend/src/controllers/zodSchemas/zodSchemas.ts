@@ -68,6 +68,10 @@ export const ubicacionSchema = z.string(); // espera nombre de ciudad
 // 		}
 // 	);
 
+const caracteristicaEnumSchema = z.coerce
+	.number()
+	.pipe(z.nativeEnum(Caracteristica));
+
 export const alojamientoFilterSchema = z
 	.object({
 		ubicacion: ubicacionSchema,
@@ -76,8 +80,8 @@ export const alojamientoFilterSchema = z
 		precioMax: z.coerce.number().nonnegative(),
 		cantHuespedesMax: z.coerce.number().min(1).nonnegative(),
 		caracteristicas: z
-			.array(z.nativeEnum(Caracteristica))
-			.or(z.nativeEnum(Caracteristica))
+			.array(caracteristicaEnumSchema)
+			.or(caracteristicaEnumSchema)
 	})
 	.partial()
 	.strict()
