@@ -3,16 +3,25 @@ import NotificationsIcon from '@mui/icons-material/Notifications'
 import { useEffect, useState } from "react"
 import { NotificationPopover } from "./NotificationPopover"
 import { getNotificacionesLeidas } from "../../api/api"
+import { useKeycloak } from "../../store/KeycloakProvider"
 
 export function NotificationBell() {
     const [anchorEl, setAnchorEl] = useState(null)
     const [notificaciones, setNotificaciones] = useState(null)
     const open = Boolean(anchorEl)
-
-    const ID_USUARIO = "1" // De algún lado hay que sacarlo
+    const { keycloak } = useKeycloak()
 
     function buscarNotificaciones() {
-        getNotificacionesLeidas(ID_USUARIO, false).then(setNotificaciones)
+        if (keycloak && keycloak.authenticated) {
+            getNotificacionesLeidas(false) // Quiero las no leídas
+                .then((notificaciones) => {
+                    setNotificaciones(notificaciones)
+                    console.log("Notificaciones obtenidas:", notificaciones)
+                })
+                .catch((error) => {
+                    console.error("Error al obtener las notificaciones:", error)
+                })
+        }
     }
 
     function handleClick(event) {
@@ -25,7 +34,7 @@ export function NotificationBell() {
         setAnchorEl(null)
     }
 
-    useEffect(()=> {
+    useEffect(() => {
         buscarNotificaciones()
     }, [])
 

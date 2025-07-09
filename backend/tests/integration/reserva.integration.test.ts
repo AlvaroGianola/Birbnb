@@ -134,7 +134,7 @@ const notificacionRepository: jest.Mocked<NotificacionRepository> = {
 };
 
 const notificacionService = new NotificacionService(notificacionRepository);
-const notificationController = new NotificacionController(notificacionService);
+const notificationController = new NotificacionController(notificacionService, usuarioService);
 
 const alojamientoRepositoryMock: jest.Mocked<AlojamientoRepository> = {
 	findByName: jest

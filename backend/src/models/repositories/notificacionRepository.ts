@@ -30,7 +30,6 @@ export class NotificacionRepository {
 	}
 
 	async save(notificacion: any): Promise<Notificacion> {
-		console.log("Guardando notificación:", notificacion);
 		if (notificacion.id) {
 			const notificacionActualizada = await this.model.findByIdAndUpdate(
 				notificacion.id,

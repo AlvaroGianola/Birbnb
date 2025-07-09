@@ -8,7 +8,7 @@ const notificacionSchema = new mongoose.Schema(
 		},
 		usuario: {
 			type: mongoose.Schema.Types.ObjectId,
-			ref: "usuario",
+			ref: "Usuario",
 			required: true
 		},
 		fechaAlta: {

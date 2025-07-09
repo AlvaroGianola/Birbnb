@@ -23,9 +23,9 @@ export async function getAlojamientos(params) {
     return response.data
 }
 
-export async function getNotificacionesLeidas(idUsuario, leidas) {
+export async function getNotificacionesLeidas(leidas) {
 
-    const response = await apiClient.get(`/usuarios/${idUsuario}/notificaciones?leida=${leidas}`)
+    const response = await apiClient.get(`/notificaciones/usuario/yo?leida=${leidas}`)
 
     return response.data
 }

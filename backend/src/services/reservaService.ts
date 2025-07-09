@@ -33,7 +33,6 @@ export class ReservaService {
 
 	async crearSegunDisponibilidad(reservaDTO: any, huespedAuth: any) {
 		const huesped = await this.usuarioService.findOrCreateByKeycloakAuth(huespedAuth)
-
 		const alojamiento = await this.alojamientoService.findById(reservaDTO.idAlojamiento)
 
 		const fechaInicio = new Date(reservaDTO.rangoFechas.fechaInicio)
