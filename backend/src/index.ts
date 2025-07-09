@@ -27,21 +27,21 @@ async function main() {
 
 	// Configuración de dependencias
 
+	const usuarioRepo = new UsuarioRepository();
+	const usuarioService = new UsuarioService(usuarioRepo);
+	const usuarioController = new UsuarioController(usuarioService);
+
 	const notificacionRepository = new NotificacionRepository();
 	const notificacionService = new NotificacionService(notificacionRepository);
 	const notificacionController = new NotificacionController(
-		notificacionService
+		notificacionService, 
+		usuarioService
 	);
 	const alojamientoRepo = new AlojamientoRepository();
 	const alojamientoService = new AlojamientoService(alojamientoRepo);
 	const alojamientoController = new AlojamientoController(alojamientoService);
 
 	const reservaRepo = new ReservaRepository();
-
-	const usuarioRepo = new UsuarioRepository();
-	const usuarioService = new UsuarioService(usuarioRepo);
-	const usuarioController = new UsuarioController(usuarioService);
-	
 	const reservaService = new ReservaService(
 		reservaRepo,
 		alojamientoService,

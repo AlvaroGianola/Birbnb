@@ -20,8 +20,8 @@ export function Gallery({ fotos }) {
             </button>
 
             <img 
-                src={fotos[currentIndex]} 
-                alt={`Imagen ${currentIndex + 1}`} 
+                src={fotos[currentIndex].path} 
+                alt={fotos[currentIndex].descripcion ||`Imagen ${currentIndex + 1}`} 
                 className="gallery-image"
             />
 

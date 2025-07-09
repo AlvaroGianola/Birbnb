@@ -17,20 +17,19 @@ export class AlojamientoRepository {
 	async findAll(filter: AlojamientoFilter): Promise<Alojamiento[] | null> {
 		const query: any = {}; // a continuacion juntamos queries
 
-		if (filter.direccion) {
-			query.direccion = filter.direccion;
+		if (filter.ubicacion) {
+			query.direccion.ciudad.nombre = filter.ubicacion;
 		}
-		if (filter.rangoPrecios) {
-			const { min, max } = filter.rangoPrecios;
-			if (min) {
+		if (filter.precioMin && filter.precioMax) {
+			if (filter.precioMin) {
 				query.precioPorNoche = {
-					$gte: filter.rangoPrecios.min
+					$gte: filter.precioMin
 				};
 			}
-			if (max) {
+			if (filter.precioMax) {
 				query.precioPorNoche = {
 					...query.precioPorNoche,
-					$lte: filter.rangoPrecios.max
+					$lte: filter.precioMax
 				};
 			}
 		}

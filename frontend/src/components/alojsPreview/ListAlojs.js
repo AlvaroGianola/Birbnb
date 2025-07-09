@@ -16,8 +16,9 @@ const BusquedaPage = () => {
   const [alojamientos, setAlojamientos] = useState([]);
   const [totalPaginas, setTotalPaginas] = useState(1);
 
-  const page = parseInt(searchParams.get("page") || "1");
-  const limit = parseInt(searchParams.get("limit") || "10");
+
+  const page = 1;
+  const limit = 10;
 
   const filtros = useMemo(() => ({
     ubicacion: searchParams.get("ubicacion") || "",
