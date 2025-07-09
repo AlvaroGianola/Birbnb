@@ -1,0 +1,20 @@
+services:
+  backend:
+    build: .
+    working_dir: /src/app
+    volumes:
+      - ./:/src/app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo
+  mongo:
+    image: mongo:8
+    ports:
+      - "27017:27017"
+    command: mongod --noauth --bind_ip_all
+    volumes:
+      - mongo-data:/data/birbnb
+volumes:
+  mongo-data:
+    driver: local

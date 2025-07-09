@@ -7,6 +7,7 @@ import { Alojamiento } from './features/alojamiento/Alojamiento';
 import { ErrorPage } from './features/errorPage/ErrorPage';
 import BusquedaPage from "./components/alojsPreview/ListAlojs";
 import { KeycloakProvider } from "./store/KeycloakProvider";
+import { Reservas } from "./features/reservas/Reservas";
 
 const lightTheme = createTheme({
   palette: {
@@ -38,6 +39,8 @@ function App() {
               <Route path="/alojamiento/:id" element={<Alojamiento />} />
               {/* Agregar más rutas que tengan el layout*/}
               <Route path="/busqueda" element={<BusquedaPage />} />
+              <Route path="/reservas" element={<Reservas />} />
+              {/* Rutas de ejemplo, se pueden eliminar o modificar */}
             </Route>
             <Route path="*" element={<ErrorPage />} />
             {/* Acá se pueden agregar rutas que no tengan el layout predeterminado*/}
