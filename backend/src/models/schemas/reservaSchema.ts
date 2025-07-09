@@ -4,14 +4,14 @@ import { EstadoReserva, Reserva } from "../entities/Reserva.js";
 export const reservaSchema = new mongoose.Schema(
 	{
 		/*
-    #fechaAlta;
-    #huespedReservador;
-    #cantHuespedes;
-    #alojamiento;
-    #rangoFechas: RangoFechas;
-    #estado;
-    #precioPorNoche;
-    */
+	#fechaAlta;
+	#huespedReservador;
+	#cantHuespedes;
+	#alojamiento;
+	#rangoFechas: RangoFechas;
+	#estado;
+	#precioPorNoche;
+	*/
 		_id: {
 			type: mongoose.Schema.Types.ObjectId,
 			default: () => new mongoose.Types.ObjectId(),
@@ -37,9 +37,14 @@ export const reservaSchema = new mongoose.Schema(
 			required: true
 		},
 		rangoFechas: {
-			type: mongoose.Schema.Types.ObjectId,
-			ref: "RangoFechas",
-			required: true
+			fechaInicio: {
+				type: Date,
+				required: true
+			},
+			fechaFin: {
+				type: Date,
+				required: true
+			}
 		},
 		estado: {
 			type: Number,

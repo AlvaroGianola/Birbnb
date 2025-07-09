@@ -43,18 +43,21 @@ export class ReservaService {
 			huesped,
 			reservaDTO.cantHuespedes,
 			alojamiento,
-			new RangoFechas(fechaInicio, fechaFin),
-			EstadoReserva.PENDIENTE
+			new RangoFechas(fechaInicio, fechaFin)
 		)
-		
+
 		const nuevaReserva = await this.reservaRepository.save(reserva);
 		//se fija si esta disponible en un rango de fechas y si no lo esta, se le avisa al usuario
-		await this.alojamientoService.buscarDisponibilidad(
+		const disponible = await this.alojamientoService.buscarDisponibilidad(
 			alojamiento.id,
 			nuevaReserva.rangoFechas
 		);
+		if(!disponible) {
+			throw new AppError("El alojamiento no está disponible en las fechas seleccionadas.", 409);
+		}
 
 		await this.alojamientoService.agregarReservas(nuevaReserva);
+
 		await this.notificacionService.crear(nuevaReserva, reservaDTO.motivo);
 
 		return this.toDTO(nuevaReserva);
@@ -69,11 +72,10 @@ export class ReservaService {
 		if (reserva.rangoFechas.fechaInicio <= new Date()) {
 			throw new ReservaYaConfirmadaError();
 		}
-		
-		const reservaCancelada =
-			await this.reservaRepository.cancel(reserva);
-		const alojamiento = await this.alojamientoService.borrarReservas(reservaCancelada);
-		const notificacion = await this.notificacionService.crear(reservaCancelada, motivo);
+		reserva.estado = EstadoReserva.CANCELADA;
+		const reservaCancelada = await this.reservaRepository.save(reserva);
+		await this.alojamientoService.borrarReservas(reservaCancelada);
+		await this.notificacionService.crear(reservaCancelada, motivo);
 
 		return this.toDTO(reservaCancelada);
 	}

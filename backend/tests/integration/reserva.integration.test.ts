@@ -167,9 +167,6 @@ const reservaRepository: jest.Mocked<ReservaRepository> = {
 	save: jest
 		.fn<(reserva: Reserva) => Promise<Reserva>>()
 		.mockResolvedValue(reserva),
-	cancel: jest
-		.fn<(reserva: Reserva) => Promise<Reserva>>()
-		.mockResolvedValue(reserva),
 	findByUsuario: jest
 		.fn<(id) => Promise<Reserva[]>>()
 		.mockResolvedValue([reserva]),
@@ -251,7 +248,7 @@ describe("Tests de integración para /reservas", () => {
 		});
 
 		expect(response.status).toBe(200);
-		expect(reservaRepository.cancel).toHaveBeenCalled();
+		expect(reservaRepository.save).toHaveBeenCalled();
 	});
 
 	test("GET /reservas/usuario/:id devuelve reservas de un usuario", async () => {
