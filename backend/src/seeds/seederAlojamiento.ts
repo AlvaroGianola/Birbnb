@@ -12,13 +12,28 @@ import { AlojamientoRepository } from "../models/repositories/alojamientoReposit
 import { UsuarioRepository } from "../models/repositories/usuarioRepository";
 
 export async function plantarAlojamientoSeeds() {
-	const anfitrion = new Usuario(
+	const usuarioRepo = new UsuarioRepository()
+	const nuevoAnfitrion = new Usuario(
 		"pepito",
 		"pepito@gmail.com",
 		TipoUsuario.ANFITRION
 	);
-	const usuarioRepo = new UsuarioRepository()
-	usuarioRepo.save(anfitrion);
+
+	const nuevoAnfitrion2 = new Usuario(
+		"maria",
+		"maria@gmail.com",
+		TipoUsuario.ANFITRION
+	);
+
+	const nuevoAnfitrion3 = new Usuario(
+		"joao",
+		"joao@gmail.com",
+		TipoUsuario.ANFITRION
+	);
+
+	const anfitrion = await usuarioRepo.save(nuevoAnfitrion);
+	const anfitrion2 = await usuarioRepo.save(nuevoAnfitrion2);
+	const anfitrion3 = await usuarioRepo.save(nuevoAnfitrion3);
 
 	const alojs = [];
 
@@ -66,11 +81,7 @@ export async function plantarAlojamientoSeeds() {
 		Caracteristica.ESTACIONAMIENTO
 	];
 
-	const anfitrion2 = new Usuario(
-		"maria",
-		"maria@gmail.com",
-		TipoUsuario.ANFITRION
-	);
+	
 
 	alojs[1] = new Alojamiento(
 		anfitrion2,
@@ -100,12 +111,6 @@ export async function plantarAlojamientoSeeds() {
 		Caracteristica.ESTACIONAMIENTO
 	];
 
-	const anfitrion3 = new Usuario(
-		"joao",
-		"joao@gmail.com",
-		TipoUsuario.ANFITRION
-	);
-
 	alojs[2] = new Alojamiento(
 		anfitrion3,
 		"Depto Copacabana",
@@ -132,7 +137,7 @@ export async function plantarAlojamientoSeeds() {
 	alojs[2].caracteristicas = [Caracteristica.WIFI];
 
 	alojs[3] = new Alojamiento(
-		new Usuario("sofia", "sofia@gmail.com", TipoUsuario.ANFITRION),
+		anfitrion3,
 		"Cabaña en el Bosque",
 		"Cabaña rústica rodeada de árboles",
 		150,
@@ -158,7 +163,7 @@ export async function plantarAlojamientoSeeds() {
 	];
 
 	alojs[4] = new Alojamiento(
-		new Usuario("lucas", "lucas@gmail.com", TipoUsuario.ANFITRION),
+		anfitrion3,
 		"Loft Palermo",
 		"Moderno loft en el corazón de Palermo",
 		250,
@@ -181,7 +186,7 @@ export async function plantarAlojamientoSeeds() {
 	);
 
 	alojs[5] = new Alojamiento(
-		new Usuario("ana", "ana@gmail.com", TipoUsuario.ANFITRION),
+		anfitrion3,
 		"Hostel Centro",
 		"Hostel económico en el centro de la ciudad",
 		50,
@@ -203,7 +208,7 @@ export async function plantarAlojamientoSeeds() {
 	);
 
 	alojs[6] = new Alojamiento(
-		new Usuario("marco", "marco@gmail.com", TipoUsuario.ANFITRION),
+		anfitrion3,
 		"Apartamento Madrid",
 		"Apartamento céntrico y luminoso",
 		120,
@@ -221,7 +226,7 @@ export async function plantarAlojamientoSeeds() {
 	);
 
 	alojs[7] = new Alojamiento(
-		new Usuario("emily", "emily@gmail.com", TipoUsuario.ANFITRION),
+		anfitrion3,
 		"Tiny House",
 		"Pequeña casa moderna ideal para parejas",
 		80,

@@ -40,7 +40,7 @@ export class NotificacionRepository {
                 runValidators: true,
                 upsert: true
             }
-        );
+        ).populate("usuario");
     }
 
 	/*

@@ -5,8 +5,8 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const usuarioSchema = new mongoose.Schema({
 	idKeycloak: {
-		type: String,
-		unique: true
+		type: String
+		//unique: true
 	},
 
 	nombre: {
