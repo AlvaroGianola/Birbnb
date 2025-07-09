@@ -51,7 +51,7 @@ export class ReservaService {
 			alojamiento.id,
 			nuevaReserva.rangoFechas
 		);
-		if(!disponible) {
+		if (!disponible) {
 			throw new AppError("El alojamiento no está disponible en las fechas seleccionadas.", 409);
 		}
 
@@ -79,11 +79,11 @@ export class ReservaService {
 		return this.toDTO(reservaCancelada);
 	}
 
-	async consultarHistorialUsuario(idUsuario) {
-		//se le pasa el id del usuario y se le devuelve el historial de reservas
+	async consultarHistorialUsuario(huespedAuth: any) {
+		const usuario = await this.usuarioService.findOrCreateByKeycloakAuth(huespedAuth)
 
 		const reservas: Reserva[] =
-			await this.reservaRepository.findByUsuario(idUsuario);
+			await this.reservaRepository.findByUsuario(usuario.id);
 		return reservas.map((reserva) => this.toDTO(reserva));
 	}
 

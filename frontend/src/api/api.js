@@ -36,3 +36,9 @@ export async function getAlojamientoPorId(id) {
 
     return response.data
 }
+
+export async function crearReserva(reserva) {
+    const response = await apiClient.post(`/reservas`, reserva)
+
+    return response.data
+}
