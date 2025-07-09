@@ -49,24 +49,24 @@ export class AlojamientoController {
 		});
 
 		// const { precioMin, precioMax, caracteristicas, cantidadHuespedes, ubicacion } = filterParams;
-		//const resultFilter = alojamientoFilterSchema.safeParse(filterParams);
+		const resultFilter = alojamientoFilterSchema.safeParse(filterParams);
 
-		zodGuardAllForErrors([resultPagination]); // TODO resultFilter
+		zodGuardAllForErrors([resultPagination, resultFilter]); // TODO resultFilter
 
-		return res.json(filterParams);
+		// return res.json(filterParams);
 
-		// const listaPaginadaAlojamientos = await this.alojamientoService.findAll(
-		// 	resultFilter.data,
-		// 	resultPagination.data
-		// );
+		const listaPaginadaAlojamientos = await this.alojamientoService.findAll(
+			resultFilter.data,
+			resultPagination.data
+		);
 
-		// if (!listaPaginadaAlojamientos.data) {
-		// 	throw new NotFoundError(
-		// 		"No se encontraron alojamientos disponibles con los filtros especificados"
-		// 	);
-		// }
+		if (!listaPaginadaAlojamientos.data) {
+			throw new NotFoundError(
+				"No se encontraron alojamientos disponibles con los filtros especificados"
+			);
+		}
 
-		// return res.json(listaPaginadaAlojamientos);
+		return res.json(listaPaginadaAlojamientos);
 	};
 
 	findById = async (req: Request, res: Response) => {
