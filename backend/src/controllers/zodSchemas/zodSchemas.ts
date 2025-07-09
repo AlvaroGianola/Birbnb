@@ -37,15 +37,17 @@ export const paginationSchema = z.object({
 //});
 
 // la ubicacion o es por direccion ciudad pais, o por latitud y longitud
-export const direccionSchema = z
-	.object({
-		calle: z.string(),
-		altura: z.coerce.number(),
-		ciudad: z.string(),
-		lat: z.number(),
-		long: z.number()
-	})
-	.strict();
+// export const direccionSchema = z
+// 	.object({
+// 		calle: z.string(),
+// 		altura: z.coerce.number(),
+// 		ciudad: z.string(),
+// 		lat: z.number(),
+// 		long: z.number()
+// 	})
+// 	.strict();
+
+export const ubicacionSchema = z.string(); // espera nombre de ciudad
 
 export const rangoPreciosSchema = z // si existe solo "min", entonces es desde "min" hasta el infinito, si existe solo "max", entonces entre 0 y "max".
 	.object({
@@ -68,8 +70,8 @@ export const rangoPreciosSchema = z // si existe solo "min", entonces es desde "
 
 export const alojamientoFilterSchema = z
 	.object({
-		direccion: direccionSchema, // si no existe, entonces no se filtra por direccion
-		rangoPrecios: rangoPreciosSchema, // si no existe, entonces no se filtra por precio 
+		ubicaciion: ubicacionSchema,
+		rangoPrecios: rangoPreciosSchema,
 		cantHuespedesMax: z.number().min(1),
 		caracteristicas: z.array(z.nativeEnum(Caracteristica))
 	})
