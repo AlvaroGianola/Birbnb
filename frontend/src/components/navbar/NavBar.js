@@ -6,7 +6,7 @@ import { useKeycloak } from "../../store/KeycloakProvider";
 
 export function NavBar() {
     const navigate = useNavigate()
-    const { handleLogin, handleLogout, estaAutenticado } = useKeycloak()
+    const { handleLogin, handleLogout, estaAutenticado, handleRegister } = useKeycloak()
 
     return (
         <>
@@ -30,30 +30,24 @@ export function NavBar() {
                     {estaAutenticado() ? (<Button
                         variant="outlined"
                         onClick={handleLogout}
-                        sx={{
-                            display: {
-                                xs: "none",
-                                md: "block"
-                            }
-                        }}
-                    >Cerrar sesión</Button>) : (<Button
-                        variant="contained"
-                        onClick={handleLogin}
-                        sx={{
-                            display: {
-                                xs: "none",
-                                md: "block"
-                            }
-                        }}
-                    >iniciar sesión</Button>)}
-                    <Tooltip title="Iniciar sesión">
+                    >Cerrar sesión</Button>) : (<>
+                        <Button
+                            variant="contained"
+                            onClick={handleRegister}
+                        >Registrarse</Button>
+                        <Button
+                            variant="contained"
+                            onClick={handleLogin}
+                        >iniciar sesión</Button>
+                    </>)}
+                    {/*<Tooltip title="Iniciar sesión">
                         <IconButton
                             color="primary"
                             sx={{ display: { xs: "block", md: "none" } }}
                         >
                             <AccountCircle fontSize="large" />
                         </IconButton>
-                    </Tooltip>
+                    </Tooltip> */}
                 </Toolbar>
             </AppBar>
         </>

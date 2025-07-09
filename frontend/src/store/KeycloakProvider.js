@@ -40,11 +40,13 @@ export function KeycloakProvider({ children }) {
 
     const handleLogout = () => keycloak?.logout()
 
+    const handleRegister = () => keycloak?.register()
+
     const estaAutenticado = () => keycloak ? keycloak.authenticated : false
 
     return (
         <KeycloakContext.Provider
-            value={{ keycloak, handleLogin, handleLogout, estaAutenticado}}
+            value={{ keycloak, handleLogin, handleLogout, estaAutenticado, handleRegister}}
             >
                 {keycloak ? children : <div>🔒 Cargando autenticación...</div>}
         </KeycloakContext.Provider>
