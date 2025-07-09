@@ -1,5 +1,5 @@
 import { Foto } from "../models/entities/Foto";
-import { Alojamiento, Moneda } from "../models/entities/Alojamiento";
+import { Alojamiento, Moneda, Caracteristica } from "../models/entities/Alojamiento";
 import { Ciudad } from "../models/entities/Ciudad";
 import { Direccion } from "../models/entities/Direccion";
 import { Pais } from "../models/entities/Pais";
@@ -41,6 +41,14 @@ export async function plantarAlojamientoSeeds() {
 		new Foto("Un dormitorio luminoso con paredes de color crema, una cama con cabecero capitoné claro y un armario blanco.", "/images/alojamiento2.jpg"),
 		new Foto("Un sofá futón gris en una habitación con paredes blancas, techo de madera, plantas en macetas y una estantería con libros.", "/images/alojamiento3.jpg")
 	 ];
+	// Asegúrate de importar o definir la característica WIFI
+	
+	alojs[0].caracteristicas = [
+		Caracteristica.WIFI,
+		Caracteristica.PISCINA,
+		Caracteristica.MASCOTAS_PERMITIDAS,
+		Caracteristica.ESTACIONAMIENTO,
+	];
 
 	const anfitrion2 = new Usuario(
 		"maria",
@@ -68,6 +76,13 @@ export async function plantarAlojamientoSeeds() {
         "/images/alojamiento1.jpg"
    	 ]*/
 	);
+
+	alojs[1].caracteristicas = [
+		Caracteristica.WIFI,
+		Caracteristica.PISCINA,
+		Caracteristica.MASCOTAS_PERMITIDAS,
+		Caracteristica.ESTACIONAMIENTO,
+	];
 
 	const anfitrion3 = new Usuario(
 		"joao",
@@ -98,6 +113,11 @@ export async function plantarAlojamientoSeeds() {
     	]*/
 	);
 
+
+	alojs[2].caracteristicas = [
+		Caracteristica.WIFI,
+	];
+
 	alojs[3] = new Alojamiento(
 		new Usuario("sofia", "sofia@gmail.com", TipoUsuario.ANFITRION),
 		"Cabaña en el Bosque",
@@ -118,6 +138,11 @@ export async function plantarAlojamientoSeeds() {
         "/images/alojamiento1.jpg"
    		 ]*/
 	);
+
+	alojs[3].caracteristicas = [
+		Caracteristica.MASCOTAS_PERMITIDAS,
+		Caracteristica.ESTACIONAMIENTO,
+	];
 
 	alojs[4] = new Alojamiento(
 		new Usuario("lucas", "lucas@gmail.com", TipoUsuario.ANFITRION),

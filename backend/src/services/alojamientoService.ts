@@ -34,7 +34,7 @@ export class AlojamientoService {
 		const page = pagination.page;
 		const limit = pagination.limit;
 		const _offset = (page - 1) * limit; // indice por donde empieza a tomar datos
-
+		
 		const listaAlojamientos =
 			await this.alojamientoRepository.findAll(filter);
 		const listaAlojamientosDTO = listaAlojamientos.map((alojamiento) =>
