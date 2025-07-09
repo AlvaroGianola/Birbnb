@@ -37,7 +37,7 @@ export class AlojamientoRepository {
 
 		console.log("filter.caracteristicas:", filter.caracteristicas);
 
-		if (filter.caracteristicas === undefined) {
+		if (!(filter.caracteristicas === undefined)) {
 			if (!Array.isArray(filter.caracteristicas)) {
 				filter.caracteristicas = Array.of(filter.caracteristicas);
 			}
