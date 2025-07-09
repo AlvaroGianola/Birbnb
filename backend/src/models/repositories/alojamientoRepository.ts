@@ -35,18 +35,7 @@ export class AlojamientoRepository {
 			query.cantHuespedesMax = { $gte: filter.cantHuespedesMax };
 		}
 
-		console.log("filter.caracteristicas:", filter.caracteristicas);
-
-		if (filter.caracteristicas) {
-			if (!Array.isArray(filter.caracteristicas)) {
-				filter.caracteristicas = Array.of(filter.caracteristicas);
-			}
-
-			console.log(
-				"filter.caracteristicas (true):",
-				filter.caracteristicas
-			);
-
+		if (filter.caracteristicas === undefined) {
 			query.caracteristicas = { $all: filter.caracteristicas };
 		}
 
