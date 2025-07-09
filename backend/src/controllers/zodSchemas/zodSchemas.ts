@@ -79,9 +79,7 @@ export const alojamientoFilterSchema = z
 		precioMin: z.coerce.number().nonnegative(),
 		precioMax: z.coerce.number().nonnegative(),
 		cantHuespedesMax: z.coerce.number().min(1).nonnegative(),
-		caracteristicas: z
-			.array(caracteristicaEnumSchema)
-			.or(caracteristicaEnumSchema)
+		caracteristicas: z.array(caracteristicaEnumSchema)
 	})
 	.partial()
 	.strict()
