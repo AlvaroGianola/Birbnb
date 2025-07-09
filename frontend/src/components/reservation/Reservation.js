@@ -9,6 +9,11 @@ const enumMoneda = {
 export function Reservation( {cantHuespedesMax, precioPorNoche, moneda} ) {
     const [guests, setGuests] = useState(1);
 
+    const handleSubmit = (event) => {
+        event.preventDefault();
+        
+    }
+
     const increase = () => {
         if (guests < cantHuespedesMax) setGuests(guests + 1);
     };
@@ -57,7 +62,7 @@ export function Reservation( {cantHuespedesMax, precioPorNoche, moneda} ) {
                 </Button>
                 </Box>
 
-                <Button variant="contained" color="primary" fullWidth sx={{ mt: 2 }}>
+                <Button variant="contained" color="primary" fullWidth sx={{ mt: 2 }} onClick={handleSubmit}>
                     Reservar
                 </Button>
             </form>

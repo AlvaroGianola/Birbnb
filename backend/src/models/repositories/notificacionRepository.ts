@@ -20,11 +20,11 @@ export class NotificacionRepository {
 			query.leida = filters.leida;
 		}
 
-		return this.model.find(query);
+		return this.model.find(query).populate("usuario");
 	}
 
 	async findById(id: any): Promise<Notificacion> {
-		const notificacion = await this.model.findById(id);
+		const notificacion = await this.model.findById(id).populate("usuario");
 
 		return notificacion;
 	}
@@ -35,12 +35,12 @@ export class NotificacionRepository {
 				notificacion.id,
 				notificacion,
 				{ new: true, runValidators: true }
-			);
+			).populate("usuario");
 
 			return notificacionActualizada;
 		} else {
 			const nuevaNotificacion = new this.model(notificacion);
-			const notificacionGuardada = await nuevaNotificacion.save();
+			const notificacionGuardada = await nuevaNotificacion.save().populate("usuario");
 
 			return notificacionGuardada;
 		}
