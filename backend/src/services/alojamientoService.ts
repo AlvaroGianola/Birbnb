@@ -34,7 +34,7 @@ export class AlojamientoService {
 		const page = pagination.page;
 		const limit = pagination.limit;
 		const _offset = (page - 1) * limit; // indice por donde empieza a tomar datos
-		
+
 		const listaAlojamientos =
 			await this.alojamientoRepository.findAll(filter);
 		const listaAlojamientosDTO = listaAlojamientos.map((alojamiento) =>
@@ -97,13 +97,17 @@ export class AlojamientoService {
 
 	async agregarReservas(nuevaReserva: Reserva) {
 		nuevaReserva.alojamiento.agregarReserva(nuevaReserva);
-		return await this.alojamientoRepository.save(nuevaReserva.alojamiento)
+		return await this.alojamientoRepository.save(nuevaReserva.alojamiento);
 	}
 
 	async borrarReservas(unaReserva: any) {
-		const alojamiento = await this.alojamientoRepository.findById(unaReserva.alojamiento.id);
-		if(!alojamiento) {
-			throw new NotFoundError(`Alojamiento con id ${unaReserva.alojamiento.id} no encontrado.`);
+		const alojamiento = await this.alojamientoRepository.findById(
+			unaReserva.alojamiento.id
+		);
+		if (!alojamiento) {
+			throw new NotFoundError(
+				`Alojamiento con id ${unaReserva.alojamiento.id} no encontrado.`
+			);
 		}
 		alojamiento.borrarReserva(unaReserva.id);
 		const save = await this.alojamientoRepository.save(alojamiento);

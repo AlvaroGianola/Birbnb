@@ -70,11 +70,11 @@ export const ubicacionSchema = z.string(); // espera nombre de ciudad
 
 export const alojamientoFilterSchema = z
 	.object({
-		ubicaciion: ubicacionSchema,
+		ubicacion: ubicacionSchema,
 		// rangoPrecios: rangoPreciosSchema,
 		precioMin: z.coerce.number().nonnegative(),
 		precioMax: z.coerce.number().nonnegative(),
-		cantHuespedesMax: z.coerce.number().min(1),
+		cantHuespedesMax: z.coerce.number().min(1).nonnegative(),
 		caracteristicas: z.array(z.nativeEnum(Caracteristica))
 	})
 	.partial()
