@@ -1,6 +1,7 @@
 import { ObjectId } from "mongodb";
 export class Usuario {
 	id: string;
+	idKeycloak: string;
 	nombre: string;
 	email: string;
 	tipo: TipoUsuario;

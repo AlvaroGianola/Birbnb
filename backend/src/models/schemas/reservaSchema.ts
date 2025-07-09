@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { Reserva } from "../entities/Reserva.js";
+import { EstadoReserva, Reserva } from "../entities/Reserva.js";
 
 export const reservaSchema = new mongoose.Schema(
 	{
@@ -42,9 +42,8 @@ export const reservaSchema = new mongoose.Schema(
 			required: true
 		},
 		estado: {
-			type: String,
-			enum: ["PENDIENTE", "CONFIRMADA", "CANCELADA"],
-			default: "PENDIENTE"
+			type: Number,
+			default: EstadoReserva.PENDIENTE
 		},
 		precioPorNoche: {
 			type: Number,

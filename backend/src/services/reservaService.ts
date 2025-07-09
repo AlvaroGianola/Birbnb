@@ -31,8 +31,9 @@ export class ReservaService {
 		return reserva;
 	}
 
-	async crearSegunDisponibilidad(reservaDTO: any) {
-		const huesped = await this.usuarioService.findById(reservaDTO.idHuesped)
+	async crearSegunDisponibilidad(reservaDTO: any, huespedAuth: any) {
+		const huesped = await this.usuarioService.findOrCreateByKeycloakAuth(huespedAuth)
+
 		const alojamiento = await this.alojamientoService.findById(reservaDTO.idAlojamiento)
 
 		const fechaInicio = new Date(reservaDTO.rangoFechas.fechaInicio)
@@ -45,7 +46,8 @@ export class ReservaService {
 			new RangoFechas(fechaInicio, fechaFin),
 			EstadoReserva.PENDIENTE
 		)
-		const nuevaReserva = await this.reservaRepository.create(reserva);
+		
+		const nuevaReserva = await this.reservaRepository.save(reserva);
 		//se fija si esta disponible en un rango de fechas y si no lo esta, se le avisa al usuario
 		await this.alojamientoService.buscarDisponibilidad(
 			alojamiento.id,
@@ -124,7 +126,7 @@ export class ReservaService {
 		}
 
 		const reservaModificada =
-			await this.reservaRepository.update(reservaVieja);
+			await this.reservaRepository.save(reservaVieja);
 		await this.notificacionService.crear(reservaModificada, reservaDTO.motivo);
 
 		return this.toDTO(reservaModificada);
