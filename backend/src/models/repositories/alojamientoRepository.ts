@@ -39,6 +39,8 @@ export class AlojamientoRepository {
 				filter.caracteristicas = Array.of(filter.caracteristicas);
 			}
 
+			console.log("filter.caracteristicas:", filter.caracteristicas);
+
 			query.caracteristicas = { $all: filter.caracteristicas };
 		}
 
