@@ -49,34 +49,47 @@ export const paginationSchema = z.object({
 
 export const ubicacionSchema = z.string(); // espera nombre de ciudad
 
-export const rangoPreciosSchema = z // si existe solo "min", entonces es desde "min" hasta el infinito, si existe solo "max", entonces entre 0 y "max".
-	.object({
-		min: z.coerce.number().nonnegative(),
-		max: z.coerce.number().nonnegative()
-	})
-	.partial()
-	.strict()
-	.refine(
-		(data) => {
-			if (data.min !== undefined && data.max !== undefined) {
-				return data.min <= data.max;
-			}
-			return true;
-		},
-		{
-			message: "min must be less than or equal to max"
-		}
-	);
+// export const rangoPreciosSchema = z // si existe solo "min", entonces es desde "min" hasta el infinito, si existe solo "max", entonces entre 0 y "max".
+// 	.object({
+// 		min: z.coerce.number().nonnegative(),
+// 		max: z.coerce.number().nonnegative()
+// 	})
+// 	.partial()
+// 	.strict()
+// 	.refine(
+// 		(data) => {
+// 			if (data.min !== undefined && data.max !== undefined) {
+// 				return data.min <= data.max;
+// 			}
+// 			return true;
+// 		},
+// 		{
+// 			message: "min must be less than or equal to max"
+// 		}
+// 	);
 
 export const alojamientoFilterSchema = z
 	.object({
 		ubicaciion: ubicacionSchema,
 		rangoPrecios: rangoPreciosSchema,
-		cantHuespedesMax: z.number().min(1),
+		precioMin: z.coerce.number().nonnegative(),
+		precioMax: z.coerce.number().nonnegative(),
+		cantHuespedesMax: z.coerce.number().min(1),
 		caracteristicas: z.array(z.nativeEnum(Caracteristica))
 	})
 	.partial()
-	.strict(); // si el filter esta vacio, entonces se traen todos los elementos.
+	.strict()
+	.refine(
+		(data) => {
+			if (data.precioMin !== undefined && data.precioMax !== undefined) {
+				return data.precioMin <= data.precioMax;
+			}
+			return true;
+		},
+		{
+			message: "precioMin must be less than or equal to precioMax"
+		}
+	); // si el filter esta vacio, entonces se traen todos los elementos.
 
 export const objectIdStringSchema = z.coerce
 	.string()
