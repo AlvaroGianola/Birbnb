@@ -12,11 +12,6 @@ export function Reservation( {cantHuespedesMax, precioPorNoche, moneda, alojamie
     const [checkInDate, setCheckInDate] = useState("");
     const [checkOutDate, setCheckOutDate] = useState("");
 
-    const handleSubmit = (event) => {
-        event.preventDefault();
-        
-    }
-
     const increase = () => {
         if (guests < cantHuespedesMax) setGuests(guests + 1);
     };
