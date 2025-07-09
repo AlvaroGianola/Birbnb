@@ -1,11 +1,10 @@
 services:
   frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
+    build: .
+    working_dir: /app
     ports:
       - "3000:3000"
     volumes:
-      - ./frontend:/frontend
+      - ./:/app
     env_file::
       - .env
