@@ -1,6 +1,6 @@
 export const alojamientos = [
   {
-    id: "0000000000000000000001",
+    id: "1",
     nombre: "Departamento en centro de Palermo",
     descripcion:
       "Amplio y luminoso departamento ubicado en el corazón de Palermo Soho. Ideal para parejas o viajeros que buscan comodidad, estilo y cercanía a bares, restaurantes y transporte público.",
@@ -48,3 +48,16 @@ export const alojamientos = [
     caracteristicas: [0, 1, 2, 3] //WIFI, PISCINA, MASCOTAS, ESTACIONAMIENTO
   }
 ];
+
+export const MONEDAS = {
+  0: "USD",
+  1: "ARS",
+  2: "BRL"
+};
+
+export const CARACTERISTICAS = {
+  0: "WIFI",
+  1: "PISCINA",
+  2: "MASCOTAS",
+  3: "ESTACIONAMIENTO"
+};

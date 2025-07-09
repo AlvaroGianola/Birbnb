@@ -1,13 +1,16 @@
 import { Paper, TextField, Button, Typography, Box } from "@mui/material";
 import { useState } from "react";
+import { crearReserva } from "../../api/api";
 
 const enumMoneda = {
     0: "USD",
 	1: "ARS",
 	2: "BRL"
 }
-export function Reservation( {cantHuespedesMax, precioPorNoche, moneda} ) {
+export function Reservation( {cantHuespedesMax, precioPorNoche, moneda, alojamientoId} ) {
     const [guests, setGuests] = useState(1);
+    const [checkInDate, setCheckInDate] = useState("");
+    const [checkOutDate, setCheckOutDate] = useState("");
 
     const increase = () => {
         if (guests < cantHuespedesMax) setGuests(guests + 1);
@@ -19,8 +22,36 @@ export function Reservation( {cantHuespedesMax, precioPorNoche, moneda} ) {
 
     const precioTotal = Number(precioPorNoche) * guests;
 
-    console.log("precioPorNoche:", precioPorNoche);
-    console.log("moneda:", moneda);
+    const reservaInvalida =
+    !checkInDate || !checkOutDate || checkOutDate <= checkInDate;
+
+    const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (reservaInvalida) {
+        alert("La fecha de salida debe ser posterior a la de entrada.");
+        return;
+    }
+
+    const reservaData = {
+        alojamientoId,
+        cantHuespedes: guests,
+        precioPorNoche,
+        rangoFechas: {
+            fechaInicio: checkInDate,
+            fechaFin: checkOutDate,
+        }
+    };
+
+    try {
+        const response = await crearReserva(reservaData);
+        console.log("Reserva exitosa:", response);
+        alert("Reserva confirmada");
+    } catch (error) {
+        console.error("Error al hacer la reserva:", error);
+        alert("Ocurrió un error al hacer la reserva");
+    }
+};
+
     
     return (
         <Paper elevation={4} sx={{ padding: 3, position: 'sticky', top: 80 }}>
@@ -28,7 +59,7 @@ export function Reservation( {cantHuespedesMax, precioPorNoche, moneda} ) {
                 ${precioTotal.toLocaleString()} {enumMoneda[moneda]} por noche.
             </Typography>
             
-            <form>
+            <form onSubmit={handleSubmit}>
                 <TextField
                     fullWidth
                     margin="normal"
@@ -36,6 +67,9 @@ export function Reservation( {cantHuespedesMax, precioPorNoche, moneda} ) {
                     label="Fecha de entrada"
                     InputLabelProps={{ shrink: true }}
                     required
+                    value={checkInDate}
+                    onChange={(e) => setCheckInDate(e.target.value)}
+                    onFocus={(e) => e.target.showPicker?.()}
                 />
                 <TextField
                     fullWidth
@@ -44,6 +78,12 @@ export function Reservation( {cantHuespedesMax, precioPorNoche, moneda} ) {
                     label="Fecha de salida"
                     InputLabelProps={{ shrink: true }}
                     required
+                    value={checkOutDate}
+                    onChange={(e) => setCheckOutDate(e.target.value)}
+                    inputProps={{
+                        min: checkInDate
+                    }}
+                    onFocus={(e) => e.target.showPicker?.()}
                 />
 
                 <Box sx={{ mt: 2, display: 'flex', alignItems: 'center', gap: 2 }}>
@@ -52,12 +92,19 @@ export function Reservation( {cantHuespedesMax, precioPorNoche, moneda} ) {
                     -
                 </Button>
                 <Typography sx={{ minWidth: 24, textAlign: 'center' }}>{guests}</Typography>
-                <Button variant="outlined" onClick={increase} disabled={guests === 10}>
+                <Button variant="outlined" onClick={increase} disabled={guests === cantHuespedesMax}>
                     +
                 </Button>
                 </Box>
 
-                <Button variant="contained" color="primary" fullWidth sx={{ mt: 2 }}>
+                <Button 
+                    variant="contained" 
+                    color="primary" 
+                    fullWidth 
+                    sx={{ mt: 2 }}
+                    type="submit"
+                    disabled={reservaInvalida}
+                >
                     Reservar
                 </Button>
             </form>
