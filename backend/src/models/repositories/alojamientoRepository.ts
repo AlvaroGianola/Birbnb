@@ -36,7 +36,7 @@ export class AlojamientoRepository {
 		}
 		if (filter.caracteristicas) {
 			if (!Array.isArray(filter.caracteristicas)) {
-				filter.caracteristicas = [filter.caracteristicas];
+				filter.caracteristicas = Array.of(filter.caracteristicas);
 			}
 
 			query.caracteristicas = { $all: filter.caracteristicas };
