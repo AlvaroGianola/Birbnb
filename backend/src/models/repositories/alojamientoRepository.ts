@@ -1,4 +1,4 @@
-import { Alojamiento } from "../entities/Alojamiento.js";
+import { Alojamiento, Caracteristica } from "../entities/Alojamiento.js";
 import { AlojamientoFilter } from "../../controllers/alojamientoController.js";
 import { AlojamientoModel } from "../schemas/alojamientoSchema.js";
 import { Model } from "mongoose";
@@ -18,25 +18,24 @@ export class AlojamientoRepository {
 		const query: any = {}; // a continuacion juntamos queries
 
 		if (filter.ubicacion) {
-			query.direccion.ciudad.nombre = filter.ubicacion;
+			query["direccion.ciudad.nombre"] = filter.ubicacion;
 		}
-		if (filter.precioMin && filter.precioMax) {
-			if (filter.precioMin) {
-				query.precioPorNoche = {
-					$gte: filter.precioMin
-				};
-			}
-			if (filter.precioMax) {
-				query.precioPorNoche = {
-					...query.precioPorNoche,
-					$lte: filter.precioMax
-				};
-			}
+		if (filter.precioMin) {
+			query.precioPorNoche = {
+				$gte: filter.precioMin
+			};
+		}
+		if (filter.precioMax) {
+			query.precioPorNoche = {
+				...query.precioPorNoche,
+				$lte: filter.precioMax
+			};
 		}
 		if (filter.cantHuespedesMax) {
-			query.cantHuespedesMax = filter.cantHuespedesMax;
+			query.cantHuespedesMax = { $gte: filter.cantHuespedesMax };
 		}
-		if (filter.caracteristicas) {
+
+		if (!(filter.caracteristicas === undefined)) {
 			query.caracteristicas = { $all: filter.caracteristicas };
 		}
 

@@ -53,6 +53,8 @@ export class AlojamientoController {
 
 		zodGuardAllForErrors([resultPagination, resultFilter]); // TODO resultFilter
 
+		// return res.json(filterParams);
+
 		const listaPaginadaAlojamientos = await this.alojamientoService.findAll(
 			resultFilter.data,
 			resultPagination.data
