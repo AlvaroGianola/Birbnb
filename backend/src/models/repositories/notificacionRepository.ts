@@ -30,6 +30,20 @@ export class NotificacionRepository {
 	}
 
 	async save(notificacion: any): Promise<Notificacion> {
+
+		const query = notificacion.id ? { _id: notificacion.id } : { _id: new this.model()._id };
+        return await this.model.findOneAndUpdate(
+            query,
+            notificacion,
+            { 
+                new: true, 
+                runValidators: true,
+                upsert: true
+            }
+        ).populate("usuario");
+    }
+
+	/*
 		if (notificacion.id) {
 			const notificacionActualizada = await this.model.findByIdAndUpdate(
 				notificacion.id,
@@ -40,9 +54,13 @@ export class NotificacionRepository {
 			return notificacionActualizada;
 		} else {
 			const nuevaNotificacion = new this.model(notificacion);
-			const notificacionGuardada = await nuevaNotificacion.save().populate("usuario");
-
-			return notificacionGuardada;
+			const notificacionGuardada = await nuevaNotificacion.save()
+		
+			 notificacionGuardada.populate('usuario');
+			 console.log("Notificación guardada:", notificacionGuardada);
+			 return notificacionGuardada
 		}
-	}
+	} 
+		*/
+
 }

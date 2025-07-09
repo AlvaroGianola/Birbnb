@@ -5,7 +5,9 @@ services:
     volumes:
       - ./:/src/app
     ports:
-      - "3000:3000"
+      - "5050:5050"
+    env_file:
+      - .env
     depends_on:
       - mongo
   mongo:
@@ -14,7 +16,7 @@ services:
       - "27017:27017"
     command: mongod --noauth --bind_ip_all
     volumes:
-      - mongo-data:/data/birbnb
+      - mongo-data:/data/birbnb-db
 volumes:
   mongo-data:
     driver: local
