@@ -1,3 +1,4 @@
+import { Foto } from "../models/entities/Foto";
 import { Alojamiento, Moneda } from "../models/entities/Alojamiento";
 import { Ciudad } from "../models/entities/Ciudad";
 import { Direccion } from "../models/entities/Direccion";
@@ -35,6 +36,11 @@ export async function plantarAlojamientoSeeds() {
         "/images/alojamiento2.jpg"    
       ]*/
 	);
+	alojs[0].fotos = [ 
+		new Foto("Un porche cerrado de estilo rústico y moderno con una pared de ladrillo visto, techo de madera, un sofá gris, sillas de mimbre y varias plantas verdes.", "/images/alojamiento1.jpg"),
+		new Foto("Un dormitorio luminoso con paredes de color crema, una cama con cabecero capitoné claro y un armario blanco.", "/images/alojamiento2.jpg"),
+		new Foto("Un sofá futón gris en una habitación con paredes blancas, techo de madera, plantas en macetas y una estantería con libros.", "/images/alojamiento3.jpg")
+	 ];
 
 	const anfitrion2 = new Usuario(
 		"maria",

@@ -18,7 +18,7 @@ export class Alojamiento {
 	cantHuespedesMax: number;
 	caracteristicas: Caracteristica[] = [];
 	reservas: Reserva[] = [];
-	fotos: string[] = [];
+	fotos: Foto[] = [];
 
 	// constructor de la clase
 	constructor(

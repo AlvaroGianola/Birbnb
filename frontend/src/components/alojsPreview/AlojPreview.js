@@ -11,8 +11,8 @@ const AlojPreview = ({ alojamiento, key }) => {
       <div className="alojamiento-img-container">
         {tieneImagen ? (
           <img
-            src={imagenes[0]}
-            alt="Imagen del alojamiento"
+            src={imagenes[0].path}
+            alt={imagenes[0].descripcion || "Imagen del alojamiento"}
             className="alojamiento-image"
           />
         ) : (
