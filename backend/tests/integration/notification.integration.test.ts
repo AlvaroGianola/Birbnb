@@ -16,6 +16,7 @@ import { NotificacionService } from "../../src/services/notificacionService";
 import { NotificacionRepository } from "../../src/models/repositories/notificacionRepository";
 import { NotificacionController } from "../../src/controllers/notificacionController";
 import { ObjectId } from "mongodb";
+import { UsuarioService } from "../../src/services/usuarioService";
 
 import { registerNotificacionRoutes } from "../../src/routes/notificacionRoutes";
 
@@ -102,7 +103,34 @@ const notificacionRepository: jest.Mocked<NotificacionRepository> = {
 };
 
 const notificacionService = new NotificacionService(notificacionRepository);
-const notificationController = new NotificacionController(notificacionService);
+
+// Mockeo del usuarioService
+const usuarioServiceMock: jest.Mocked<UsuarioService> = {
+	usuarioRepository: {} as any, // Mock or stub as needed
+	findById: jest
+		.fn<(id) => Promise<Usuario>>()
+		.mockResolvedValue(usuarioJuan),
+	findByName: jest
+		.fn<(username) => Promise<Usuario | null>>()
+		.mockResolvedValue(usuarioJuan),
+	findByIdKeycloak: jest
+		.fn<(idKeycloak) => Promise<Usuario>>()
+		.mockResolvedValue(usuarioJuan),
+	findOrCreateByKeycloakAuth: jest
+		.fn<(keyCloakAuth) => Promise<Usuario>>()
+		.mockResolvedValue(usuarioJuan),
+	crearUsuario: jest
+		.fn<(body) => Promise<Usuario>>()
+		.mockResolvedValue(usuarioJuan),
+	findAll: jest
+		.fn<() => Promise<Usuario[]>>()
+		.mockResolvedValue([usuarioJuan]),
+	toDTO: jest
+		.fn<(usuario) => Usuario>()
+		.mockImplementation((usuario) => usuario)
+};
+
+const notificationController = new NotificacionController(notificacionService, usuarioServiceMock);
 
 server.setController(NotificacionController, notificationController);
 
