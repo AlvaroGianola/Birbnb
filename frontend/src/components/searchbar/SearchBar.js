@@ -60,7 +60,7 @@ export function SearchBar({page}) {
             parametros.append("precioMax", PrecioMaxText)
         }
         if (cantidadHuespedesText) {
-            parametros.append("cantidadHuespedes", cantidadHuespedesText)
+            parametros.append("cantHuespedesMax", cantidadHuespedesText)
         }
         parametros.append("page", page ?? "1")
         parametros.append("limit", process.env.REACT_APP_ALOJAMIENTO_PAGINACION_LIMIT)
