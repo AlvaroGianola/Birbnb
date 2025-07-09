@@ -1,4 +1,4 @@
-import { Alojamiento } from "../entities/Alojamiento.js";
+import { Alojamiento, Caracteristica } from "../entities/Alojamiento.js";
 import { AlojamientoFilter } from "../../controllers/alojamientoController.js";
 import { AlojamientoModel } from "../schemas/alojamientoSchema.js";
 import { Model } from "mongoose";
@@ -35,6 +35,10 @@ export class AlojamientoRepository {
 			query.cantHuespedesMax = { $gte: filter.cantHuespedesMax };
 		}
 		if (filter.caracteristicas) {
+			if (!Array.isArray(filter.caracteristicas)) {
+				filter.caracteristicas = [filter.caracteristicas];
+			}
+
 			query.caracteristicas = { $all: filter.caracteristicas };
 		}
 
