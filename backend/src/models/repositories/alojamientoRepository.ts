@@ -20,18 +20,16 @@ export class AlojamientoRepository {
 		if (filter.ubicacion) {
 			query["direccion.ciudad.nombre"] = filter.ubicacion;
 		}
-		if (filter.precioMin && filter.precioMax) {
-			if (filter.precioMin) {
-				query.precioPorNoche = {
-					$gte: filter.precioMin
-				};
-			}
-			if (filter.precioMax) {
-				query.precioPorNoche = {
-					...query.precioPorNoche,
-					$lte: filter.precioMax
-				};
-			}
+		if (filter.precioMin) {
+			query.precioPorNoche = {
+				$gte: filter.precioMin
+			};
+		}
+		if (filter.precioMax) {
+			query.precioPorNoche = {
+				...query.precioPorNoche,
+				$lte: filter.precioMax
+			};
 		}
 		if (filter.cantHuespedesMax) {
 			query.cantHuespedesMax = { $gte: filter.cantHuespedesMax };
