@@ -1,16 +1,39 @@
-import { Alojamiento, Moneda } from "models/entities/Alojamiento";
-import { Ciudad } from "models/entities/Ciudad";
-import { Direccion } from "models/entities/Direccion";
-import { Pais } from "models/entities/Pais";
-import { TipoUsuario, Usuario } from "models/entities/Usuario";
-import { AlojamientoRepository } from "models/repositories/alojamientoRepository";
+import { Foto } from "../models/entities/Foto";
+import {
+	Alojamiento,
+	Moneda,
+	Caracteristica
+} from "../models/entities/Alojamiento";
+import { Ciudad } from "../models/entities/Ciudad";
+import { Direccion } from "../models/entities/Direccion";
+import { Pais } from "../models/entities/Pais";
+import { TipoUsuario, Usuario } from "../models/entities/Usuario";
+import { AlojamientoRepository } from "../models/repositories/alojamientoRepository";
+import { UsuarioRepository } from "../models/repositories/usuarioRepository";
 
 export async function plantarAlojamientoSeeds() {
-	const anfitrion = new Usuario(
+	const usuarioRepo = new UsuarioRepository();
+	const nuevoAnfitrion = new Usuario(
 		"pepito",
 		"pepito@gmail.com",
 		TipoUsuario.ANFITRION
 	);
+
+	const nuevoAnfitrion2 = new Usuario(
+		"maria",
+		"maria@gmail.com",
+		TipoUsuario.ANFITRION
+	);
+
+	const nuevoAnfitrion3 = new Usuario(
+		"joao",
+		"joao@gmail.com",
+		TipoUsuario.ANFITRION
+	);
+
+	const anfitrion = await usuarioRepo.save(nuevoAnfitrion);
+	const anfitrion2 = await usuarioRepo.save(nuevoAnfitrion2);
+	const anfitrion3 = await usuarioRepo.save(nuevoAnfitrion3);
 
 	const alojs = [];
 
@@ -20,8 +43,8 @@ export async function plantarAlojamientoSeeds() {
 		"buen hotel",
 		100,
 		Moneda.DOLAR_USA,
-		"13:00",
-		"22:00",
+		"15:00",
+		"12:00",
 		new Direccion(
 			"pepe",
 			3423,
@@ -31,12 +54,27 @@ export async function plantarAlojamientoSeeds() {
 		),
 		100
 	);
+	alojs[0].fotos = [
+		new Foto(
+			"Un porche cerrado de estilo rústico y moderno con una pared de ladrillo visto, techo de madera, un sofá gris, sillas de mimbre y varias plantas verdes.",
+			"/images/alojamiento1.jpg"
+		),
+		new Foto(
+			"Un dormitorio luminoso con paredes de color crema, una cama con cabecero capitoné claro y un armario blanco.",
+			"/images/alojamiento2.jpg"
+		),
+		new Foto(
+			"Un sofá futón gris en una habitación con paredes blancas, techo de madera, plantas en macetas y una estantería con libros.",
+			"/images/alojamiento3.jpg"
+		)
+	];
 
-	const anfitrion2 = new Usuario(
-		"maria",
-		"maria@gmail.com",
-		TipoUsuario.ANFITRION
-	);
+	alojs[0].caracteristicas = [
+		Caracteristica.WIFI,
+		Caracteristica.PISCINA,
+		Caracteristica.MASCOTAS_PERMITIDAS,
+		Caracteristica.ESTACIONAMIENTO
+	];
 
 	alojs[1] = new Alojamiento(
 		anfitrion2,
@@ -44,8 +82,8 @@ export async function plantarAlojamientoSeeds() {
 		"Casa tranquila frente al lago",
 		200,
 		Moneda.PESO_ARG,
-		"15:00",
-		"21:00",
+		"14:00",
+		"10:00",
 		new Direccion(
 			"Lago Azul",
 			101,
@@ -55,12 +93,27 @@ export async function plantarAlojamientoSeeds() {
 		),
 		8
 	);
+	alojs[1].fotos = [
+		new Foto(
+			"Un lago en una zona residencial en un día soleado, con un salvavidas naranja en la orilla.",
+			"/images/casalago1.jpg"
+		),
+		new Foto(
+			"Una vista relajante desde una hamaca en un jardín soleado que da a un lago, con casas residenciales al fondo.",
+			"/images/casalago2.jpg"
+		),
+		new Foto(
+			"Una cocina moderna y luminosa con una mesa grande.",
+			"/images/casalago3.jpg"
+		)
+	];
 
-	const anfitrion3 = new Usuario(
-		"joao",
-		"joao@gmail.com",
-		TipoUsuario.ANFITRION
-	);
+	alojs[1].caracteristicas = [
+		Caracteristica.WIFI,
+		Caracteristica.PISCINA,
+		Caracteristica.MASCOTAS_PERMITIDAS,
+		Caracteristica.ESTACIONAMIENTO
+	];
 
 	alojs[2] = new Alojamiento(
 		anfitrion3,
@@ -68,8 +121,8 @@ export async function plantarAlojamientoSeeds() {
 		"Departamento con vista al mar",
 		300,
 		Moneda.REALES,
-		"14:00",
-		"20:00",
+		"16:00",
+		"12:00",
 		new Direccion(
 			"Avenida Atlântica",
 			5000,
@@ -78,16 +131,23 @@ export async function plantarAlojamientoSeeds() {
 			-43.182543
 		),
 		5
+		/*[
+        "/images/alojamiento1.jpg",
+        "/images/alojamiento2.jpg",
+        "/images/alojamiento3.jpg"
+    	]*/
 	);
 
+	alojs[2].caracteristicas = [Caracteristica.WIFI];
+
 	alojs[3] = new Alojamiento(
-		new Usuario("sofia", "sofia@gmail.com", TipoUsuario.ANFITRION),
+		anfitrion3,
 		"Cabaña en el Bosque",
 		"Cabaña rústica rodeada de árboles",
 		150,
 		Moneda.PESO_ARG,
-		"16:00",
-		"22:00",
+		"15:00",
+		"10:00",
 		new Direccion(
 			"Camino del Bosque",
 			77,
@@ -96,16 +156,33 @@ export async function plantarAlojamientoSeeds() {
 			-71.5333
 		),
 		6
+	
 	);
 
+	alojs[3].caracteristicas = [
+		Caracteristica.MASCOTAS_PERMITIDAS,
+		Caracteristica.ESTACIONAMIENTO
+	];
+
+	alojs[3].fotos = [
+		new Foto(
+			"Acogedora cabaña de madera de dos pisos, enclavada en medio de un bosque. Su diseño combina un estilo rústico con toques modernos, como el balcón superior con barandilla de cristal. El amplio porche frontal está amueblado para el descanso y la cálida iluminación interior, visible a través de grandes ventanales, sugiere un refugio confortable y tranquilo.",
+			"/images/cabana1.jpg"
+		),
+		new Foto(
+			"Cálido y acogedor interior de una cabaña de madera, con mobiliario rústico y vistas a un paisaje montañoso.",
+			"/images/cabana2.jpg"
+		),
+	]
+
 	alojs[4] = new Alojamiento(
-		new Usuario("lucas", "lucas@gmail.com", TipoUsuario.ANFITRION),
+		anfitrion3,
 		"Loft Palermo",
 		"Moderno loft en el corazón de Palermo",
 		250,
 		Moneda.DOLAR_USA,
-		"12:00",
-		"22:00",
+		"13:00",
+		"11:00",
 		new Direccion(
 			"Gorriti",
 			6000,
@@ -114,16 +191,21 @@ export async function plantarAlojamientoSeeds() {
 			-58.4302
 		),
 		2
+		/*[
+        "/images/alojamiento1.jpg",
+        "/images/alojamiento2.jpg",
+        "/images/alojamiento3.jpg"
+    ]*/
 	);
 
 	alojs[5] = new Alojamiento(
-		new Usuario("ana", "ana@gmail.com", TipoUsuario.ANFITRION),
+		anfitrion3,
 		"Hostel Centro",
 		"Hostel económico en el centro de la ciudad",
 		50,
 		Moneda.PESO_ARG,
-		"10:00",
-		"24:00",
+		"17:00",
+		"09:00",
 		new Direccion(
 			"San Martín",
 			1234,
@@ -132,16 +214,20 @@ export async function plantarAlojamientoSeeds() {
 			-64.1833
 		),
 		30
+		/*[
+        "/images/alojamiento1.jpg",
+        "/images/alojamiento2.jpg"    
+      ]*/
 	);
 
 	alojs[6] = new Alojamiento(
-		new Usuario("marco", "marco@gmail.com", TipoUsuario.ANFITRION),
+		anfitrion3,
 		"Apartamento Madrid",
 		"Apartamento céntrico y luminoso",
 		120,
 		Moneda.DOLAR_USA,
-		"13:00",
-		"24:00",
+		"14:30",
+		"14:00",
 		new Direccion(
 			"Gran Vía",
 			45,
@@ -153,13 +239,13 @@ export async function plantarAlojamientoSeeds() {
 	);
 
 	alojs[7] = new Alojamiento(
-		new Usuario("emily", "emily@gmail.com", TipoUsuario.ANFITRION),
+		anfitrion3,
 		"Tiny House",
 		"Pequeña casa moderna ideal para parejas",
 		80,
 		Moneda.DOLAR_USA,
-		"15:00",
-		"24:00",
+		"12:00",
+		"10:00",
 		new Direccion(
 			"Ruta 40",
 			500,
@@ -172,8 +258,5 @@ export async function plantarAlojamientoSeeds() {
 
 	const alojRepo = new AlojamientoRepository();
 
-	alojs.forEach(async (aloj) => {
-		const res = await alojRepo.save(aloj);
-		console.log(res);
-	});
+	await Promise.all(alojs.map((aloj) => alojRepo.save(aloj)));
 }

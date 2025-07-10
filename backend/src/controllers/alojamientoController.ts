@@ -17,58 +17,19 @@
  * Implementación de paginación para mejorar la eficiencia de las consultas.
  *
  */
-import { Express } from "express";
 import { Request, Response } from "express";
 import { z } from "zod";
 
-import { AlojamientoService } from "services/alojamientoService";
+import { AlojamientoService } from "../services/alojamientoService";
 
-// import { alojamientoFilterSchema } from "schemas/alojamiento.schemas";
-import { Caracteristica } from "../models/entities/Alojamiento.js";
+import { NotFoundError } from "../errors/PrimitiveErrors.js";
 
-const paginationSchema = z.object({
-	page: z.coerce
-		.number()
-		.min(1)
-		.nonnegative()
-		.refine((val) => !isNaN(val), {
-			message: "page muste be a number"
-		}),
-	limit: z.coerce
-		.number()
-		.min(1)
-		.refine((val) => !isNaN(val), {
-			message: "limit must be a number"
-		})
-});
-//.refine((data) => data.page < data.limit, {
-//	message: "limit value must be greater than page value"
-//});
-
-// la ubicacion o es por direccion ciudad pais, o por latitud y longitud
-const direccionSchema = z.object({
-	calle: z.string(),
-	altura: z.coerce.number(),
-	ciudad: z.string(),
-	lat: z.number(),
-	long: z.number()
-});
-
-const rangoPreciosSchema = z
-	.object({
-		min: z.coerce.number().nonnegative(),
-		max: z.coerce.number().nonnegative()
-	})
-	.refine((data) => data.min <= data.max, {
-		message: "min must be less than or equal to max"
-	});
-
-const alojamientoFilterSchema = z.object({
-	direccion: direccionSchema.optional(),
-	rangoPrecios: rangoPreciosSchema.optional(),
-	cantHuespedesMax: z.number().min(1).optional(),
-	caracteristicas: z.array(z.nativeEnum(Caracteristica)).optional()
-}); // si el filter esta vacio, entonces se traen todos los elementos.
+import {
+	alojamientoFilterSchema,
+	objectIdStringSchema,
+	paginationSchema,
+	zodGuardAllForErrors
+} from "./zodSchemas/zodSchemas.js";
 
 export type AlojamientoFilter = z.infer<typeof alojamientoFilterSchema>;
 export type Pagination = z.infer<typeof paginationSchema>;
@@ -79,22 +40,20 @@ export class AlojamientoController {
 	constructor(alojamientoService: AlojamientoService) {
 		this.alojamientoService = alojamientoService;
 	}
-	/* Código innecesario. Lo dejo por si acaso.
-	configureRoutes(app: Express) {
-		app.get("/alojamientos", this.findDisponibles.bind(this)); // para GET con filtros por query o body
-		// podés agregar más rutas aquí como POST, DELETE, etc.
-	}*/
 
 	findDisponibles = async (req: Request, res: Response) => {
-		const resultPagination = paginationSchema.safeParse(req.query);
-		const resultFilter = alojamientoFilterSchema.safeParse(req.body.filter);
+		const { page, limit, ...filterParams } = req.query;
+		const resultPagination = paginationSchema.safeParse({
+			page: page,
+			limit: limit
+		});
 
-		if (resultPagination.error) {
-			return res.status(400).json(resultPagination.error.issues);
-		}
-		if (resultFilter.error) {
-			return res.status(400).json(resultFilter.error.issues);
-		}
+		// const { precioMin, precioMax, caracteristicas, cantidadHuespedes, ubicacion } = filterParams;
+		const resultFilter = alojamientoFilterSchema.safeParse(filterParams);
+
+		zodGuardAllForErrors([resultPagination, resultFilter]); // TODO resultFilter
+
+		// return res.json(filterParams);
 
 		const listaPaginadaAlojamientos = await this.alojamientoService.findAll(
 			resultFilter.data,
@@ -102,11 +61,85 @@ export class AlojamientoController {
 		);
 
 		if (!listaPaginadaAlojamientos.data) {
-			return res
-				.status(404)
-				.json({ error: "No hay alojamientos disponibles" });
+			throw new NotFoundError(
+				"No se encontraron alojamientos disponibles con los filtros especificados"
+			);
 		}
 
-		res.json(listaPaginadaAlojamientos);
+		return res.json(listaPaginadaAlojamientos);
+	};
+
+	findById = async (req: Request, res: Response) => {
+		const resultId = objectIdStringSchema.safeParse(req.params.id);
+
+		zodGuardAllForErrors([resultId]);
+
+		const alojamiento = await this.alojamientoService.findById(
+			resultId.data
+		);
+		const alojamientoDTO = this.alojamientoService.toDTO(alojamiento);
+
+		return res.json(alojamientoDTO);
+	};
+
+	agregarReserva = async (req: Request, res: Response) => {
+		const resultAlojamientoId = objectIdStringSchema.safeParse(
+			req.params.id
+		);
+		const reserva = req.body.reserva;
+		//TODO validar con zod el body de la reserva
+
+		try {
+			const alojamiento = await this.alojamientoService.findById(
+				resultAlojamientoId.data
+			);
+			if (!alojamiento) {
+				throw new NotFoundError(
+					`Alojamiento con id ${resultAlojamientoId.data} no encontrado.`
+				);
+			}
+			await this.alojamientoService.agregarReservas(reserva);
+			res.status(200).json({
+				message: "Reserva agregada correctamente."
+			});
+		} catch (error) {
+			if (error instanceof NotFoundError) {
+				return res.status(404).json({ error: error.message });
+			}
+			return res.status(500).json({
+				error: "Error interno del servidor al agregar la reserva."
+			});
+		}
+	};
+
+	borrarReserva = async (req: Request, res: Response) => {
+		const resultAlojamientoId = objectIdStringSchema.safeParse(
+			req.params.id
+		);
+		const resultReservaId = objectIdStringSchema.safeParse(
+			req.body.reservaId
+		);
+
+		zodGuardAllForErrors([resultAlojamientoId, resultReservaId]);
+
+		try {
+			const alojamiento = await this.alojamientoService.findById(
+				resultAlojamientoId.data
+			);
+			if (!alojamiento) {
+				throw new NotFoundError(
+					`Alojamiento con id ${resultAlojamientoId.data} no encontrado.`
+				);
+			}
+			await this.alojamientoService.borrarReservas(resultReservaId);
+			res.status(200).json({ message: "Reserva borrada correctamente." });
+		} catch (error) {
+			if (error instanceof NotFoundError) {
+				return res.status(404).json({ error: error.message });
+			}
+			return res.status(500).json({
+				error: "Error interno del servidor al borrar la reserva."
+			});
+		}
 	};
 }

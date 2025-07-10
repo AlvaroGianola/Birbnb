@@ -12,19 +12,28 @@
  *
  */
 
+import { UsuarioService } from "src/services/usuarioService.js";
 import { NotificacionService } from "../services/notificacionService.js";
 
 // TODO implementar middleware de errores
 export class NotificacionController {
 	notificationService: NotificacionService;
+	usuarioService: UsuarioService;
 
-	constructor(notificationService: NotificacionService) {
+	constructor(
+		notificationService: NotificacionService,
+		usuarioService: UsuarioService
+	) {
 		this.notificationService = notificationService;
+		this.usuarioService = usuarioService;
 	}
 
 	async findAllByUserId(req, res) {
+		const usuario = await this.usuarioService.findOrCreateByKeycloakAuth(
+			req.auth.payload
+		);
 		const filters = {
-			idUsuario: req.params.id,
+			idUsuario: usuario.id,
 			leida: req.query.leida
 		};
 		const notificaciones = await this.notificationService.findAll(filters);

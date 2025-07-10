@@ -4,7 +4,7 @@ import { Usuario } from "./Usuario.js";
 import { ObjectId } from "mongodb";
 
 export class Reserva {
-	id: ObjectId;
+	id: any;
 	fechaAlta: Date;
 	huespedReservador: Usuario;
 	cantHuespedes: number;
@@ -19,17 +19,14 @@ export class Reserva {
 		alojamiento: Alojamiento,
 		rangoFechas: RangoFechas,
 		estado = EstadoReserva.PENDIENTE,
-		precioPorNoche: number,
-		id?: ObjectId
 	) {
-		this.id = id ? id : new ObjectId();
 		this.huespedReservador = huespedReservador;
 		this.cantHuespedes = cantHuespedes;
 		this.alojamiento = alojamiento;
 		this.rangoFechas = rangoFechas;
 		this.estado = estado;
-		this.precioPorNoche = precioPorNoche;
 		this.fechaAlta = new Date();
+		this.precioPorNoche = alojamiento.precioPorNoche
 	}
 
 	actualizarEstado(nuevoEstado: EstadoReserva) {

@@ -1,18 +1,32 @@
 import express, { Application } from "express";
+
 import { registerReservaRoutes } from "./routes/reservaRoutes.js";
 import { registerAlojamientoRoutes } from "./routes/alojamientoRoutes.js";
 import { registerNotificacionRoutes } from "./routes/notificacionRoutes.js";
 import { registerSwaggerRoutes } from "./routes/swaggerRoutes.js";
+import { registerUsuarioRoutes } from "./routes/usuarioRoutes.js";
+
+import cors from "cors";
+import { plantarAlojamientoSeeds } from "./seeds/seederAlojamiento.js";
 
 export class Server {
 	#controllers = {};
 	#app: Application;
 	port: number;
+	adapterJwtCheck;
 
-	constructor(app, port = 3000) {
+	constructor(app: Application, port = 3000, adapterJwtCheck) {
 		this.#app = app;
 		this.port = port;
 		this.#app.use(express.json());
+		this.app.use(
+			cors({
+				origin: "*",
+				methods: "*",
+				allowedHeaders: "*"
+			})
+		);
+		this.adapterJwtCheck = adapterJwtCheck;
 	}
 
 	get app() {
@@ -32,9 +46,18 @@ export class Server {
 	}
 
 	configureRoutes() {
-		registerReservaRoutes(this.app, this.getController.bind(this));
+		registerReservaRoutes(
+			this.app,
+			this.getController.bind(this),
+			this.adapterJwtCheck
+		);
 		registerAlojamientoRoutes(this.app, this.getController.bind(this));
-		registerNotificacionRoutes(this.app, this.getController.bind(this));
+		registerNotificacionRoutes(
+			this.app,
+			this.getController.bind(this),
+			this.adapterJwtCheck
+		);
+		registerUsuarioRoutes(this.#app, this.getController.bind(this));
 		registerSwaggerRoutes(this.app);
 	}
 
@@ -47,7 +70,14 @@ export class Server {
 			});
 		});
 
-		this.app.listen(this.port, () => {
+		this.app.post("/seed-it", async (req, res) => {
+			await plantarAlojamientoSeeds();
+			res.send(
+				"La base de datos fue sembrada con alojamientos de prueba !"
+			);
+		});
+
+		this.app.listen(this.port, "0.0.0.0", () => {
 			console.log("Server running on port " + this.port);
 		});
 	}

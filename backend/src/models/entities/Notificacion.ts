@@ -5,7 +5,7 @@ import { Reserva, EstadoReserva } from "./Reserva.js";
 // import { Date } from "date-fns";
 
 export class Notificacion {
-	id: ObjectId;
+	id: any;
 	mensaje: string;
 	usuario: Usuario;
 	fechaAlta: Date;
@@ -17,7 +17,8 @@ export class Notificacion {
 		usuario: Usuario,
 		fechaAlta: Date,
 		leida: boolean,
-		fechaLeida?: Date
+		fechaLeida?: Date,
+		id?: ObjectId
 	) {
 		this.mensaje = mensaje;
 		this.usuario = usuario;
@@ -43,33 +44,31 @@ export class FactoryNotificacion {
 	static crearRecordatorioCheckIn(reserva: Reserva): Notificacion {
 		const anfitrion = reserva.alojamiento.anfitrion;
 		const huesped = reserva.huespedReservador;
-		let mensaje;
-
 		const diaCheckIn: Date = reserva.rangoFechas.fechaInicio;
-
-		mensaje = JSON.stringify({
-			anfitrion: anfitrion,
-			huesped: huesped,
-			alojamiento: reserva.alojamiento,
+		const horarioCheckIn: String = reserva.alojamiento.horarioCheckIn;
+		const mensaje = JSON.stringify({
+			anfitrion: anfitrion.nombre,
+			huesped: huesped.nombre,
+			alojamiento: reserva.alojamiento.nombre,
 			diaCheckIn: diaCheckIn,
-			saludo: `Hola ${anfitrion.nombre}, recordatorio: el horario de check-in es "${diaCheckIn}".`
+			saludo: `Hola ${huesped.nombre}, recordatorio: el horario de check-in es "${horarioCheckIn}".`
 		});
+
 		return this._crearNotificacion(mensaje, huesped);
 	}
 
 	static crearRecordatorioCheckOut(reserva: Reserva): Notificacion {
 		const anfitrion = reserva.alojamiento.anfitrion;
 		const huesped = reserva.huespedReservador;
-		let mensaje;
 
 		const diaCheckOut: Date = reserva.rangoFechas.fechaFin;
-
-		mensaje = JSON.stringify({
-			anfitrion: anfitrion,
-			huesped: huesped,
-			alojamiento: reserva.alojamiento,
+		const horarioCheckOut: String = reserva.alojamiento.horarioCheckOut;
+		const mensaje = JSON.stringify({
+			anfitrion: anfitrion.nombre,
+			huesped: huesped.nombre,
+			alojamiento: reserva.alojamiento.nombre,
 			diaCheckOut: diaCheckOut,
-			saludo: `Hola ${anfitrion.nombre}, recordatorio: el horario de check-out es "${diaCheckOut}".`
+			saludo: `Hola ${huesped.nombre}, recordatorio: el horario de check-out es "${horarioCheckOut}".`
 		});
 		return this._crearNotificacion(mensaje, huesped);
 	}
@@ -83,8 +82,9 @@ export class FactoryNotificacion {
 			case EstadoReserva.CANCELADA:
 				mensaje = JSON.stringify({
 					estado: reserva.estado, // esto se va a leer del consumidor de la api para saber qué notifica sobre la reserva
-					anfitrion: anfitrion,
-					huesped: huesped,
+					anfitrion: anfitrion.nombre,
+					huesped: huesped.nombre,
+					alojamiento: reserva.alojamiento.nombre,
 					motivo: motivo,
 					saludo: `Hola ${anfitrion.nombre}, la reserva del huesped "${huesped.nombre}" fue cancelada.`
 				});
@@ -96,8 +96,9 @@ export class FactoryNotificacion {
 			case EstadoReserva.CONFIRMADA:
 				mensaje = JSON.stringify({
 					estado: reserva.estado,
-					anfitrion: anfitrion,
-					huesped: huesped,
+					anfitrion: anfitrion.nombre,
+					huesped: huesped.nombre,
+					alojamiento: reserva.alojamiento.nombre,
 					motivo: motivo,
 					saludo: `Hola ${huesped.nombre}, tu reserva fue confirmada por el anfitrión "${anfitrion.nombre}" !`
 				});
@@ -108,9 +109,9 @@ export class FactoryNotificacion {
 				const diaCheckOut: Date = reserva.rangoFechas.fechaFin;
 				mensaje = JSON.stringify({
 					estado: reserva.estado,
-					anfitrion: anfitrion,
-					huesped: huesped,
-					alojamiento: reserva.alojamiento,
+					anfitrion: anfitrion.nombre,
+					huesped: huesped.nombre,
+					alojamiento: reserva.alojamiento.nombre,
 					diaCheckIn: diaCheckIn,
 					diaCheckOut: diaCheckOut,
 					motivo: motivo,

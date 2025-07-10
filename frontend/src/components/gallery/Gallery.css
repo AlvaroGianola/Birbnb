@@ -1,0 +1,52 @@
+.gallery {
+    width: 80%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.gallery-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+
+.carousel-arrow {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #333;
+  user-select: none;
+  padding: 0 10px;
+  transition: color 0.3s ease;
+}
+
+
+.carousel-arrow:disabled {
+  color: #ccc;
+  cursor: default;
+}
+
+
+.carousel-arrow:hover:not(:disabled) {
+  color: #B03A5F;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .gallery-image {
+        max-height: 250px;
+    }
+    
+    .carousel-arrow {
+        font-size: 1.5rem;
+        padding: 4px;
+    }
+}

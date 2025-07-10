@@ -1,0 +1,47 @@
+services:
+  backend:
+    build: .
+    working_dir: /app
+    volumes:
+      - ./:/app
+    ports:
+      - "5050:5050"
+    environment:
+      - SERVER_PORT=${SERVER_PORT}
+      - MONGODB_URI=${MONGODB_URI}
+      - MONGODB_DB_NAME=${MONGODB_DB_NAME}
+      - ISSUER_BASE_URL=${ISSUER_BASE_URL}
+      - AUDIENCE=${AUDIENCE}
+      - NODE_ENV=development
+    networks:
+      - redContenedores
+    depends_on:
+      - mongo
+      - keycloak
+  mongo:
+    image: mongo
+    ports:
+      - "27017:27017"
+    command: mongod --noauth --bind_ip_all
+    volumes:
+      - mongo-data:/data/birbnb-db
+    networks:
+      - redContenedores 
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3.0
+    ports:
+      - "8080:8080"
+    networks:
+      - redContenedores 
+    environment:
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+    command: ["start-dev"]
+    
+volumes:
+  mongo-data:
+    driver: local
+
+networks:
+  redContenedores:
+    driver: bridge

@@ -1,0 +1,125 @@
+.alojamiento-preview {
+  color: black;
+  text-decoration: none;
+  display: flex;
+  max-width: 100%;
+  max-height: 400px; /* Limita la altura máxima */
+  gap: 8px;
+  border: 1px solid gray;
+  padding: 0px;
+  margin-bottom: 16px;
+  align-items: flex-start;
+  object-fit: contain;
+  border-radius: 16px; 
+  overflow: hidden;
+  background-color: white;
+}
+
+.alojamiento-img-container {
+  width: 500px;
+  max-width: 50%;
+  aspect-ratio: 4/3;
+  display: flex;
+  justify-content: left;
+  align-items: left;
+  overflow: hidden; /* Evita desbordes */
+  background-color: #f0f0f0; /* Opcional */
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+}
+
+.alojamiento-image {
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  width: auto;
+  object-fit: cover;
+  display: block;
+  overflow: hidden; 
+}
+
+.alojamiento-precio {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.alojamiento-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.alojamiento-imagen-no-disponible{  
+  width: 100%;
+  aspect-ratio: 4/3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden; /* Evita desbordes */
+  border-right: 1px solid grey;
+  background-color: rgb(209, 209, 209);
+}
+
+.alojamiento-info {
+  width: 70%;
+  margin-left: 1%;
+}
+
+.list-caracteristicas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 96px;
+  overflow: hidden;
+}
+
+.alojamiento-descripcion {
+  display: -webkit-box;
+  line-clamp: 5;
+  box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+  white-space: normal;
+  line-height: 1.2em;
+  min-height: calc(1.2em * 5); 
+  color: #1b1b1b;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.alojamiento-caracteristicas {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 768px) {
+  .alojamiento-preview {
+    flex-direction: column;
+    max-height: none;
+    width: 90%;
+    margin: 0 auto 24px auto;
+  }
+
+  .alojamiento-img-container {
+    max-width: 100%;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;;
+  }
+
+  .alojamiento-image {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+
+  .alojamiento-info {
+    width: 100%;
+    margin-left: 0;
+    padding: 12px;
+  }
+
+  .list-caracteristicas {
+    max-height: none;
+  }
+}

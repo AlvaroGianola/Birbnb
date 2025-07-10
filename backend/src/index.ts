@@ -14,20 +14,29 @@ import { NotificacionService } from "./services/notificacionService.js";
 import { AlojamientoController } from "./controllers/alojamientoController.js";
 import { AlojamientoRepository } from "./models/repositories/alojamientoRepository.js";
 import { AlojamientoService } from "./services/alojamientoService.js";
+import { UsuarioRepository } from "./models/repositories/usuarioRepository.js";
+import { UsuarioService } from "./services/usuarioService.js";
+import { UsuarioController } from "./controllers/usuarioController.js";
+import { jwtCheck } from "./middlewares/JwtCheck.js";
 
 async function main() {
 	await MongoDBClient.connectDB();
 
 	const app = express();
-	const port: number = parseInt(process.env.SERVER_PORT || "3000");
-	const server = new Server(app, port);
+	const port: number = parseInt(process.env.PORT || "3000");
+	const server = new Server(app, port, jwtCheck);
 
 	// Configuración de dependencias
+
+	const usuarioRepo = new UsuarioRepository();
+	const usuarioService = new UsuarioService(usuarioRepo);
+	const usuarioController = new UsuarioController(usuarioService);
 
 	const notificacionRepository = new NotificacionRepository();
 	const notificacionService = new NotificacionService(notificacionRepository);
 	const notificacionController = new NotificacionController(
-		notificacionService
+		notificacionService,
+		usuarioService
 	);
 	const alojamientoRepo = new AlojamientoRepository();
 	const alojamientoService = new AlojamientoService(alojamientoRepo);
@@ -37,7 +46,8 @@ async function main() {
 	const reservaService = new ReservaService(
 		reservaRepo,
 		alojamientoService,
-		notificacionService
+		notificacionService,
+		usuarioService
 	);
 	const reservaController = new ReservaController(reservaService);
 
@@ -45,6 +55,7 @@ async function main() {
 	server.setController(ReservaController, reservaController);
 	server.setController(NotificacionController, notificacionController);
 	server.setController(AlojamientoController, alojamientoController);
+	server.setController(UsuarioController, usuarioController);
 
 	// Configuración de rutas y lanzamiento
 	server.configureRoutes();

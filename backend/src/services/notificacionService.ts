@@ -4,9 +4,8 @@ import {
 	FactoryNotificacion,
 	Notificacion
 } from "../models/entities/Notificacion.js";
-import { NotificacionOutputDTO } from "../models/dtos/NotificacionOutputDTO.js";
 import { EstadoReserva, Reserva } from "../models/entities/Reserva.js";
-import { NotFoundError } from "../errors/AppError.js";
+import { NotificacionNoEncontradaError } from "../errors/NotificacionNoEncontradaError.js";
 
 // TODO manejo de errores
 export class NotificacionService {
@@ -16,30 +15,30 @@ export class NotificacionService {
 		this.notificationRepository = notificationRepository;
 	}
 
-	async findAll(filters = {}): Promise<NotificacionOutputDTO[]> {
+	async findAll(filters = {}): Promise<any[]> {
 		const notificaciones: Notificacion[] =
 			await this.notificationRepository.findAll(filters);
 
 		return notificaciones.map((n) => this.toDTO(n));
 	}
 
-	async findById(id: any): Promise<NotificacionOutputDTO> {
+	async findById(id: any): Promise<any> {
 		const notificacion: Notificacion =
 			await this.notificationRepository.findById(id);
 
 		if (!notificacion) {
-			throw new NotFoundError(`Notificación con id ${id} no encontrado`);
+			throw new NotificacionNoEncontradaError(id);
 		}
 
 		return this.toDTO(notificacion);
 	}
 
-	async leerNotificacion(id: any): Promise<NotificacionOutputDTO> {
+	async leerNotificacion(id: any): Promise<any> {
 		const notificacion: Notificacion =
 			await this.notificationRepository.findById(id);
 
 		if (!notificacion) {
-			throw new NotFoundError(`Notificación con id ${id} no encontrado`);
+			throw new NotificacionNoEncontradaError(id);
 		}
 
 		if (!notificacion.leida) {
@@ -54,24 +53,34 @@ export class NotificacionService {
 		return this.toDTO(notificacionGuardada);
 	}
 
-	async crear(
-		reserva: Reserva,
-		motivo: string
-	): Promise<NotificacionOutputDTO> {
+	async crear(reserva: Reserva, motivo: string): Promise<any> {
 		const notificacion = FactoryNotificacion.crearSegunReserva(
 			reserva,
 			motivo
 		);
-
-		if (reserva.estado == EstadoReserva.CONFIRMADA) {
+		if (reserva.estado === EstadoReserva.PENDIENTE) {
 			// Se crean los recordatorios
 			const notificacionCheckIn: Notificacion =
 				FactoryNotificacion.crearRecordatorioCheckIn(reserva);
+			console.log(
+				"Notificación de Check-in creada:",
+				notificacionCheckIn
+			);
 			const notificacionCheckOut: Notificacion =
 				FactoryNotificacion.crearRecordatorioCheckOut(reserva);
+			console.log(
+				"Notificación de Check-out creada:",
+				notificacionCheckOut
+			);
 
-			await this.notificationRepository.save(notificacionCheckIn);
+			const guardadaCheckin =
+				await this.notificationRepository.save(notificacionCheckIn);
+			console.log("Notificación de Check-in guardada:", guardadaCheckin);
 			await this.notificationRepository.save(notificacionCheckOut);
+			console.log(
+				"Notificación de Check-out guardada:",
+				notificacionCheckOut
+			);
 		}
 
 		const nuevaNotificacion: Notificacion =
@@ -81,13 +90,13 @@ export class NotificacionService {
 	}
 
 	toDTO(notificacion: Notificacion) {
-		return new NotificacionOutputDTO(
-			notificacion.id,
-			notificacion.usuario.id,
-			notificacion.mensaje,
-			notificacion.fechaAlta,
-			notificacion.leida,
-			notificacion.fechaLeida
-		);
+		return {
+			id: notificacion.id,
+			usuarioId: notificacion.usuario.id,
+			mensaje: notificacion.mensaje,
+			fechaAlta: notificacion.fechaAlta,
+			leida: notificacion.leida,
+			fechaLeida: notificacion.fechaLeida
+		};
 	}
 }

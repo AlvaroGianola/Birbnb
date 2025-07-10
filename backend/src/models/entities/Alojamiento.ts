@@ -6,7 +6,7 @@ import { Usuario } from "./Usuario.js";
 import { ObjectId } from "mongodb";
 
 export class Alojamiento {
-	id: ObjectId;
+	id: any;
 	anfitrion: Usuario;
 	nombre: string;
 	descripcion: string;
@@ -33,7 +33,7 @@ export class Alojamiento {
 		cantHuespedesMax: number,
 		id?: ObjectId
 	) {
-		this.id = this.id = id ? id : new ObjectId();
+		this.id = id ? id : new ObjectId();
 		this.anfitrion = anfitrion;
 		this.nombre = nombre;
 		this.descripcion = descripcion;
@@ -85,11 +85,12 @@ export class Alojamiento {
 		return this.reservas.find((reserva) => reserva.id == idReserva);
 	}
 
-	borrarReserva(idReserva): void {
+	borrarReserva(idReserva): Alojamiento {
 		const index = this.reservas.findIndex(
 			(reserva) => reserva.id == idReserva
 		);
 		this.reservas.splice(index, 1);
+		return this;
 	}
 
 	buscarUltimaReserva(): Reserva {
