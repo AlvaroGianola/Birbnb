@@ -19,6 +19,7 @@ import { ObjectId } from "mongodb";
 import { UsuarioService } from "../../src/services/usuarioService";
 
 import { registerNotificacionRoutes } from "../../src/routes/notificacionRoutes";
+import { UsuarioRepository } from "../../src/models/repositories/usuarioRepository";
 
 const server = buildTestServer();
 
@@ -45,8 +46,8 @@ const alojamiento = new Alojamiento(
 	"Casa de Gaspar",
 	200,
 	Moneda.DOLAR_USA,
-	140000,
-	120000,
+	"14:00",
+	"11:00",
 	new Direccion(
 		"Calle Falsa",
 		123,
@@ -111,8 +112,33 @@ const notificacionRepository: jest.Mocked<NotificacionRepository> = {
 	model: null
 };
 
-const notificacionService = new NotificacionService(notificacionRepository);
+const usuarioRepositoryMock: jest.Mocked<UsuarioRepository> = {
+	findById: jest
+		.fn<(id) => Promise<Usuario>>()
+		.mockResolvedValue(usuarioJuan),
+	findByName: jest
+		.fn<(username) => Promise<Usuario | null>>()
+		.mockResolvedValue(usuarioJuan),
+	findByIdKeycloak: jest
+		.fn<(idKeycloak) => Promise<Usuario>>()
+		.mockResolvedValue(usuarioJuan),
+	save: jest
+		.fn<(usuario) => Promise<Usuario>>()
+		.mockResolvedValue(usuarioJuan),
+	borrar: jest
+		.fn<(usuario) => Promise<Usuario>>()
+		.mockResolvedValue(usuarioJuan),
+	findAll: jest
+		.fn<() => Promise<Usuario[]>>()
+		.mockResolvedValue([usuarioJuan]),
+	model: null
+};
 
+const usuarioService = new UsuarioService(usuarioRepositoryMock);
+
+const notificacionService = new NotificacionService(notificacionRepository);
+const notificationController = new NotificacionController(notificacionService, usuarioService);
+/*
 // Mockeo del usuarioService
 const usuarioServiceMock: jest.Mocked<UsuarioService> = {
 	usuarioRepository: {} as any, // Mock or stub as needed
@@ -140,7 +166,7 @@ const usuarioServiceMock: jest.Mocked<UsuarioService> = {
 };
 
 const notificationController = new NotificacionController(notificacionService, usuarioServiceMock);
-
+*/
 server.setController(NotificacionController, notificationController);
 
 registerNotificacionRoutes(server.app, server.getController.bind(server), mockJwtCheck);

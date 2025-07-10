@@ -1,12 +1,12 @@
 FROM node:22-alpine
 
-WORKDIR /app
+WORKDIR /backend
 
 COPY . ./
 
 RUN npm install
 
-ENV NODE_ENV development
+RUN npm run seed  # populate the database with initial data
 
 EXPOSE 5050
 

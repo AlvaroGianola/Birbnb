@@ -98,9 +98,7 @@ const usuarioRepositoryMock: jest.Mocked<UsuarioRepository> = {
 	model: null
 };
 
-const usuarioService = new UsuarioService(
-	usuarioRepositoryMock
-);
+const usuarioService = new UsuarioService(usuarioRepositoryMock);
 
 const notificacionRepository: jest.Mocked<NotificacionRepository> = {
 	findById: jest

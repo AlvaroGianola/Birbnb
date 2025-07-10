@@ -1,0 +1,12 @@
+services:
+  frontend:
+    build: .
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./:/app
+    environment:
+      - REACT_APP_API_BASE_URL=${REACT_APP_API_BASE_URL}
+      - REACT_APP_ALOJAMIENTO_PAGINACION_LIMIT=${REACT_APP_ALOJAMIENTO_PAGINACION_LIMIT}
+      - NODE_ENV=development
