@@ -3,7 +3,7 @@ import Keycloak from 'keycloak-js';
 import { setupAxiosInterceptors } from "../api/api";
 
 const keycloakOptions = {
-    url: "http://localhost:8080",
+    url: process.env.REACT_APP_KEYCLOAK_URL,
     realm: "reino-birbnb",
     clientId: "react-app-client"
 }
