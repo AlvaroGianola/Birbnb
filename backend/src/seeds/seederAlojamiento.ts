@@ -53,10 +53,6 @@ export async function plantarAlojamientoSeeds() {
 			12.453056
 		),
 		100
-		/*[
-        "/images/alojamiento1.jpg",
-        "/images/alojamiento2.jpg"    
-      ]*/
 	);
 	alojs[0].fotos = [
 		new Foto(
@@ -72,7 +68,6 @@ export async function plantarAlojamientoSeeds() {
 			"/images/alojamiento3.jpg"
 		)
 	];
-	// Asegúrate de importar o definir la característica WIFI
 
 	alojs[0].caracteristicas = [
 		Caracteristica.WIFI,
@@ -97,10 +92,21 @@ export async function plantarAlojamientoSeeds() {
 			-71.310278
 		),
 		8
-		/*[
-        "/images/alojamiento1.jpg"
-   	 ]*/
 	);
+	alojs[1].fotos = [
+		new Foto(
+			"Un lago en una zona residencial en un día soleado, con un salvavidas naranja en la orilla.",
+			"/images/casalago1.jpg"
+		),
+		new Foto(
+			"Una vista relajante desde una hamaca en un jardín soleado que da a un lago, con casas residenciales al fondo.",
+			"/images/casalago2.jpg"
+		),
+		new Foto(
+			"Una cocina moderna y luminosa con una mesa grande.",
+			"/images/casalago3.jpg"
+		)
+	];
 
 	alojs[1].caracteristicas = [
 		Caracteristica.WIFI,
@@ -150,15 +156,24 @@ export async function plantarAlojamientoSeeds() {
 			-71.5333
 		),
 		6
-		/*[
-        "/images/alojamiento1.jpg"
-   		 ]*/
+	
 	);
 
 	alojs[3].caracteristicas = [
 		Caracteristica.MASCOTAS_PERMITIDAS,
 		Caracteristica.ESTACIONAMIENTO
 	];
+
+	alojs[3].fotos = [
+		new Foto(
+			"Acogedora cabaña de madera de dos pisos, enclavada en medio de un bosque. Su diseño combina un estilo rústico con toques modernos, como el balcón superior con barandilla de cristal. El amplio porche frontal está amueblado para el descanso y la cálida iluminación interior, visible a través de grandes ventanales, sugiere un refugio confortable y tranquilo.",
+			"/images/cabana1.jpg"
+		),
+		new Foto(
+			"Cálido y acogedor interior de una cabaña de madera, con mobiliario rústico y vistas a un paisaje montañoso.",
+			"/images/cabana2.jpg"
+		),
+	]
 
 	alojs[4] = new Alojamiento(
 		anfitrion3,
