@@ -18,7 +18,7 @@ export class NotificacionService {
 	async findAll(filters = {}): Promise<any[]> {
 		const notificaciones: Notificacion[] =
 			await this.notificationRepository.findAll(filters);
-			
+
 		return notificaciones.map((n) => this.toDTO(n));
 	}
 
@@ -53,10 +53,7 @@ export class NotificacionService {
 		return this.toDTO(notificacionGuardada);
 	}
 
-	async crear(
-		reserva: Reserva,
-		motivo: string
-	): Promise<any> {
+	async crear(reserva: Reserva, motivo: string): Promise<any> {
 		const notificacion = FactoryNotificacion.crearSegunReserva(
 			reserva,
 			motivo
@@ -65,15 +62,25 @@ export class NotificacionService {
 			// Se crean los recordatorios
 			const notificacionCheckIn: Notificacion =
 				FactoryNotificacion.crearRecordatorioCheckIn(reserva);
-			console.log("Notificación de Check-in creada:", notificacionCheckIn);
+			console.log(
+				"Notificación de Check-in creada:",
+				notificacionCheckIn
+			);
 			const notificacionCheckOut: Notificacion =
 				FactoryNotificacion.crearRecordatorioCheckOut(reserva);
-			console.log("Notificación de Check-out creada:", notificacionCheckOut);
+			console.log(
+				"Notificación de Check-out creada:",
+				notificacionCheckOut
+			);
 
-			const guardadaCheckin = await this.notificationRepository.save(notificacionCheckIn);
+			const guardadaCheckin =
+				await this.notificationRepository.save(notificacionCheckIn);
 			console.log("Notificación de Check-in guardada:", guardadaCheckin);
 			await this.notificationRepository.save(notificacionCheckOut);
-			console.log("Notificación de Check-out guardada:", notificacionCheckOut);
+			console.log(
+				"Notificación de Check-out guardada:",
+				notificacionCheckOut
+			);
 		}
 
 		const nuevaNotificacion: Notificacion =
@@ -90,6 +97,6 @@ export class NotificacionService {
 			fechaAlta: notificacion.fechaAlta,
 			leida: notificacion.leida,
 			fechaLeida: notificacion.fechaLeida
-		}
+		};
 	}
 }
