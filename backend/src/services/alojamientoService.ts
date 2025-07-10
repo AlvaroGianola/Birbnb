@@ -3,7 +3,7 @@ import {
 	AlojamientoFilter,
 	Pagination
 } from "../controllers/alojamientoController.js";
-import { Alojamiento, Caracteristica } from "../models/entities/Alojamiento.js";
+import { Alojamiento } from "../models/entities/Alojamiento.js";
 import { Reserva } from "../models/entities/Reserva.js";
 import { RangoFechas } from "../models/entities/RangoFechas.js";
 import { InvalidPageOffsetError } from "../errors/InvalidPageOffsetError.js";

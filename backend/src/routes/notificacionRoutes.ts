@@ -1,17 +1,25 @@
 import { NotificacionController } from "../controllers/notificacionController.js";
 import { errorHandler } from "../middlewares/ErrorHandler.js";
 
-export function registerNotificacionRoutes(app, getController, adapterJwtCheck) {
-	app.get("/notificaciones/usuario/yo", adapterJwtCheck, async (req, res, next) => {
-		try {
-			await getController(NotificacionController).findAllByUserId(
-				req,
-				res
-			);
-		} catch (err) {
-			next(err);
+export function registerNotificacionRoutes(
+	app,
+	getController,
+	adapterJwtCheck
+) {
+	app.get(
+		"/notificaciones/usuario/yo",
+		adapterJwtCheck,
+		async (req, res, next) => {
+			try {
+				await getController(NotificacionController).findAllByUserId(
+					req,
+					res
+				);
+			} catch (err) {
+				next(err);
+			}
 		}
-	});
+	);
 
 	app.get("/notificaciones/:id", async (req, res, next) => {
 		try {

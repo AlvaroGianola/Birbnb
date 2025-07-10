@@ -31,6 +31,8 @@ services:
     image: quay.io/keycloak/keycloak:26.3.0
     ports:
       - "8080:8080"
+    networks:
+      - redContenedores 
     environment:
       - KEYCLOAK_ADMIN=admin
       - KEYCLOAK_ADMIN_PASSWORD=admin

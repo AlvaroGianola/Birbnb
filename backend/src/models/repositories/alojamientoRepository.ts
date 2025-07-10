@@ -1,4 +1,4 @@
-import { Alojamiento, Caracteristica } from "../entities/Alojamiento.js";
+import { Alojamiento } from "../entities/Alojamiento.js";
 import { AlojamientoFilter } from "../../controllers/alojamientoController.js";
 import { AlojamientoModel } from "../schemas/alojamientoSchema.js";
 import { Model } from "mongoose";

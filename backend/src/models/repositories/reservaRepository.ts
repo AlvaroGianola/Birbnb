@@ -1,7 +1,6 @@
 import { Model } from "mongoose";
-import { EstadoReserva, Reserva } from "../entities/Reserva.js";
+import { Reserva } from "../entities/Reserva.js";
 import { ReservaModel } from "../schemas/reservaSchema.js";
-import { ObjectId } from "mongodb";
 
 export class ReservaRepository {
 	model: Model<any>; //capaz podemos modificar unaVariable para que sea el model
@@ -30,8 +29,8 @@ export class ReservaRepository {
 			return reservaActualizada;
 		} else {
 			const nuevaReserva = new this.model(reserva);
-			let reservaGuardada = await nuevaReserva.save();
-			
+			const reservaGuardada = await nuevaReserva.save();
+
 			return reservaGuardada;
 		}
 	}

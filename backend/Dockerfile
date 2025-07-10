@@ -6,7 +6,7 @@ COPY . ./
 
 RUN npm install
 
-RUN npm run seed  # populate the database with initial data
+# RUN npm run seed  # populate the database with initial data
 
 EXPOSE 5050
 
