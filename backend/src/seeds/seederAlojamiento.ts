@@ -12,7 +12,7 @@ import { AlojamientoRepository } from "../models/repositories/alojamientoReposit
 import { UsuarioRepository } from "../models/repositories/usuarioRepository";
 
 export async function plantarAlojamientoSeeds() {
-	const usuarioRepo = new UsuarioRepository()
+	const usuarioRepo = new UsuarioRepository();
 	const nuevoAnfitrion = new Usuario(
 		"pepito",
 		"pepito@gmail.com",
@@ -80,8 +80,6 @@ export async function plantarAlojamientoSeeds() {
 		Caracteristica.MASCOTAS_PERMITIDAS,
 		Caracteristica.ESTACIONAMIENTO
 	];
-
-	
 
 	alojs[1] = new Alojamiento(
 		anfitrion2,
