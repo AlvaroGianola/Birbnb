@@ -35,7 +35,7 @@ async function main() {
 	const notificacionRepository = new NotificacionRepository();
 	const notificacionService = new NotificacionService(notificacionRepository);
 	const notificacionController = new NotificacionController(
-		notificacionService, 
+		notificacionService,
 		usuarioService
 	);
 	const alojamientoRepo = new AlojamientoRepository();
@@ -51,12 +51,11 @@ async function main() {
 	);
 	const reservaController = new ReservaController(reservaService);
 
-
 	// Registro del controlador en el servidor
 	server.setController(ReservaController, reservaController);
 	server.setController(NotificacionController, notificacionController);
 	server.setController(AlojamientoController, alojamientoController);
-	server.setController(UsuarioController, usuarioController)
+	server.setController(UsuarioController, usuarioController);
 
 	// Configuración de rutas y lanzamiento
 	server.configureRoutes();

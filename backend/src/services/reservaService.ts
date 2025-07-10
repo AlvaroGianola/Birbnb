@@ -23,7 +23,7 @@ export class ReservaService {
 		this.reservaRepository = reservaRepository;
 		this.alojamientoService = alojamientoService;
 		this.notificacionService = notificacionService;
-		this.usuarioService = usuarioService
+		this.usuarioService = usuarioService;
 	}
 
 	async findById(id) {
@@ -32,34 +32,42 @@ export class ReservaService {
 	}
 
 	async crearSegunDisponibilidad(reservaDTO: any, huespedAuth: any) {
-		const huesped = await this.usuarioService.findOrCreateByKeycloakAuth(huespedAuth)
-		const alojamiento = await this.alojamientoService.findById(reservaDTO.idAlojamiento)
+		const huesped =
+			await this.usuarioService.findOrCreateByKeycloakAuth(huespedAuth);
+		const alojamiento = await this.alojamientoService.findById(
+			reservaDTO.idAlojamiento
+		);
 
-		const fechaInicio = new Date(reservaDTO.rangoFechas.fechaInicio)
-		const fechaFin = new Date(reservaDTO.rangoFechas.fechaFin)
+		const fechaInicio = new Date(reservaDTO.rangoFechas.fechaInicio);
+		const fechaFin = new Date(reservaDTO.rangoFechas.fechaFin);
 
 		const reserva = new Reserva(
 			huesped,
 			reservaDTO.cantHuespedes,
 			alojamiento,
 			new RangoFechas(fechaInicio, fechaFin)
-		)
+		);
 
-		
 		//se fija si esta disponible en un rango de fechas y si no lo esta, se le avisa al usuario
 		const disponible = await this.alojamientoService.buscarDisponibilidad(
 			alojamiento.id,
 			reserva.rangoFechas
 		);
 		if (!disponible) {
-			throw new AppError("El alojamiento no está disponible en las fechas seleccionadas.", 409);
+			throw new AppError(
+				"El alojamiento no está disponible en las fechas seleccionadas.",
+				409
+			);
 		}
 		const nuevaReserva = await this.reservaRepository.save(reserva);
 
 		await this.alojamientoService.agregarReservas(nuevaReserva);
 		//console.log("Reserva guardada:", nuevaReserva);
 		try {
-			await this.notificacionService.crear(nuevaReserva, reservaDTO.motivo);
+			await this.notificacionService.crear(
+				nuevaReserva,
+				reservaDTO.motivo
+			);
 		} catch (error) {
 			//console.error("Error al crear la notificación:", error);
 		}
@@ -85,38 +93,52 @@ export class ReservaService {
 	}
 
 	async consultarHistorialUsuario(huespedAuth: any) {
-		const usuario = await this.usuarioService.findOrCreateByKeycloakAuth(huespedAuth)
+		const usuario =
+			await this.usuarioService.findOrCreateByKeycloakAuth(huespedAuth);
 
-		const reservas: Reserva[] =
-			await this.reservaRepository.findByUsuario(usuario.id);
+		const reservas: Reserva[] = await this.reservaRepository.findByUsuario(
+			usuario.id
+		);
 		return reservas.map((reserva) => this.toDTO(reserva));
 	}
 
 	async modificarReserva(reservaDTO: any) {
 		//se le pasa el id de la reserva y se le devuelve la reserva modificada
 		// por ahora solo cambiar si no esta confirmada
-		const reservaVieja = await this.reservaRepository.findById(reservaDTO.idReserva);
+		const reservaVieja = await this.reservaRepository.findById(
+			reservaDTO.idReserva
+		);
 		if (!reservaVieja) {
 			throw new ReservaNoEncontradaError();
 		}
 
 		if (reservaVieja.estado !== EstadoReserva.PENDIENTE) {
-			throw new ReservaYaConfirmadaError()
+			throw new ReservaYaConfirmadaError();
 		}
 
 		if (reservaDTO.cantHuespedes) {
-			if (!reservaVieja.alojamiento.puedenAlojarse(reservaDTO.cantHuespedes)) {
-				throw new AppError("El alojamiento no puede alojar la cantidad de huéspedes especificada.", 409);
+			if (
+				!reservaVieja.alojamiento.puedenAlojarse(
+					reservaDTO.cantHuespedes
+				)
+			) {
+				throw new AppError(
+					"El alojamiento no puede alojar la cantidad de huéspedes especificada.",
+					409
+				);
 			}
 		}
 
 		if (reservaDTO.rangoFechas) {
-			const fechaInicio = new Date(reservaDTO.rangoFechas.fechaInicio)
-			const fechaFin = new Date(reservaDTO.rangoFechas.fechaFin)
+			const fechaInicio = new Date(reservaDTO.rangoFechas.fechaInicio);
+			const fechaFin = new Date(reservaDTO.rangoFechas.fechaFin);
 			const rangoFechas = new RangoFechas(fechaInicio, fechaFin);
 
 			if (!reservaVieja.alojamiento.estasDisponibleEn(rangoFechas)) {
-				throw new AppError("El alojamiento no está disponible en las fechas seleccionadas.", 409);
+				throw new AppError(
+					"El alojamiento no está disponible en las fechas seleccionadas.",
+					409
+				);
 			}
 
 			reservaVieja.rangoFechas.fechaInicio = fechaInicio;
@@ -133,7 +155,10 @@ export class ReservaService {
 
 		const reservaModificada =
 			await this.reservaRepository.save(reservaVieja);
-		await this.notificacionService.crear(reservaModificada, reservaDTO.motivo);
+		await this.notificacionService.crear(
+			reservaModificada,
+			reservaDTO.motivo
+		);
 
 		return this.toDTO(reservaModificada);
 
