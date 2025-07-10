@@ -20,7 +20,10 @@ export function NotificationBell() {
                 })
                 .catch((error) => {
                     console.error("Error al obtener las notificaciones:", error)
+                    setNotificaciones([])
                 })
+        } else {
+            setNotificaciones([])
         }
     }
 

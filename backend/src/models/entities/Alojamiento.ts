@@ -12,8 +12,8 @@ export class Alojamiento {
 	descripcion: string;
 	precioPorNoche: number;
 	moneda: Moneda;
-	horarioCheckIn: number;
-	horarioCheckOut: number;
+	horarioCheckIn: string;
+	horarioCheckOut: string;
 	direccion: Direccion;
 	cantHuespedesMax: number;
 	caracteristicas: Caracteristica[] = [];
@@ -27,8 +27,8 @@ export class Alojamiento {
 		descripcion: string,
 		precioPorNoche: number,
 		moneda: Moneda,
-		horarioCheckIn: number,
-		horarioCheckOut: number,
+		horarioCheckIn: string,
+		horarioCheckOut: string,
 		direccion: Direccion,
 		cantHuespedesMax: number,
 		id?: ObjectId

@@ -112,7 +112,7 @@ export function SearchBar({ page }) {
                     type="search"
                     value={ubicacionText}
                     onChange={(e) => setUbicacionText(e.target.value)}
-                    label="Ubicación"
+                    label="Cuidad"
                     fullWidth
                     size="small"
                     sx={{ outlineWidth: 0 }}
