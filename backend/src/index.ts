@@ -23,7 +23,7 @@ async function main() {
 	await MongoDBClient.connectDB();
 
 	const app = express();
-	const port: number = parseInt(process.env.SERVER_PORT || "3000");
+	const port: number = parseInt(process.env.PORT || "3000");
 	const server = new Server(app, port, jwtCheck);
 
 	// Configuración de dependencias
