@@ -13,6 +13,8 @@ services:
       - ISSUER_BASE_URL=${ISSUER_BASE_URL}
       - AUDIENCE=${AUDIENCE}
       - NODE_ENV=development
+    networks:
+      - redContenedores
     depends_on:
       - mongo
       - keycloak
@@ -23,6 +25,8 @@ services:
     command: mongod --noauth --bind_ip_all
     volumes:
       - mongo-data:/data/birbnb-db
+    networks:
+      - redContenedores 
   keycloak:
     image: quay.io/keycloak/keycloak:26.3.0
     ports:
@@ -35,3 +39,7 @@ services:
 volumes:
   mongo-data:
     driver: local
+
+networks:
+  redContenedores:
+    driver: bridge
