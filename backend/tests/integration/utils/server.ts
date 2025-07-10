@@ -11,10 +11,19 @@ import { NotificacionRepository } from "../../../src/models/repositories/notific
 import { UsuarioService } from "../../../src/services/usuarioService";
 import { UsuarioRepository } from "../../../src/models/repositories/usuarioRepository";
 
+async function mockJwtCheck(req, res, next) {
+	req.auth = {
+		payload: {
+			sub: "hola"
+		}
+	}
+	next();
+}
+
 // Aquí podés pasar tus propios mocks si querés testear edge cases.
 export function buildTestApp() {
 	const app = express();
-	const server = new Server(app);
+	const server = new Server(app, 3000, mockJwtCheck);
 
 	// Creamos los mocks (pueden venir por parámetro si querés más control)
 	const usuarioRepository = new UsuarioRepository();
@@ -42,6 +51,6 @@ export function buildTestApp() {
 // Se usa en notificacion.itegration.test.ts ya que quiero mockear el repositorio de notificacion
 export function buildTestServer() {
 	const app = express();
-	const server = new Server(app);
+	const server = new Server(app, 3000, mockJwtCheck);
 	return server;
 }

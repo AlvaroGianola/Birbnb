@@ -57,13 +57,13 @@ export class ReservaService {
 		const nuevaReserva = await this.reservaRepository.save(reserva);
 
 		await this.alojamientoService.agregarReservas(nuevaReserva);
-	console.log("Reserva guardada:", nuevaReserva);
+		//console.log("Reserva guardada:", nuevaReserva);
 		try {
 			await this.notificacionService.crear(nuevaReserva, reservaDTO.motivo);
 		} catch (error) {
-			console.error("Error al crear la notificación:", error);
+			//console.error("Error al crear la notificación:", error);
 		}
-		console.log("Reserva creada");
+		//console.log("Reserva creada");
 		return this.toDTO(nuevaReserva);
 	}
 

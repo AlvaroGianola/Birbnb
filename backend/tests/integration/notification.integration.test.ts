@@ -22,7 +22,16 @@ import { registerNotificacionRoutes } from "../../src/routes/notificacionRoutes"
 
 const server = buildTestServer();
 
-registerNotificacionRoutes(server.app, server.getController.bind(server));
+async function mockJwtCheck(req, res, next) {
+	req.auth = {
+		payload: {
+			sub: "hola"
+		}
+	}
+	next();
+}
+
+registerNotificacionRoutes(server.app, server.getController.bind(server), mockJwtCheck);
 
 const usuarioJuan = new Usuario(
 	"Juan",
@@ -134,7 +143,7 @@ const notificationController = new NotificacionController(notificacionService, u
 
 server.setController(NotificacionController, notificationController);
 
-registerNotificacionRoutes(server.app, server.getController.bind(server));
+registerNotificacionRoutes(server.app, server.getController.bind(server), mockJwtCheck);
 
 describe("GET y PATCH /notificaciones/", () => {
 	beforeEach(() => {
@@ -170,7 +179,7 @@ describe("GET y PATCH /notificaciones/", () => {
 	});
 });
 
-describe("GET /notificaciones/usuarios/:id", () => {
+describe("GET /notificaciones/usuarios/yo", () => {
 	beforeEach(() => {
 		// Manualmente seteo esto porque en los test los modifico
 		notificacionDeJuan.leida = false;
@@ -178,7 +187,7 @@ describe("GET /notificaciones/usuarios/:id", () => {
 	});
 	test("Obtener todas las notificaciones de Juan", async () => {
 		const response = await request(server.app).get(
-			"/notificaciones/usuario/000000000000000000000002"
+			"/notificaciones/usuario/yo"
 		);
 
 		expect(response.status).toBe(200);
@@ -187,7 +196,7 @@ describe("GET /notificaciones/usuarios/:id", () => {
 
 	test("Obtener notificaciones leidas de Juan", async () => {
 		const response = await request(server.app).get(
-			"/notificaciones/usuario/000000000000000000000002?leida=true"
+			"/notificaciones/usuario/yo?leida=true",
 		);
 
 		expect(response.status).toBe(200);
@@ -196,9 +205,8 @@ describe("GET /notificaciones/usuarios/:id", () => {
 	});
 
 	test("Obtener notificaciones NO leidas de Juan", async () => {
-		const response = await request(server.app).get(
-			"/notificaciones/usuario/000000000000000000000002?leida=false"
-		);
+		const response = await request(server.app)
+		.get("/notificaciones/usuario/yo?leida=false");
 
 		expect(response.status).toBe(200);
 		expect(response.body).toHaveLength(1);

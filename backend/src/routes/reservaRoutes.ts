@@ -1,8 +1,7 @@
-import { jwtCheck } from "../middlewares/JwtCheck.js";
 import { ReservaController } from "../controllers/reservaController.js";
 import { errorHandler } from "../middlewares/ErrorHandler.js";
 
-export function registerReservaRoutes(app, getController, adapterJwtCheck = jwtCheck) {
+export function registerReservaRoutes(app, getController, adapterJwtCheck) {
 	app.get("/reservas", async (req, res, next) => {
 		try {
 			await getController(ReservaController).consultarHistorialUsuario(

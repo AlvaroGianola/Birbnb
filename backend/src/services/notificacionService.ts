@@ -78,7 +78,7 @@ export class NotificacionService {
 
 		const nuevaNotificacion: Notificacion =
 			await this.notificationRepository.save(notificacion);
-		console.log("Notificación guardada:", nuevaNotificacion);
+
 		return this.toDTO(nuevaNotificacion);
 	}
 
