@@ -182,10 +182,19 @@ const reservaController = new ReservaController(reservaService);
 server.setController(ReservaController, reservaController);
 server.setController(AlojamientoController, alojamientoController);
 
+async function mockJwtCheck(req, res, next) {
+	req.auth = {
+		payload: {
+			sub: "hola"
+		}
+	}
+	next();
+}
+
 server.app.use(express.json()); // Aseguramos que el body-parser esté configurado
 registerAlojamientoRoutes(server.app, server.getController.bind(server));
-registerNotificacionRoutes(server.app, server.getController.bind(server));
-registerReservaRoutes(server.app, server.getController.bind(server));
+registerNotificacionRoutes(server.app, server.getController.bind(server), mockJwtCheck);
+registerReservaRoutes(server.app, server.getController.bind(server), mockJwtCheck);
 
 describe("Tests de integración para /reservas", () => {
 	test("GET /reservas/:id devuelve una reserva por ID", async () => {
@@ -207,7 +216,6 @@ describe("Tests de integración para /reservas", () => {
 		const response = await request(server.app)
 			.post("/reservas")
 			.send({
-				idHuesped: "000000000000000000001000",
 				idAlojamiento: "000000000000000000000010",
 				rangoFechas: {
 					fechaInicio: "2025-10-01",
@@ -249,9 +257,9 @@ describe("Tests de integración para /reservas", () => {
 		expect(reservaRepository.save).toHaveBeenCalled();
 	});
 
-	test("GET /reservas/usuario/:id devuelve reservas de un usuario", async () => {
+	test("GET /reservas/usuario/yo devuelve reservas de un usuario", async () => {
 		const response = await request(server.app).get(
-			"/reservas/usuario/000000000000000000000002"
+			"/reservas/usuario/yo"
 		);
 
 		expect(response.status).toBe(200);

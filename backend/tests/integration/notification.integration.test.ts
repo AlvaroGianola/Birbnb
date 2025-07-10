@@ -16,14 +16,23 @@ import { NotificacionService } from "../../src/services/notificacionService";
 import { NotificacionRepository } from "../../src/models/repositories/notificacionRepository";
 import { NotificacionController } from "../../src/controllers/notificacionController";
 import { ObjectId } from "mongodb";
+import { UsuarioService } from "../../src/services/usuarioService";
 
 import { registerNotificacionRoutes } from "../../src/routes/notificacionRoutes";
-import { UsuarioService } from "../../src/services/usuarioService";
 import { UsuarioRepository } from "../../src/models/repositories/usuarioRepository";
 
 const server = buildTestServer();
 
-registerNotificacionRoutes(server.app, server.getController.bind(server));
+async function mockJwtCheck(req, res, next) {
+	req.auth = {
+		payload: {
+			sub: "hola"
+		}
+	}
+	next();
+}
+
+registerNotificacionRoutes(server.app, server.getController.bind(server), mockJwtCheck);
 
 const usuarioJuan = new Usuario(
 	"Juan",
@@ -37,8 +46,8 @@ const alojamiento = new Alojamiento(
 	"Casa de Gaspar",
 	200,
 	Moneda.DOLAR_USA,
-	140000,
-	120000,
+	"14:00",
+	"11:00",
 	new Direccion(
 		"Calle Falsa",
 		123,
@@ -129,10 +138,38 @@ const usuarioService = new UsuarioService(usuarioRepositoryMock);
 
 const notificacionService = new NotificacionService(notificacionRepository);
 const notificationController = new NotificacionController(notificacionService, usuarioService);
+/*
+// Mockeo del usuarioService
+const usuarioServiceMock: jest.Mocked<UsuarioService> = {
+	usuarioRepository: {} as any, // Mock or stub as needed
+	findById: jest
+		.fn<(id) => Promise<Usuario>>()
+		.mockResolvedValue(usuarioJuan),
+	findByName: jest
+		.fn<(username) => Promise<Usuario | null>>()
+		.mockResolvedValue(usuarioJuan),
+	findByIdKeycloak: jest
+		.fn<(idKeycloak) => Promise<Usuario>>()
+		.mockResolvedValue(usuarioJuan),
+	findOrCreateByKeycloakAuth: jest
+		.fn<(keyCloakAuth) => Promise<Usuario>>()
+		.mockResolvedValue(usuarioJuan),
+	crearUsuario: jest
+		.fn<(body) => Promise<Usuario>>()
+		.mockResolvedValue(usuarioJuan),
+	findAll: jest
+		.fn<() => Promise<Usuario[]>>()
+		.mockResolvedValue([usuarioJuan]),
+	toDTO: jest
+		.fn<(usuario) => Usuario>()
+		.mockImplementation((usuario) => usuario)
+};
 
+const notificationController = new NotificacionController(notificacionService, usuarioServiceMock);
+*/
 server.setController(NotificacionController, notificationController);
 
-registerNotificacionRoutes(server.app, server.getController.bind(server));
+registerNotificacionRoutes(server.app, server.getController.bind(server), mockJwtCheck);
 
 describe("GET y PATCH /notificaciones/", () => {
 	beforeEach(() => {
@@ -168,7 +205,7 @@ describe("GET y PATCH /notificaciones/", () => {
 	});
 });
 
-describe("GET /notificaciones/usuarios/:id", () => {
+describe("GET /notificaciones/usuarios/yo", () => {
 	beforeEach(() => {
 		// Manualmente seteo esto porque en los test los modifico
 		notificacionDeJuan.leida = false;
@@ -176,7 +213,7 @@ describe("GET /notificaciones/usuarios/:id", () => {
 	});
 	test("Obtener todas las notificaciones de Juan", async () => {
 		const response = await request(server.app).get(
-			"/notificaciones/usuario/000000000000000000000002"
+			"/notificaciones/usuario/yo"
 		);
 
 		expect(response.status).toBe(200);
@@ -185,7 +222,7 @@ describe("GET /notificaciones/usuarios/:id", () => {
 
 	test("Obtener notificaciones leidas de Juan", async () => {
 		const response = await request(server.app).get(
-			"/notificaciones/usuario/000000000000000000000002?leida=true"
+			"/notificaciones/usuario/yo?leida=true",
 		);
 
 		expect(response.status).toBe(200);
@@ -194,9 +231,8 @@ describe("GET /notificaciones/usuarios/:id", () => {
 	});
 
 	test("Obtener notificaciones NO leidas de Juan", async () => {
-		const response = await request(server.app).get(
-			"/notificaciones/usuario/000000000000000000000002?leida=false"
-		);
+		const response = await request(server.app)
+		.get("/notificaciones/usuario/yo?leida=false");
 
 		expect(response.status).toBe(200);
 		expect(response.body).toHaveLength(1);

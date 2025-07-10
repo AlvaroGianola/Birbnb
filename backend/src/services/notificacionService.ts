@@ -61,7 +61,7 @@ export class NotificacionService {
 			reserva,
 			motivo
 		);
-		if (reserva.estado === EstadoReserva.CONFIRMADA) {
+		if (reserva.estado === EstadoReserva.PENDIENTE) {
 			// Se crean los recordatorios
 			const notificacionCheckIn: Notificacion =
 				FactoryNotificacion.crearRecordatorioCheckIn(reserva);
@@ -78,7 +78,7 @@ export class NotificacionService {
 
 		const nuevaNotificacion: Notificacion =
 			await this.notificationRepository.save(notificacion);
-		console.log("Notificación guardada:", nuevaNotificacion);
+
 		return this.toDTO(nuevaNotificacion);
 	}
 

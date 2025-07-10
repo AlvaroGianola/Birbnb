@@ -1,10 +1,8 @@
-import { jwtCheck } from "../middlewares/JwtCheck.js";
 import { NotificacionController } from "../controllers/notificacionController.js";
 import { errorHandler } from "../middlewares/ErrorHandler.js";
 
-export function registerNotificacionRoutes(app, getController, adapterJwtCheck=jwtCheck) {
+export function registerNotificacionRoutes(app, getController, adapterJwtCheck) {
 	app.get("/notificaciones/usuario/yo", adapterJwtCheck, async (req, res, next) => {
-		console.log("Obteniendo notificaciones del usuario actual");
 		try {
 			await getController(NotificacionController).findAllByUserId(
 				req,

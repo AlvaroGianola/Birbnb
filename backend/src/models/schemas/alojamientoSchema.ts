@@ -46,11 +46,11 @@ const alojamientoSchema = new mongoose.Schema(
 			}
 		},
 		horarioCheckIn: {
-			type: Number,
+			type: String,
 			required: true
 		},
 		horarioCheckOut: {
-			type: Number,
+			type: String,
 			required: true,
 			
 		},

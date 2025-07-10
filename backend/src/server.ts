@@ -12,8 +12,9 @@ export class Server {
 	#controllers = {};
 	#app: Application;
 	port: number;
+	adapterJwtCheck;
 
-	constructor(app: Application, port = 3000) {
+	constructor(app: Application, port = 3000, adapterJwtCheck) {
 		this.#app = app;
 		this.port = port;
 		this.#app.use(express.json());
@@ -24,6 +25,7 @@ export class Server {
 				allowedHeaders: "*"
 			})
 		);
+		this.adapterJwtCheck = adapterJwtCheck;
 	}
 
 	get app() {
@@ -43,9 +45,9 @@ export class Server {
 	}
 
 	configureRoutes() {
-		registerReservaRoutes(this.app, this.getController.bind(this));
+		registerReservaRoutes(this.app, this.getController.bind(this), this.adapterJwtCheck);
 		registerAlojamientoRoutes(this.app, this.getController.bind(this));
-		registerNotificacionRoutes(this.app, this.getController.bind(this));
+		registerNotificacionRoutes(this.app, this.getController.bind(this), this.adapterJwtCheck);
 		registerUsuarioRoutes(this.#app, this.getController.bind(this));
 		registerSwaggerRoutes(this.app);
 	}

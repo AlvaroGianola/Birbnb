@@ -45,12 +45,13 @@ export class FactoryNotificacion {
 		const anfitrion = reserva.alojamiento.anfitrion;
 		const huesped = reserva.huespedReservador;
 		const diaCheckIn: Date = reserva.rangoFechas.fechaInicio;
+		const horarioCheckIn: String = reserva.alojamiento.horarioCheckIn;
 		const mensaje = JSON.stringify({
 			anfitrion: anfitrion.nombre,
 			huesped: huesped.nombre,
 			alojamiento: reserva.alojamiento.nombre,
 			diaCheckIn: diaCheckIn,
-			saludo: `Hola ${anfitrion.nombre}, recordatorio: el horario de check-in es "${diaCheckIn}".`
+			saludo: `Hola ${huesped.nombre}, recordatorio: el horario de check-in es "${horarioCheckIn}".`
 		});
 
 		return this._crearNotificacion(mensaje, huesped);
@@ -61,13 +62,13 @@ export class FactoryNotificacion {
 		const huesped = reserva.huespedReservador;
 
 		const diaCheckOut: Date = reserva.rangoFechas.fechaFin;
-
+		const horarioCheckOut: String = reserva.alojamiento.horarioCheckOut;
 		const mensaje = JSON.stringify({
 			anfitrion: anfitrion.nombre,
 			huesped: huesped.nombre,
 			alojamiento: reserva.alojamiento.nombre,
 			diaCheckOut: diaCheckOut,
-			saludo: `Hola ${anfitrion.nombre}, recordatorio: el horario de check-out es "${diaCheckOut}".`
+			saludo: `Hola ${huesped.nombre}, recordatorio: el horario de check-out es "${horarioCheckOut}".`
 		});
 		return this._crearNotificacion(mensaje, huesped);
 	}
