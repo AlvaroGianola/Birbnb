@@ -4,7 +4,7 @@ import { Search } from "@mui/icons-material"
 import { CaracteristicasPopover } from "./CaracteristicasPopover"
 import { useNavigate, useSearchParams } from "react-router-dom"
 
-export function SearchBar({page}) {
+export function SearchBar({ page }) {
     const navigate = useNavigate()
     // Para que los filtros tengan puestos incialmente los que están en la url
     const [searchParams] = useSearchParams()
@@ -13,10 +13,22 @@ export function SearchBar({page}) {
     const [PrecioMinText, setPrecioMinText] = useState(searchParams.get("precioMin") ?? "")
     const [PrecioMaxText, setPrecioMaxText] = useState(searchParams.get("precioMax") ?? "")
     const [cantidadHuespedesText, setCantidadHuespedesText] = useState(searchParams.get("cantidadHuespedes") ?? "")
-    
+
     const caracteristicas = searchParams.getAll("caracteristicas").map(Number)
     const [checkedCaracteristicas, setCheckedCaracteristica] = useState(caracteristicas)
     const [anchorElCaracteristicas, setAnchorElCaracteristica] = useState(null)
+
+    function handlePrecioMin(event) {
+        setPrecioMinText(event.target.value ? Math.max(0, event.target.value) : "")
+    }
+
+    function handlePrecioMax(event) {
+        setPrecioMaxText(event.target.value ? Math.max(0, event.target.value) : "")
+    }
+
+    function handleCantidadHuespedes(event) {
+        setCantidadHuespedesText(event.target.value ? Math.max(1, event.target.value): "")
+    }
 
     function handleClick(event) {
         setAnchorElCaracteristica(event.currentTarget)
@@ -37,11 +49,12 @@ export function SearchBar({page}) {
 
     const openCaracteristicasPopover = Boolean(anchorElCaracteristicas)
 
-    function handleSearchClick() {
+    async function handleSearchClick(event) {
+        event.preventDefault();
         const paramsBusqueda = generarParamsBusqueda()
 
         // Si no hay parámetros para hacer una búsqueda, no hacer nada
-        if(paramsBusqueda) {
+        if (paramsBusqueda) {
             navigate(`/busqueda?${paramsBusqueda}`)
         }
     }
@@ -79,6 +92,9 @@ export function SearchBar({page}) {
     return (
         <>
             <Paper
+                component="form"
+                onSubmit={handleSearchClick}
+                elevation={2}
                 sx={{
                     // No es que esté completo esto, se puede seguir ajustando
                     p: '8px',
@@ -87,11 +103,11 @@ export function SearchBar({page}) {
                     alignItems: 'center',
                     borderRadius: '28px',
                     gap: '8px',
-                    width: {xs: '80%', md: '100%'},
+                    width: { xs: '80%', md: '100%' },
                     maxWidth: 1000,
                     margin: 'auto',
                 }}
-                elevation={2}>
+            >
                 <TextField
                     type="search"
                     value={ubicacionText}
@@ -99,12 +115,12 @@ export function SearchBar({page}) {
                     label="Ubicación"
                     fullWidth
                     size="small"
-                    sx={{outlineWidth:0}}
+                    sx={{ outlineWidth: 0 }}
                 />
                 <TextField
                     type="number"
                     value={PrecioMinText}
-                    onChange={(e) => setPrecioMinText(e.target.value)}
+                    onChange={handlePrecioMin}
                     label="Precio mínimo"
                     fullWidth
                     size="small"
@@ -112,7 +128,7 @@ export function SearchBar({page}) {
                 <TextField
                     type="number"
                     value={PrecioMaxText}
-                    onChange={(e) => setPrecioMaxText(e.target.value)}
+                    onChange={handlePrecioMax}
                     label="Precio máximo"
                     fullWidth
                     size="small"
@@ -120,7 +136,7 @@ export function SearchBar({page}) {
                 <TextField
                     type="number"
                     value={cantidadHuespedesText}
-                    onChange={(e) => setCantidadHuespedesText(e.target.value)}
+                    onChange={handleCantidadHuespedes}
                     label="Cantidad huéspedes"
                     fullWidth
                     size="small"
@@ -141,7 +157,7 @@ export function SearchBar({page}) {
                             backgroundColor: "primary.dark",
                         },
                     }}
-                    onClick={handleSearchClick}
+                    type="submit"
                 >
                     <Search />
                 </IconButton>
