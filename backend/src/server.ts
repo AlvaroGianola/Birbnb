@@ -7,6 +7,7 @@ import { registerSwaggerRoutes } from "./routes/swaggerRoutes.js";
 import { registerUsuarioRoutes } from "./routes/usuarioRoutes.js";
 
 import cors from "cors";
+import { plantarAlojamientoSeeds } from "./seeds/seederAlojamiento.js";
 
 export class Server {
 	#controllers = {};
@@ -45,9 +46,17 @@ export class Server {
 	}
 
 	configureRoutes() {
-		registerReservaRoutes(this.app, this.getController.bind(this), this.adapterJwtCheck);
+		registerReservaRoutes(
+			this.app,
+			this.getController.bind(this),
+			this.adapterJwtCheck
+		);
 		registerAlojamientoRoutes(this.app, this.getController.bind(this));
-		registerNotificacionRoutes(this.app, this.getController.bind(this), this.adapterJwtCheck);
+		registerNotificacionRoutes(
+			this.app,
+			this.getController.bind(this),
+			this.adapterJwtCheck
+		);
 		registerUsuarioRoutes(this.#app, this.getController.bind(this));
 		registerSwaggerRoutes(this.app);
 	}
@@ -59,6 +68,13 @@ export class Server {
 				status: "ok",
 				timestamp: new Date().toISOString()
 			});
+		});
+
+		this.app.post("/seed-it", async (req, res) => {
+			await plantarAlojamientoSeeds();
+			res.send(
+				"La base de datos fue sembrada con alojamientos de prueba !"
+			);
 		});
 
 		this.app.listen(this.port, "0.0.0.0", () => {
