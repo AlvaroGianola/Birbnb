@@ -11,7 +11,7 @@ services:
     depends_on:
       - mongo
   mongo:
-    image: mongo:8
+    image: mongo
     ports:
       - "27017:27017"
     command: mongod --noauth --bind_ip_all
