@@ -37,5 +37,6 @@ export class Reserva {
 export enum EstadoReserva {
 	PENDIENTE,
 	CONFIRMADA,
+	RECHAZADA,
 	CANCELADA
 }

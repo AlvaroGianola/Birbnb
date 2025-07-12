@@ -22,8 +22,8 @@ const alojamiento = new Alojamiento(
 	"Casa de Gaspar",
 	200,
 	Moneda.DOLAR_USA,
-	140000,
-	120000,
+	"14:00",
+	"12:00",
 	new Direccion(
 		"Calle Falsa",
 		123,
@@ -56,7 +56,7 @@ describe("FactoryNotificacion", () => {
 			"Me arrepentí"
 		);
 
-		const mensaje = JSON.parse(notificacion.mensaje);
+		const mensaje = JSON.parse(notificacion.data);
 		expect(mensaje.estado).toBe(EstadoReserva.CANCELADA);
 		
 	});
@@ -68,7 +68,7 @@ describe("FactoryNotificacion", () => {
 			"mock motivo de la reserva"
 		);
 
-		const mensaje = JSON.parse(notificacion.mensaje);
+		const mensaje = JSON.parse(notificacion.data);
 		expect(mensaje.estado).toBe(EstadoReserva.CONFIRMADA);
 		
 	});
@@ -80,10 +80,8 @@ describe("FactoryNotificacion", () => {
 			"motivo de la reserva"
 		);
 
-		const mensaje = JSON.parse(notificacion.mensaje);
+		const mensaje = JSON.parse(notificacion.data);
 		expect(mensaje.estado).toBe(EstadoReserva.PENDIENTE);
-		expect(mensaje.diaCheckIn).toBe("2025-10-01T00:00:00.000Z");
-		expect(mensaje.diaCheckOut).toBe("2025-10-05T00:00:00.000Z");
 	});
 
 	/*test("should throw an error for an unknown state", () => {

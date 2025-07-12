@@ -40,8 +40,8 @@ const alojamiento = new Alojamiento(
 	"Casa de Gaspar",
 	200,
 	Moneda.DOLAR_USA,
-	140000,
-	200000,
+	"14:00",
+	"12:00",
 	new Direccion(
 		"Calle Falsa",
 		123,

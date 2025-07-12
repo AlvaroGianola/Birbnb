@@ -62,25 +62,12 @@ export class NotificacionService {
 			// Se crean los recordatorios
 			const notificacionCheckIn: Notificacion =
 				FactoryNotificacion.crearRecordatorioCheckIn(reserva);
-			console.log(
-				"Notificación de Check-in creada:",
-				notificacionCheckIn
-			);
+
 			const notificacionCheckOut: Notificacion =
 				FactoryNotificacion.crearRecordatorioCheckOut(reserva);
-			console.log(
-				"Notificación de Check-out creada:",
-				notificacionCheckOut
-			);
 
-			const guardadaCheckin =
-				await this.notificationRepository.save(notificacionCheckIn);
-			console.log("Notificación de Check-in guardada:", guardadaCheckin);
-			await this.notificationRepository.save(notificacionCheckOut);
-			console.log(
-				"Notificación de Check-out guardada:",
-				notificacionCheckOut
-			);
+			this.notificationRepository.save(notificacionCheckIn);
+			this.notificationRepository.save(notificacionCheckOut);
 		}
 
 		const nuevaNotificacion: Notificacion =
@@ -93,7 +80,7 @@ export class NotificacionService {
 		return {
 			id: notificacion.id,
 			usuarioId: notificacion.usuario.id,
-			mensaje: notificacion.mensaje,
+			mensaje: notificacion.data,
 			fechaAlta: notificacion.fechaAlta,
 			leida: notificacion.leida,
 			fechaLeida: notificacion.fechaLeida

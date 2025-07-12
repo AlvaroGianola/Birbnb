@@ -28,8 +28,8 @@ describe("Reserva class", () => {
 		"Casa de Gaspar",
 		200,
 		Moneda.DOLAR_USA,
-		100000,
-		120000,
+		"14:00",
+		"12:00",
 		direc1,
 		4,
 	);

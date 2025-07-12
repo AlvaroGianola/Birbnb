@@ -6,125 +6,73 @@ import { Reserva, EstadoReserva } from "./Reserva.js";
 
 export class Notificacion {
 	id: any;
-	mensaje: string;
+	data: string;
 	usuario: Usuario;
 	fechaAlta: Date;
 	leida: boolean;
-	fechaLeida?: Date;
+	fechaLeida: Date;
 
-	constructor(
-		mensaje: string,
-		usuario: Usuario,
-		fechaAlta: Date,
-		leida: boolean,
-		fechaLeida?: Date,
-		id?: ObjectId
-	) {
-		this.mensaje = mensaje;
+	constructor(data: string, usuario: Usuario) {
+		this.data = data;
 		this.usuario = usuario;
-		this.fechaAlta = fechaAlta;
-		this.leida = leida;
-		this.fechaLeida = fechaLeida;
+		this.fechaAlta = new Date();
+		this.leida = false;
 	}
 }
 
 export class FactoryNotificacion {
-	static _crearNotificacion(
-		mensaje: string,
-		receptorDeLaNotificacion: Usuario
-	) {
-		return new Notificacion(
-			mensaje,
-			receptorDeLaNotificacion,
-			new Date(),
-			false
-		);
-	}
-
-	static crearRecordatorioCheckIn(reserva: Reserva): Notificacion {
-		const anfitrion = reserva.alojamiento.anfitrion;
-		const huesped = reserva.huespedReservador;
-		const diaCheckIn: Date = reserva.rangoFechas.fechaInicio;
-		const horarioCheckIn: String = reserva.alojamiento.horarioCheckIn;
-		const mensaje = JSON.stringify({
-			anfitrion: anfitrion.nombre,
-			huesped: huesped.nombre,
-			alojamiento: reserva.alojamiento.nombre,
-			diaCheckIn: diaCheckIn,
-			saludo: `Hola ${huesped.nombre}, recordatorio: el horario de check-in es "${horarioCheckIn}".`
-		});
-
-		return this._crearNotificacion(mensaje, huesped);
-	}
-
-	static crearRecordatorioCheckOut(reserva: Reserva): Notificacion {
-		const anfitrion = reserva.alojamiento.anfitrion;
-		const huesped = reserva.huespedReservador;
-
-		const diaCheckOut: Date = reserva.rangoFechas.fechaFin;
-		const horarioCheckOut: String = reserva.alojamiento.horarioCheckOut;
-		const mensaje = JSON.stringify({
-			anfitrion: anfitrion.nombre,
-			huesped: huesped.nombre,
-			alojamiento: reserva.alojamiento.nombre,
-			diaCheckOut: diaCheckOut,
-			saludo: `Hola ${huesped.nombre}, recordatorio: el horario de check-out es "${horarioCheckOut}".`
-		});
-		return this._crearNotificacion(mensaje, huesped);
-	}
 
 	static crearSegunReserva(reserva: Reserva, motivo: string): Notificacion {
-		let mensaje: string;
-		const anfitrion = reserva.alojamiento.anfitrion;
-		const huesped = reserva.huespedReservador;
+		let data = this.dataGenerica(reserva);
 
 		switch (reserva.estado) {
 			case EstadoReserva.CANCELADA:
-				mensaje = JSON.stringify({
-					estado: reserva.estado, // esto se va a leer del consumidor de la api para saber qué notifica sobre la reserva
-					anfitrion: anfitrion.nombre,
-					huesped: huesped.nombre,
-					alojamiento: reserva.alojamiento.nombre,
-					motivo: motivo,
-					saludo: `Hola ${anfitrion.nombre}, la reserva del huesped "${huesped.nombre}" fue cancelada.`
-				});
-				return FactoryNotificacion._crearNotificacion(
-					mensaje,
-					anfitrion
-				);
+				data.motivo = motivo;
+				data.saludo = `Hola ${data.anfitrion}, la reserva del huésped ${data.huesped} fue cancelada. Motivo: ${motivo}.`;
+				return new Notificacion(JSON.stringify(data), reserva.alojamiento.anfitrion);
 
 			case EstadoReserva.CONFIRMADA:
-				mensaje = JSON.stringify({
-					estado: reserva.estado,
-					anfitrion: anfitrion.nombre,
-					huesped: huesped.nombre,
-					alojamiento: reserva.alojamiento.nombre,
-					motivo: motivo,
-					saludo: `Hola ${huesped.nombre}, tu reserva fue confirmada por el anfitrión "${anfitrion.nombre}" !`
-				});
-				return FactoryNotificacion._crearNotificacion(mensaje, huesped);
+				data.saludo = `Hola ${data.anfitrion}, una solicitud de reserva acaba de ser realizada por "${data.huesped}".`;
+				return new Notificacion(JSON.stringify(data), reserva.alojamiento.anfitrion);
 
 			case EstadoReserva.PENDIENTE: {
-				const diaCheckIn: Date = reserva.rangoFechas.fechaInicio;
-				const diaCheckOut: Date = reserva.rangoFechas.fechaFin;
-				mensaje = JSON.stringify({
-					estado: reserva.estado,
-					anfitrion: anfitrion.nombre,
-					huesped: huesped.nombre,
-					alojamiento: reserva.alojamiento.nombre,
-					diaCheckIn: diaCheckIn,
-					diaCheckOut: diaCheckOut,
-					motivo: motivo,
-					saludo: `Hola ${anfitrion.nombre}, una solicitud de reserva acaba de ser realizada por "${huesped.nombre}".`
-				});
-				return FactoryNotificacion._crearNotificacion(
-					mensaje,
-					anfitrion
-				);
+				data.saludo = `Hola ${data.huesped}, tu reserva del alojamiento "${data.alojamiento}" fue confirmada.`;
+				return new Notificacion(JSON.stringify(data), reserva.huespedReservador);
 			}
 
 			default:
-				throw new Error("Caso del factory no contemplado");
+				throw new Error("Caso del factoryNotificacion no contemplado");
 		}
+	}
+
+	private static dataGenerica(reserva: Reserva): any {
+		// esto se va a leer del consumidor de la api para saber qué notifica sobre la reserva
+		let dataGenerica = {
+			estado: reserva.estado,
+			anfitrion: reserva.alojamiento.anfitrion.nombre,
+			huesped: reserva.huespedReservador.nombre,
+			alojamiento: reserva.alojamiento.nombre,
+			idReserva: reserva.id
+		}
+
+		return dataGenerica;
+	}
+
+	static crearRecordatorioCheckIn(reserva: Reserva): Notificacion {
+		let data = this.dataGenerica(reserva);
+		data.diaCheckIn = reserva.rangoFechas.fechaInicio;
+		data.horarioCheckIn = reserva.alojamiento.horarioCheckIn;
+		data.saludo = `Hola ${data.huesped}, recordatorio: el horario de check-in es ${data.horarioCheckIn}.`;
+
+		return new Notificacion(JSON.stringify(data), reserva.huespedReservador);
+	}
+
+	static crearRecordatorioCheckOut(reserva: Reserva): Notificacion {
+		let data = this.dataGenerica(reserva);
+		data.diaCheckOut = reserva.rangoFechas.fechaFin;
+		data.horarioCheckOut = reserva.alojamiento.horarioCheckOut;
+		data.saludo = `Hola ${data.huesped}, recordatorio: el horario de check-out es ${data.horarioCheckOut}.`;
+
+		return new Notificacion(JSON.stringify(data), reserva.huespedReservador);
 	}
 }
