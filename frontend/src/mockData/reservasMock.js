@@ -1,5 +1,3 @@
-import { alojamientos } from "./alojamientosMock";
-
 export const reservasMock = [
   {
     id: "1",
